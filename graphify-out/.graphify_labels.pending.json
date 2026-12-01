@@ -3,7 +3,8 @@
   "2": "test_env_variables.py",
   "4": "João Natividade · Portafolio",
   "6": "build_site.py",
-  "11": ".tools",
+  "7": "package.json",
+  "11": "collector.test.cjs",
   "13": "with",
   "14": "João Natividade · Portfólio",
   "15": "jobs",
@@ -28,5 +29,9 @@
   "43": "reveal.js",
   "45": "steps",
   "47": "gate.js",
+  "48": ".tools",
+  "49": "portfolio.spec.cjs",
+  "50": "lighthouse.cjs",
+  "51": "scripts",
   "136": "pathlib"
 }

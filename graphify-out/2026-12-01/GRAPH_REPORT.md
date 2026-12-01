@@ -1,17 +1,17 @@
-# Graph Report - joaosnet.github.io  (2026-11-21)
+# Graph Report - joaosnet.github.io  (2026-12-01)
 
 ## Corpus Check
-- 62 files · ~96,141 words
+- 66 files · ~104,945 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: (none) 4, .woff2 2, .gs 1)
 
 ## Summary
-- 529 nodes · 674 edges · 47 communities (26 shown, 21 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.92)
+- 650 nodes · 866 edges · 53 communities (31 shown, 22 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1b7141aa`
+- Built from commit: `2dc6c7e5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -27,7 +27,7 @@
 - Maintenance Workflow
 - Node.js Core Utilities
 - Project Update Workflow
-- reveal.js
+- .tools
 - Claude Agent Guidelines
 - with
 - João Natividade · Portfólio
@@ -39,7 +39,7 @@
 - steps
 - validate-browser
 - validate-node
-- test_site_structure.py
+- build_site.py
 - Roadmap de Melhorias: Craft, Animações & Identidade de Marca
 - hero-mesh.js
 - orchestrator.js
@@ -47,22 +47,27 @@
 - 3d/HANDOVER.md
 - content/HANDOVER.md
 - brand/HANDOVER.md
-- json
+- portfolio_agent.py
 - Workflow Trigger Rules
+- steps
 - Project Root Identifier
-- build_site.py
+- Workspace
+- test_portfolio_agent.py
+- GitHub
+- FakeGitHub
+- pathlib
 
 ## God Nodes (most connected - your core abstractions)
 1. `Sheet` - 16 edges
-2. `fetch_project_images()` - 14 edges
-3. `with` - 14 edges
+2. `with` - 14 edges
+3. `fetch_project_images()` - 14 edges
 4. `build()` - 13 edges
-5. `read_json()` - 12 edges
-6. `main()` - 12 edges
-7. `private_preview()` - 12 edges
-8. `with` - 12 edges
-9. `download_project_image()` - 10 edges
-10. `João Natividade · Portfolio` - 10 edges
+5. `with` - 12 edges
+6. `read_json()` - 12 edges
+7. `main()` - 12 edges
+8. `private_preview()` - 12 edges
+9. `env` - 10 edges
+10. `GitHub` - 10 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Limitações que permanecem explícitas` --references--> `main()`  [INFERRED]
@@ -79,7 +84,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (47 total, 21 thin omitted)
+## Communities (53 total, 22 thin omitted)
 
 ### Community 0 - "João Natividade · Portfolio"
 Cohesion: 0.14
@@ -95,7 +100,7 @@ Nodes (12): 1. Topologia do Sistema e Fronteira de Publicação, 3. Isolamento e
 
 ### Community 3 - "Analytics and Review Documentation"
 Cohesion: 0.11
-Nodes (19): Dados e controles, Estado da entrega, Extrair insights, Implantação após a revisão, Métricas de interação · coletor v1, Retenção, segurança e limites, Comparação visual, Evidências de validação (+11 more)
+Nodes (20): Dados e controles, Estado da entrega, Extrair insights, Implantação após a revisão, Métricas de interação · coletor v1, Perguntas de entrada e de saída, Retenção, segurança e limites, Comparação visual (+12 more)
 
 ### Community 4 - "João Natividade · Portafolio"
 Cohesion: 0.14
@@ -106,8 +111,8 @@ Cohesion: 0.20
 Nodes (9): patterns, dependencies, interval, updates, directory, groups, package-ecosystem, schedule (+1 more)
 
 ### Community 6 - "build_site.py"
-Cohesion: 0.07
-Nodes (40): graphify & Knowledge Graph First, Rules for All Agents & Subagents:, load_projects(), read_json(), safe_url(), 2. Ponto de Entrada `main()` e Governança de Dados, test_metrics_have_no_transport_before_backend_validation(), test_private_projects_require_review_and_cannot_export_sources() (+32 more)
+Cohesion: 0.08
+Nodes (35): graphify & Knowledge Graph First, Rules for All Agents & Subagents:, safe_url(), 2. Ponto de Entrada `main()` e Governança de Dados, client(), test_api_failure_does_not_accept_redirect_or_data(), test_changed_review_digest_is_rejected(), test_download_project_image_optimizes_heavy_gif() (+27 more)
 
 ### Community 7 - "Frontend Dependencies and Testing"
 Cohesion: 0.07
@@ -124,6 +129,10 @@ Nodes (12): assert, catalog, context, fs, parseA1Notation(), path, { randomUUID 
 ### Community 10 - "Project Update Workflow"
 Cohesion: 0.09
 Nodes (21): jobs, update-projects, name, on, push, schedule, workflow_dispatch, permissions (+13 more)
+
+### Community 11 - ".tools"
+Cohesion: 0.24
+Nodes (5): delete_file(), guarded(), read_file(), replace_in_file(), write_file()
 
 ### Community 13 - "with"
 Cohesion: 0.18
@@ -161,9 +170,9 @@ Nodes (5): validate-browser, if, needs, runs-on, timeout-minutes
 Cohesion: 0.40
 Nodes (5): validate-node, if, needs, runs-on, timeout-minutes
 
-### Community 30 - "test_site_structure.py"
-Cohesion: 0.15
-Nodes (6): Page, test_404_pages_exclude_canonical_and_alternate(), test_bilingual_routes_metadata_and_names(), test_cv_is_one_page_selectable_and_factual(), test_every_local_link_and_asset_exists(), test_strict_csp_and_no_inline_event_handlers()
+### Community 30 - "build_site.py"
+Cohesion: 0.08
+Nodes (18): Handover: Code & Animation, build(), get_content_lastmod(), load_projects(), read_json(), built(), Page, test_404_pages_exclude_canonical_and_alternate() (+10 more)
 
 ### Community 31 - "Roadmap de Melhorias: Craft, Animações & Identidade de Marca"
 Cohesion: 0.10
@@ -173,37 +182,53 @@ Nodes (19): 1. Visão Estratégica & Diagnóstico, 2.1 Conceito: "Engenharia de 
 Cohesion: 0.70
 Nodes (4): buildTrace(), init(), parsePoints(), pointAt()
 
-### Community 41 - "json"
-Cohesion: 0.31
-Nodes (4): Handover: Code & Animation, test_collector_gs_default_catalog_supports_v1_and_v2(), test_live_production_telemetry_health(), test_telemetry_config_and_catalog_alignment()
+### Community 41 - "portfolio_agent.py"
+Cohesion: 0.17
+Nodes (9): build_task(), fetch_telemetry(), improve(), log(), main(), run_agent(), settle_pull_requests(), untrusted() (+1 more)
 
 ### Community 42 - "Workflow Trigger Rules"
 Cohesion: 0.40
 Nodes (5): on, pull_request, push, workflow_call, branches
 
-### Community 136 - "build_site.py"
+### Community 45 - "steps"
+Cohesion: 0.04
+Nodes (45): env, if, runs-on, steps, timeout-minutes, concurrency, cancel-in-progress, group (+37 more)
+
+### Community 48 - "Workspace"
+Cohesion: 0.16
+Nodes (8): clean_env(), is_under(), Workspace, list_files(), publish_changes(), run_checks(), search_code(), test_subprocess_environment_has_no_credentials()
+
+### Community 49 - "test_portfolio_agent.py"
+Cohesion: 0.19
+Nodes (7): project_repos(), safe_relative(), test_guardrails_are_readable_but_not_writable(), test_ordinary_files_are_writable(), test_paths_that_can_never_be_read(), test_project_repos_only_lists_the_owners_public_repositories(), test_cv_is_one_page_selectable_and_factual()
+
+### Community 50 - "GitHub"
+Cohesion: 0.26
+Nodes (3): checks_verdict(), GitHub, test_checks_verdict()
+
+### Community 136 - "pathlib"
 Cohesion: 0.08
-Nodes (8): build(), get_content_lastmod(), generate_cvs(), fetch(), get(), install(), built(), test_build_cannot_delete_other_directories()
+Nodes (5): generate_cvs(), fetch(), get(), install(), Handler
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `joaosnet-portfolio`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 305 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **21 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 358 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **22 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `main()` connect `build_site.py` to `json`, `Analytics and Review Documentation`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
+- **Why does `main()` connect `build_site.py` to `portfolio_agent.py`, `Analytics and Review Documentation`, `build_site.py`?**
+  _High betweenness centrality (0.071) - this node is a cross-community bridge._
 - **What connects `joaosnet-portfolio` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `João Natividade · Portfolio` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
-- **Why does `Arquitetura, Governança de Dados e Isolamento de Segurança` connect `test_env_variables.py` to `Analytics and Review Documentation`, `build_site.py`?**
-  _High betweenness centrality (0.057) - this node is a cross-community bridge._
+- **Why does `Limitações que permanecem explícitas` connect `Analytics and Review Documentation` to `build_site.py`?**
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
 - **Should `Deployment Pipeline Configuration` be split into smaller, more focused modules?**
   _Cohesion score 0.05555555555555555 - nodes in this community are weakly interconnected._
 - **Should `test_env_variables.py` be split into smaller, more focused modules?**
   _Cohesion score 0.14705882352941177 - nodes in this community are weakly interconnected._
 - **Should `Analytics and Review Documentation` be split into smaller, more focused modules?**
-  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10582010582010581 - nodes in this community are weakly interconnected._
