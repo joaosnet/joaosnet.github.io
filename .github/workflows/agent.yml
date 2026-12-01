@@ -34,6 +34,7 @@ on:
 
 permissions:
   contents: read
+  issues: write # the run summary is posted to the diary issue as github-actions, so the owner is notified
   id-token: write # GitHub OIDC token exchanged for a short-lived Claude credential
 
 concurrency:
@@ -53,6 +54,7 @@ jobs:
       CLAUDE_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       AGENT_GITHUB_TOKEN: ${{ secrets.AGENT_GITHUB_TOKEN }}
       REPORT_KEY: ${{ secrets.REPORT_KEY }}
+      DIARY_TOKEN: ${{ github.token }}
       AGENT_DRY_RUN: ${{ inputs.dry_run }}
       TARGET_REPO: ${{ inputs.repo }}
     steps:

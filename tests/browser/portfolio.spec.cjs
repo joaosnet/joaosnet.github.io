@@ -421,7 +421,7 @@ test("metrics omit PII and disabling stops events across reload", async ({
 
         Object.keys(e).sort().join(",") ===
 
-        "element,id,lang,modality,name,outcome,page,project,release,section,time,version",
+        "audience,element,id,lang,modality,name,outcome,page,project,release,section,time,version",
 
     ),
 
@@ -854,11 +854,14 @@ test("first visit must answer the entry and exit questions, once", async ({
   await exitPoll.locator("[data-answer=partly]").click();
   await expect(exitPoll).toBeHidden();
 
-  const elements = await page.evaluate(() =>
-    window.captured.map((e) => e.element),
-  );
+  const events = await page.evaluate(() => window.captured);
+  const elements = events.map((e) => e.element);
   expect(elements).toContain("gate-recruiter");
   expect(elements).toContain("exit-partly");
+  // Before the answer the audience is unknown; from the answer on it is the chosen category.
+  expect(events.find((e) => e.name === "page_view").audience).toBe("unknown");
+  expect(events.find((e) => e.element === "gate-recruiter").audience).toBe("recruiter");
+  expect(events.find((e) => e.element === "exit-partly").audience).toBe("recruiter");
 
   await page.reload();
   await expect(page.locator("h1")).toBeVisible();

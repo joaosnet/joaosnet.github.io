@@ -16,7 +16,10 @@ var EVENT_FIELDS = [
   "modality",
   "outcome",
   "release",
+  "audience",
 ];
+// Answer to the entry question. Events from pages cached before this field existed omit it.
+var AUDIENCES = ["unknown", "recruiter", "client", "developer", "explorer"];
 var EVENT_NAMES = [
   "page_view",
   "click",
@@ -270,12 +273,17 @@ function validateBatch(payload, allowed, now) {
     payload.events.length > MAX_EVENTS_PER_BATCH
   )
     throw new Error("batch");
+  var fullKeys = EVENT_FIELDS.slice().sort().join(",");
+  var legacyKeys = EVENT_FIELDS.filter(function (key) {
+    return key !== "audience";
+  })
+    .sort()
+    .join(",");
   return payload.events.map(function (e) {
-    if (
-      !e ||
-      Object.keys(e).sort().join(",") !== EVENT_FIELDS.slice().sort().join(",")
-    )
-      throw new Error("fields");
+    var keys = e ? Object.keys(e).sort().join(",") : "";
+    if (keys !== fullKeys && keys !== legacyKeys) throw new Error("fields");
+    if (keys === legacyKeys) e.audience = "unknown";
+    if (AUDIENCES.indexOf(e.audience) < 0) throw new Error("enum");
     if (
       e.version !== 1 ||
       !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(
@@ -837,30 +845,54 @@ function setupDashboard(book) {
   }
 }
 
-/** Aggregated counts only: no event ids, no timestamps, nothing per visitor. */
+/** Aggregated counts only: no event ids, no timestamps, nothing per visitor.
+ * Returns the last `days`, the same span before it for comparison, and clicks per
+ * element split by the entry-question answer. */
 function buildReport(book, days, now) {
-  var span = Math.min(Math.max(Math.floor(Number(days)) || 30, 1), RETENTION_DAYS);
+  var span = Math.min(Math.max(Math.floor(Number(days)) || 30, 1), RETENTION_DAYS / 2);
   var cutoff = now - span * 86400000;
+  var previousCutoff = cutoff - span * 86400000;
   var sheet = book.getSheetByName("EventsV1") || book.getSheetByName("Eventos");
   var rows =
     sheet && sheet.getLastRow() > 1
       ? sheet.getRange(2, 1, sheet.getLastRow() - 1, EVENT_FIELDS.length).getValues()
       : [];
-  var dimensions = { name: 2, page: 4, section: 5, element: 6, project: 7, lang: 8, outcome: 10 };
-  var report = { days: span, events: 0 };
-  Object.keys(dimensions).forEach(function (key) {
-    report[key] = {};
-  });
-  rows.forEach(function (row) {
-    var time = Date.parse(String(row[3]));
-    if (!isFinite(time) || time < cutoff) return;
-    report.events += 1;
-    Object.keys(dimensions).forEach(function (key) {
-      var value = String(row[dimensions[key]]);
-      if (value === "") return;
-      report[key][value] = (report[key][value] || 0) + 1;
+  var dimensions = { name: 2, page: 4, section: 5, element: 6, project: 7, lang: 8, outcome: 10, audience: 12 };
+  var names = Object.keys(dimensions);
+  function emptyPeriod() {
+    var period = { events: 0 };
+    names.forEach(function (key) {
+      period[key] = {};
     });
+    return period;
+  }
+  function cell(row, index) {
+    var value = row[index];
+    return value === undefined || value === null ? "" : String(value);
+  }
+  var report = emptyPeriod();
+  var previous = emptyPeriod();
+  var byAudience = {};
+  rows.forEach(function (row) {
+    var time = Date.parse(cell(row, 3));
+    if (!isFinite(time) || time < previousCutoff) return;
+    var period = time >= cutoff ? report : previous;
+    var audience = cell(row, 12) || "unknown";
+    period.events += 1;
+    names.forEach(function (key) {
+      var value = key === "audience" ? audience : cell(row, dimensions[key]);
+      if (value === "") return;
+      period[key][value] = (period[key][value] || 0) + 1;
+    });
+    if (period === report) {
+      var element = cell(row, 6);
+      byAudience[audience] = byAudience[audience] || {};
+      byAudience[audience][element] = (byAudience[audience][element] || 0) + 1;
+    }
   });
+  report.days = span;
+  report.previous = previous;
+  report.audience_elements = byAudience;
   return report;
 }
 
@@ -933,6 +965,12 @@ function doPost(e) {
       sheet.setFrozenRows(1);
     }
     if (!sheet) return jsonResponse({ ok: false, status: "error" });
+    try {
+      // Sheets created before the audience column get its header on the first write.
+      var lastHeader = sheet.getRange(1, EVENT_FIELDS.length, 1, 1);
+      if (sheet.getLastRow() >= 1 && lastHeader.getValues()[0][0] !== "audience")
+        lastHeader.setValue("audience");
+    } catch (_) {}
     if (sheet.getLastRow() + rows.length > 360001)
       return jsonResponse({ ok: false, status: "error" });
 
