@@ -33,6 +33,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "João Natividade", "url": "https://joaosnet.github.io", "description": "João Natividade — engenheiro de soluções de IA: leva sistemas do problema do usuário à produção com APIs, integrações de IA via MCP e nuvem AWS. Formando em Engenharia de Computação (UFPA) e coautor de software registrado no INPI (BR512025004902-1). Disponível para contratação remota.", "jobTitle": "Engenheiro de Soluções de IA · Implantação, integrações e automação", "sameAs": ["https://github.com/joaosnet", "https://www.linkedin.com/in/joaonativi/", "https://lattes.cnpq.br/1140714924160415"], "knowsAbout": ["Python", "FastAPI", "AWS", "Docker", "Model Context Protocol", "System integration", "Rust", "ESP32"]}</script>
   <script src="/assets/js/portfolio.js" defer></script>
   <script src="/assets/js/analytics.js" defer></script>
+  <script src="/assets/js/gate.js" defer></script>
   <script src="/assets/js/languages.js" defer></script>
   <script src="/assets/js/easter-eggs.js" defer></script>
   <script type="module" src="/assets/js/animations/orchestrator.js"></script>
@@ -764,6 +765,31 @@
   </footer>
   <aside class="metrics-notice" aria-label="Métricas" hidden><span class="tiny-dot" aria-hidden="true"></span><span id="metrics-label">Prévia · métricas sem envio</span><button class="text-button metrics-toggle" type="button">Desativar</button><a href="/privacy/">Privacidade</a><button class="notice-close" type="button" aria-label="Recolher aviso de métricas">×</button></aside>
   <div class="toast" role="status" aria-live="polite" hidden></div>
+  
+  <dialog id="visitor-gate" class="gate-dialog" aria-labelledby="gate-title" aria-describedby="gate-note">
+    <p class="eyebrow">Antes de entrar</p>
+    <h2 id="gate-title">O que traz você aqui?</h2>
+    <p>Uma resposta rápida ajuda a melhorar este portfólio para quem o visita.</p>
+    <div class="gate-options">
+      <button class="button secondary" type="button" data-answer="recruiter" data-track="gate-recruiter">Estou recrutando</button>
+      <button class="button secondary" type="button" data-answer="client" data-track="gate-client">Tenho um projeto</button>
+      <button class="button secondary" type="button" data-answer="developer" data-track="gate-developer">Sou dev ou pesquisador</button>
+      <button class="button secondary" type="button" data-answer="explorer" data-track="gate-explorer">Só explorando</button>
+    </div>
+    <p class="gate-note" id="gate-note">Resposta anônima: registramos apenas a opção escolhida, sem identificar você. <a href="/privacy/" data-track="privacy">Privacidade</a></p>
+  </dialog>
+  <dialog id="exit-poll" class="gate-dialog" aria-labelledby="exit-title" aria-describedby="exit-note">
+    <p class="eyebrow">Antes de sair</p>
+    <h2 id="exit-title">Você encontrou o que procurava?</h2>
+    <p>Sua resposta orienta as próximas melhorias do site.</p>
+    <div class="gate-options">
+      <button class="button secondary" type="button" data-answer="yes" data-track="exit-yes">Sim</button>
+      <button class="button secondary" type="button" data-answer="partly" data-track="exit-partly">Em parte</button>
+      <button class="button secondary" type="button" data-answer="no" data-track="exit-no">Não</button>
+    </div>
+    <p class="gate-note" id="exit-note">Resposta anônima: registramos apenas a opção escolhida, sem identificar você. <a href="/privacy/" data-track="privacy">Privacidade</a></p>
+  </dialog>
+  
   <dialog id="secret-dialog" class="secret-dialog notranslate" translate="no" aria-labelledby="secret-title">
     <form method="dialog"><button class="text-button" data-track="secret-terminal" aria-label="Fechar terminal">×</button></form>
     <div class="matrix-rain" aria-hidden="true">0101 · UFPA · λ · 1010<br>01 · &lt;/&gt; · 110 · π<br>λ · 0101 · HELLO WORLD<br>101 · SIGNAL FOUND · 01</div>

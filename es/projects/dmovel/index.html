@@ -33,6 +33,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "DMóvel", "description": "Ecosistema de tecnología asistiva con aplicación móvil en Flutter, backend en FastAPI en AWS y paneles analíticos de telemetría. Coautoría de software registrado en el INPI (BR512025004902-1).", "programmingLanguage": ["Flutter", "Dart", "FastAPI", "AWS", "Dash"], "codeRepository": "https://github.com/LAPSHub/dmovel_web_app", "author": {"@type": "Person", "name": "João Natividade", "url": "https://joaosnet.github.io"}, "identifier": {"@type": "PropertyValue", "propertyID": "INPI", "value": "BR512025004902-1"}, "dateCreated": "2025-06-20", "datePublished": "2025-10-07", "copyrightHolder": [{"@type": "Organization", "name": "UFOPA"}, {"@type": "Organization", "name": "UFPA"}, {"@type": "Organization", "name": "UEMA"}]}</script>
   <script src="/assets/js/portfolio.js" defer></script>
   <script src="/assets/js/analytics.js" defer></script>
+  <script src="/assets/js/gate.js" defer></script>
   <script src="/assets/js/languages.js" defer></script>
   <script src="/assets/js/easter-eggs.js" defer></script>
   <script type="module" src="/assets/js/animations/orchestrator.js"></script>
@@ -175,6 +176,31 @@
   </footer>
   <aside class="metrics-notice" aria-label="Métricas" hidden><span class="tiny-dot" aria-hidden="true"></span><span id="metrics-label">Vista previa · métricas sin envío</span><button class="text-button metrics-toggle" type="button">Desactivar</button><a href="/es/privacy/">Privacidad</a><button class="notice-close" type="button" aria-label="Cerrar aviso de métricas">×</button></aside>
   <div class="toast" role="status" aria-live="polite" hidden></div>
+  
+  <dialog id="visitor-gate" class="gate-dialog" aria-labelledby="gate-title" aria-describedby="gate-note">
+    <p class="eyebrow">Antes de entrar</p>
+    <h2 id="gate-title">¿Qué le trae por aquí?</h2>
+    <p>Una respuesta rápida ayuda a mejorar este portafolio para quienes lo visitan.</p>
+    <div class="gate-options">
+      <button class="button secondary" type="button" data-answer="recruiter" data-track="gate-recruiter">Estoy contratando</button>
+      <button class="button secondary" type="button" data-answer="client" data-track="gate-client">Tengo un proyecto</button>
+      <button class="button secondary" type="button" data-answer="developer" data-track="gate-developer">Soy dev o investigador</button>
+      <button class="button secondary" type="button" data-answer="explorer" data-track="gate-explorer">Solo explorando</button>
+    </div>
+    <p class="gate-note" id="gate-note">Respuesta anónima: solo se registra la opción elegida, sin identificarle. <a href="/es/privacy/" data-track="privacy">Privacidad</a></p>
+  </dialog>
+  <dialog id="exit-poll" class="gate-dialog" aria-labelledby="exit-title" aria-describedby="exit-note">
+    <p class="eyebrow">Antes de salir</p>
+    <h2 id="exit-title">¿Encontró lo que buscaba?</h2>
+    <p>Su respuesta orienta las próximas mejoras del sitio.</p>
+    <div class="gate-options">
+      <button class="button secondary" type="button" data-answer="yes" data-track="exit-yes">Sí</button>
+      <button class="button secondary" type="button" data-answer="partly" data-track="exit-partly">En parte</button>
+      <button class="button secondary" type="button" data-answer="no" data-track="exit-no">No</button>
+    </div>
+    <p class="gate-note" id="exit-note">Respuesta anónima: solo se registra la opción elegida, sin identificarle. <a href="/es/privacy/" data-track="privacy">Privacidad</a></p>
+  </dialog>
+  
   <dialog id="secret-dialog" class="secret-dialog notranslate" translate="no" aria-labelledby="secret-title">
     <form method="dialog"><button class="text-button" data-track="secret-terminal" aria-label="Cerrar terminal">×</button></form>
     <div class="matrix-rain" aria-hidden="true">0101 · UFPA · λ · 1010<br>01 · &lt;/&gt; · 110 · π<br>λ · 0101 · HELLO WORLD<br>101 · SIGNAL FOUND · 01</div>

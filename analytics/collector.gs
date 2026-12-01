@@ -95,6 +95,9 @@ var DEFAULT_CATALOG = {
     "email-copy",
     "email-fallback",
     "email-open",
+    "exit-no",
+    "exit-partly",
+    "exit-yes",
     "explorer-badge",
     "filter-all",
     "filter-backend",
@@ -102,6 +105,10 @@ var DEFAULT_CATALOG = {
     "filter-devices",
     "filter-interfaces",
     "form-field",
+    "gate-client",
+    "gate-developer",
+    "gate-explorer",
+    "gate-recruiter",
     "github",
     "header-contact",
     "hero-contact",
@@ -830,6 +837,33 @@ function setupDashboard(book) {
   }
 }
 
+/** Aggregated counts only: no event ids, no timestamps, nothing per visitor. */
+function buildReport(book, days, now) {
+  var span = Math.min(Math.max(Math.floor(Number(days)) || 30, 1), RETENTION_DAYS);
+  var cutoff = now - span * 86400000;
+  var sheet = book.getSheetByName("EventsV1") || book.getSheetByName("Eventos");
+  var rows =
+    sheet && sheet.getLastRow() > 1
+      ? sheet.getRange(2, 1, sheet.getLastRow() - 1, EVENT_FIELDS.length).getValues()
+      : [];
+  var dimensions = { name: 2, page: 4, section: 5, element: 6, project: 7, lang: 8, outcome: 10 };
+  var report = { days: span, events: 0 };
+  Object.keys(dimensions).forEach(function (key) {
+    report[key] = {};
+  });
+  rows.forEach(function (row) {
+    var time = Date.parse(String(row[3]));
+    if (!isFinite(time) || time < cutoff) return;
+    report.events += 1;
+    Object.keys(dimensions).forEach(function (key) {
+      var value = String(row[dimensions[key]]);
+      if (value === "") return;
+      report[key][value] = (report[key][value] || 0) + 1;
+    });
+  });
+  return report;
+}
+
 function doPost(e) {
   if (
     !e ||
@@ -872,7 +906,19 @@ function doPost(e) {
       return jsonResponse({ ok: true, status: "success" });
     }
 
-    // Rota 2: Lote moderno de eventos ({ version: 1, events: [...] })
+    // Rota 2: Relatório agregado para o agente de melhoria ({ type: "report", key, days })
+    if (payload && payload.type === "report") {
+      var reportKey = properties.getProperty("REPORT_KEY");
+      if (!reportKey || reportKey.length < 24 || payload.key !== reportKey)
+        return jsonResponse({ ok: false, status: "error" });
+      return jsonResponse({
+        ok: true,
+        status: "success",
+        report: buildReport(book, payload.days, Date.now()),
+      });
+    }
+
+    // Rota 3: Lote moderno de eventos ({ version: 1, events: [...] })
     var allowed = getCatalog(properties);
     var rows = validateBatch(payload, allowed, Date.now());
 

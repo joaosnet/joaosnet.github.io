@@ -6,7 +6,7 @@ const fs = require("node:fs");
 
 
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, testInfo) => {
 
   // Never submit a real message or contact the real analytics deployment from tests.
 
@@ -26,11 +26,22 @@ test.beforeEach(async ({ page }) => {
 
   await page.route("https://script.google.com/**", (route) => route.abort());
 
+  // Most tests exercise a returning visitor; the gate has its own tests below.
+  if (/answer(ing)? the/.test(testInfo.title)) return;
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem("portfolio-visitor-role", "explorer");
+      localStorage.setItem("portfolio-exit-answer", "yes");
+    } catch {
+      /* Storage-denied tests answer the gate by hand. */
+    }
+  });
+
 });
 
 
 
-test("first visit is readable, has no modal, no overflow or JS errors", async ({
+test("returning visit is readable, has no modal, no overflow or JS errors", async ({
 
   page,
 
@@ -646,6 +657,9 @@ test("reduced motion, denied storage, malformed hash and small screen remain usa
 
   await page.goto("/#%E0%A4%A");
 
+  // Without storage the entry question still has to be answered on each page.
+  await page.locator("#visitor-gate [data-answer=explorer]").click();
+
   await expect(page.locator("h1")).toBeVisible();
 
   await page.locator(".theme-toggle").click();
@@ -808,4 +822,53 @@ test("hero mesh keeps a smooth frame rate and pauses off-screen", async ({
   testInfo.annotations.push({ type: "hero-mesh-fps", description: fps.toFixed(1) });
   // Regression guard; headless CI runners vary, so the bar sits below 60 fps.
   expect(fps).toBeGreaterThan(30);
+});
+
+// --- Entry gate and end-of-page question ---
+
+test("first visit must answer the entry and exit questions, once", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.captured = [];
+    document.addEventListener("portfolio:metric", (event) =>
+      window.captured.push(event.detail),
+    );
+  });
+  await page.goto("/");
+  const gate = page.locator("#visitor-gate");
+  await expect(gate).toBeVisible();
+  // Escape does not dismiss the question.
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await expect(gate).toBeVisible();
+  await expect(page.locator(".metrics-notice")).toBeVisible();
+  await gate.locator("[data-answer=recruiter]").click();
+  await expect(gate).toBeHidden();
+  await expect(page.locator("h1")).toBeVisible();
+
+  const exitPoll = page.locator("#exit-poll");
+  await expect(exitPoll).toBeHidden();
+  await page.locator(".site-footer").scrollIntoViewIfNeeded();
+  await expect(exitPoll).toBeVisible();
+  await exitPoll.locator("[data-answer=partly]").click();
+  await expect(exitPoll).toBeHidden();
+
+  const elements = await page.evaluate(() =>
+    window.captured.map((e) => e.element),
+  );
+  expect(elements).toContain("gate-recruiter");
+  expect(elements).toContain("exit-partly");
+
+  await page.reload();
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+});
+
+test("privacy page stays readable without answering the gate", async ({
+  page,
+}) => {
+  await page.goto("/privacy/");
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
 });

@@ -20,6 +20,9 @@ dev = [
     "pip-audit>=2.9,<3",
     "ruff>=0.15,<1",
 ]
+agent = [
+    "anthropic>=2.16,<3",
+]
 
 [project.scripts]
 update-projects = "update_projects:main"

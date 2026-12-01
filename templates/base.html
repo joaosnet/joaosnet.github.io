@@ -33,6 +33,7 @@
   <script type="application/ld+json">{{ schema|safe }}</script>
   <script src="/assets/js/portfolio.js" defer></script>
   <script src="/assets/js/analytics.js" defer></script>
+  <script src="/assets/js/gate.js" defer></script>
   <script src="/assets/js/languages.js" defer></script>
   <script src="/assets/js/easter-eggs.js" defer></script>
   <script type="module" src="/assets/js/animations/orchestrator.js"></script>
@@ -143,6 +144,31 @@
   </footer>
   <aside class="metrics-notice" aria-label="{{ t.metrics }}" hidden><span class="tiny-dot" aria-hidden="true"></span><span id="metrics-label">{{ t.metrics_preview }}</span><button class="text-button metrics-toggle" type="button">{{ t.disable }}</button><a href="{{ base }}privacy/">{{ t.privacy }}</a><button class="notice-close" type="button" aria-label="{{ t.close_notice }}">×</button></aside>
   <div class="toast" role="status" aria-live="polite" hidden></div>
+  {% if not path.endswith('404.html') and 'privacy' not in path %}
+  <dialog id="visitor-gate" class="gate-dialog" aria-labelledby="gate-title" aria-describedby="gate-note">
+    <p class="eyebrow">{{ t.gate_kicker }}</p>
+    <h2 id="gate-title">{{ t.gate_title }}</h2>
+    <p>{{ t.gate_intro }}</p>
+    <div class="gate-options">
+      <button class="button secondary" type="button" data-answer="recruiter" data-track="gate-recruiter">{{ t.gate_recruiter }}</button>
+      <button class="button secondary" type="button" data-answer="client" data-track="gate-client">{{ t.gate_client }}</button>
+      <button class="button secondary" type="button" data-answer="developer" data-track="gate-developer">{{ t.gate_developer }}</button>
+      <button class="button secondary" type="button" data-answer="explorer" data-track="gate-explorer">{{ t.gate_explorer }}</button>
+    </div>
+    <p class="gate-note" id="gate-note">{{ t.gate_note }} <a href="{{ base }}privacy/" data-track="privacy">{{ t.privacy }}</a></p>
+  </dialog>
+  <dialog id="exit-poll" class="gate-dialog" aria-labelledby="exit-title" aria-describedby="exit-note">
+    <p class="eyebrow">{{ t.exit_kicker }}</p>
+    <h2 id="exit-title">{{ t.exit_title }}</h2>
+    <p>{{ t.exit_intro }}</p>
+    <div class="gate-options">
+      <button class="button secondary" type="button" data-answer="yes" data-track="exit-yes">{{ t.exit_yes }}</button>
+      <button class="button secondary" type="button" data-answer="partly" data-track="exit-partly">{{ t.exit_partly }}</button>
+      <button class="button secondary" type="button" data-answer="no" data-track="exit-no">{{ t.exit_no }}</button>
+    </div>
+    <p class="gate-note" id="exit-note">{{ t.gate_note }} <a href="{{ base }}privacy/" data-track="privacy">{{ t.privacy }}</a></p>
+  </dialog>
+  {% endif %}
   <dialog id="secret-dialog" class="secret-dialog notranslate" translate="no" aria-labelledby="secret-title">
     <form method="dialog"><button class="text-button" data-track="secret-terminal" aria-label="{{ 'Fechar terminal' if lang == 'pt' else ('Cerrar terminal' if lang == 'es' else 'Close terminal') }}">×</button></form>
     <div class="matrix-rain" aria-hidden="true">0101 · UFPA · λ · 1010<br>01 · &lt;/&gt; · 110 · π<br>λ · 0101 · HELLO WORLD<br>101 · SIGNAL FOUND · 01</div>
