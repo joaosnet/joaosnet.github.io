@@ -29,6 +29,16 @@
     "header",
     "page",
   ]);
+  const audiences = new Set(["recruiter", "client", "developer", "explorer"]);
+  // The entry-question answer: one of four categories, never an identifier.
+  const audience = () => {
+    try {
+      const role = localStorage.getItem("portfolio-visitor-role");
+      return audiences.has(role) ? role : "unknown";
+    } catch {
+      return "unknown";
+    }
+  };
   let enabled = true;
   try {
     enabled = localStorage.getItem(KEY) !== "true";
@@ -148,6 +158,7 @@
       modality,
       outcome,
       release: config.release,
+      audience: audience(),
     };
     queue.push(event);
     if (!isLive()) {

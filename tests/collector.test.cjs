@@ -918,3 +918,40 @@ test("report route needs the private key and returns only aggregated counts", ()
   assert.equal(res.report.element["exit-no"], 1);
   assert.doesNotMatch(JSON.stringify(res.report), /[0-9a-f]{8}-[0-9a-f]{4}-4/);
 });
+
+test("audience is optional for cached pages, validated when present, and stored last", () => {
+  const legacy = validate([event()]);
+  assert.equal(legacy[0][12], "unknown");
+  const current = validate([event({ audience: "recruiter" })]);
+  assert.equal(current[0][12], "recruiter");
+  assert.throws(() => validate([event({ audience: "ceo@example.test" })]), /enum/);
+});
+
+test("report compares with the previous period and splits elements by audience", () => {
+  const { scope, props, sheets } = runtime();
+  props.REPORT_KEY = "k".repeat(32);
+  const post = (body) =>
+    scope.doPost({ postData: { contents: JSON.stringify(body) } });
+  post({
+    version: 1,
+    events: [
+      event({ element: "cv-download", audience: "recruiter" }),
+      event({ element: "cv-download", audience: "recruiter" }),
+      event({ element: "github", audience: "developer" }),
+      event({ element: "github" }),
+    ],
+  });
+  assert.equal(sheets.EventsV1.rows[0][12], "audience");
+  // An older row, written before the audience column existed, ten days back.
+  const old = validate([event({ element: "github" })])[0].slice(0, 12);
+  old[3] = new Date(Date.now() - 10 * 86400000).toISOString();
+  sheets.EventsV1.appendRow(old);
+  const { report } = post({ type: "report", key: "k".repeat(32), days: 7 });
+  assert.equal(report.events, 4);
+  assert.deepEqual({ ...report.audience }, { recruiter: 2, developer: 1, unknown: 1 });
+  assert.equal(report.audience_elements.recruiter["cv-download"], 2);
+  assert.equal(report.audience_elements.developer.github, 1);
+  assert.equal(report.previous.events, 1);
+  assert.equal(report.previous.element.github, 1);
+  assert.equal(report.previous.audience.unknown, 1);
+});

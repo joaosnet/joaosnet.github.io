@@ -88,6 +88,35 @@ def test_project_repos_only_lists_the_owners_public_repositories():
     assert len(repos) == len(set(repos))
 
 
+def test_rotation_gives_every_project_a_turn_and_the_most_visited_two():
+    projects = {"o/a": "a", "o/b": "b", "o/c": "c", "o/d": "d"}
+    assert agent.rotation(projects, {}) == ["o/a", "o/b", "o/c", "o/d"]
+    cycle = agent.rotation(projects, {"c": 9, "a": 4, "d": 1, "zzz": 50})
+    assert sorted(set(cycle)) == sorted(projects)
+    assert cycle.count("o/c") == 2 and cycle.count("o/a") == 2 and cycle.count("o/b") == 1
+    assert all(cycle[i] != cycle[i - 1] for i in range(1, len(cycle)))
+
+
+def test_diary_entry_reports_outcomes_and_telemetry_and_mentions_the_owner():
+    telemetry = {"available": True, "events": 40, "days": 30, "name": {"page_view": 12},
+                 "element": {"gate-recruiter": 3, "exit-no": 2}, "previous": {"events": 25}}
+    entry = agent.diary_entry("joaosnet", {"o/r": "completed"}, {"o/r": "Abri o PR #5."}, telemetry,
+                              {"output_tokens": 10}, "https://example.test/run", False)
+    assert entry.startswith("@joaosnet ")
+    assert "Abri o PR #5." in entry and "### o/r" in entry
+    assert "40 eventos em 30 dias (período anterior: 25)" in entry
+    assert "recrutando 3" in entry and "não 2" in entry
+    offline = agent.diary_entry("joaosnet", {}, {}, {"available": False, "reason": "sem chave"}, {}, "", True)
+    assert "dry-run" in offline and "Telemetria indisponível: sem chave" in offline
+
+
+def test_diary_is_only_logged_in_dry_run(monkeypatch, capsys):
+    monkeypatch.setenv("DIARY_TOKEN", "unused")
+    monkeypatch.setattr(agent.requests, "Session", lambda: pytest.fail("no network in dry-run"))
+    agent.post_diary("o/r", "corpo do diário", dry_run=True)
+    assert "corpo do diário" in capsys.readouterr().out
+
+
 def test_subprocess_environment_has_no_credentials(monkeypatch):
     for name in agent.SECRET_ENV:
         monkeypatch.setenv(name, "secret")
