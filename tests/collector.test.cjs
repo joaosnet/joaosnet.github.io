@@ -955,3 +955,16 @@ test("report compares with the previous period and splits elements by audience",
   assert.equal(report.previous.element.github, 1);
   assert.equal(report.previous.audience.unknown, 1);
 });
+
+test("maintenance recreates a missing MonthlyV1 and archives expired events into it", () => {
+  const { scope, sheets } = runtime();
+  delete sheets.MonthlyV1;
+  const expired = validate([event()])[0];
+  expired[3] = new Date(Date.now() - 200 * 86400000).toISOString();
+  sheets.EventsV1.appendRow(expired);
+  scope.maintain();
+  assert.ok(sheets.MonthlyV1, "MonthlyV1 should be created");
+  assert.equal(sheets.MonthlyV1.rows[0][0], "month");
+  assert.equal(sheets.MonthlyV1.rows[1][8], 1);
+  assert.equal(sheets.EventsV1.getLastRow(), 1);
+});
