@@ -16,6 +16,8 @@ name: Continuous improvement agent
 #                       Contents, Issues and Pull requests read/write. No Workflows scope.
 #                       The built-in GITHUB_TOKEN cannot replace it: it cannot reach other
 #                       repositories, and pull requests it opens do not start CI.
+#   AGENT_OWNER_NOTES   Optional. Private standing decisions from the owner, added to the agent's
+#                       instructions without appearing in the repository.
 #   REPORT_KEY          Optional. The collector's REPORT_KEY script property (telemetry report).
 
 on:
@@ -55,6 +57,7 @@ jobs:
       AGENT_GITHUB_TOKEN: ${{ secrets.AGENT_GITHUB_TOKEN }}
       REPORT_KEY: ${{ secrets.REPORT_KEY }}
       DIARY_TOKEN: ${{ github.token }}
+      AGENT_OWNER_NOTES: ${{ secrets.AGENT_OWNER_NOTES }}
       AGENT_DRY_RUN: ${{ inputs.dry_run }}
       TARGET_REPO: ${{ inputs.repo }}
     steps:

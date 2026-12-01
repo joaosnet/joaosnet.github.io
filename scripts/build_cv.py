@@ -371,7 +371,7 @@ def generate_cvs(output, site, projects):
 
         if lang == "pt":
             p("<b>Bacharelado em Engenharia de Computação</b> — Universidade Federal do Pará (UFPA)", "CVJobTitle")
-            p("Bacharelado em andamento · Previsão de conclusão: 2026 | Belém, PA", "CVJobMeta")
+            p("Bacharelado em andamento · Previsão de conclusão: 2027 | Belém, PA", "CVJobMeta")
             p(
                 "• Destaque Acadêmico: Nota máxima (100) em Projetos de Hardware, Engenharia de Software, "
                 "Banco de Dados e Computação em Nuvem.",
@@ -380,7 +380,7 @@ def generate_cvs(output, site, projects):
             p("• Idiomas: Português (Nativo) | Inglês (Avançado) | Espanhol (Profissional)", "CVBullet")
         elif lang == "en":
             p("<b>Bachelor of Science in Computer Engineering</b> — Universidade Federal do Pará (UFPA)", "CVJobTitle")
-            p("Bachelor's degree in progress · Expected graduation: 2026 | Belém, Brazil", "CVJobMeta")
+            p("Bachelor's degree in progress · Expected graduation: 2027 | Belém, Brazil", "CVJobMeta")
             p(
                 "• Academic Honors: Maximum grade (100/100) in Hardware Design, Software Engineering, "
                 "Databases, and Cloud Computing.",
@@ -389,7 +389,7 @@ def generate_cvs(output, site, projects):
             p("• Languages: Portuguese (Native) | English (Advanced) | Spanish (Professional)", "CVBullet")
         else:
             p("<b>Grado en Ingeniería de Computación</b> — Universidade Federal do Pará (UFPA)", "CVJobTitle")
-            p("Grado en curso · Graduación prevista: 2026 | Belém, Brasil", "CVJobMeta")
+            p("Grado en curso · Graduación prevista: 2027 | Belém, Brasil", "CVJobMeta")
             p(
                 "• Distinción Académica: Calificación máxima (100/100) en Proyectos de Hardware, "
                 "Ingeniería de Software, Bases de Datos y Computación en la Nube.",
