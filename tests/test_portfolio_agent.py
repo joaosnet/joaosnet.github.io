@@ -178,3 +178,10 @@ def test_tools_edit_a_clone_and_refuse_protected_or_unchecked_changes(tmp_path, 
     workspace.checks_passed = True
     assert tools["publish_changes"].call({"title": "t", "body": "b"}).startswith("dry-run")
     assert "already published" in tools["publish_changes"].call({"title": "t", "body": "b"})
+
+
+def test_github_client_retries_idempotent_requests_on_dropped_connections(monkeypatch):
+    monkeypatch.setattr(agent.GitHub, "call", lambda self, *_, **__: {"login": "agent-user"})
+    retries = agent.GitHub("unused", dry_run=True).session.get_adapter("https://api.github.com").max_retries
+    assert retries.total >= 3
+    assert {"GET", "PUT", "DELETE"} <= set(retries.allowed_methods) and "POST" not in retries.allowed_methods
