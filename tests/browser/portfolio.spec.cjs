@@ -251,6 +251,30 @@ test("lab computes actual results and reset restores them", async ({
 
 
 
+for (const [route, lang, text] of [
+  ["/", "pt", "Sinal puro encontrado"],
+  ["/en/", "en", "Pure signal found"],
+  ["/es/", "es", "Señal pura encontrada"],
+]) {
+  test(`lab hidden signal speaks the page language at ${route}`, async ({
+    page,
+  }) => {
+    // boot.js sends a first visit to the browser's language; an explicit choice keeps the route.
+    await page.addInitScript((choice) => {
+      localStorage.setItem("portfolio-language", choice);
+    }, lang);
+    await page.goto(route);
+    // Wait for the lab's first render and for easter-eggs.js (it unhides its trigger on start).
+    await expect(page.locator("#raw-rms")).not.toHaveText("—");
+    await expect(page.locator("#secret-terminal")).toBeVisible();
+    await page.locator("#noise").fill("0");
+    await page.locator("#smoothing").fill("1");
+    // fill() emits no event when a slider already holds the value.
+    await page.locator("#smoothing").dispatchEvent("input");
+    await expect(page.locator(".signal-secret")).toContainText(text);
+  });
+}
+
 test("language switch preserves project and name", async ({ page }) => {
 
   await page.goto("/projects/dmovel/");
