@@ -1,0 +1,112 @@
+"""Guardrails of the autonomous agent. No network and no model calls."""
+
+import subprocess
+
+import pytest
+
+from scripts import portfolio_agent as agent
+
+
+@pytest.mark.parametrize(
+    "path",
+    ["../outside.txt", "/etc/passwd", "C:/Windows/win.ini", "a\\b.txt", "", ".git/config", ".env", ".env.local",
+     "config/.env.production", "docs/../../x"],
+)
+def test_paths_that_can_never_be_read(path):
+    with pytest.raises(ValueError):
+        agent.safe_relative(path, writing=False)
+
+
+@pytest.mark.parametrize(
+    "path",
+    [".github/workflows/agent.yml", ".githooks/pre-push", "analytics/collector.gs", "analytics/catalog.json",
+     "scripts/portfolio_agent.py"],
+)
+def test_guardrails_are_readable_but_not_writable(path):
+    assert agent.safe_relative(path, writing=False) == path
+    with pytest.raises(ValueError):
+        agent.safe_relative(path, writing=True)
+
+
+def test_ordinary_files_are_writable():
+    assert agent.safe_relative("templates/home.html", writing=True) == "templates/home.html"
+    assert agent.safe_relative("scripts/build_cv.py", writing=True) == "scripts/build_cv.py"
+    assert agent.safe_relative("content/./ui.json", writing=True) == "content/ui.json"
+
+
+def test_checks_verdict():
+    done = {"status": "completed", "conclusion": "success"}
+    assert agent.checks_verdict([]) == "none"
+    assert agent.checks_verdict([done, {"status": "in_progress", "conclusion": None}]) == "pending"
+    assert agent.checks_verdict([done, {"status": "completed", "conclusion": "skipped"}]) == "green"
+    assert agent.checks_verdict([done, {"status": "completed", "conclusion": "failure"}]) == "red"
+    assert agent.checks_verdict([done, {"status": "completed", "conclusion": "cancelled"}]) == "red"
+
+
+def test_project_repos_only_lists_the_owners_public_repositories():
+    repos = agent.project_repos("joaosnet")
+    assert repos and all(repo.startswith("joaosnet/") for repo in repos)
+    assert len(repos) == len(set(repos))
+
+
+def test_subprocess_environment_has_no_credentials(monkeypatch):
+    for name in agent.SECRET_ENV:
+        monkeypatch.setenv(name, "secret")
+    assert not set(agent.SECRET_ENV) & set(agent.clean_env())
+
+
+def test_telemetry_degrades_without_a_key(monkeypatch):
+    monkeypatch.delenv("REPORT_KEY", raising=False)
+    assert agent.fetch_telemetry()["available"] is False
+
+
+class FakeGitHub:
+    token, login, dry_run = "unused", "agent-user", True
+
+    def repo(self, _):
+        return {"default_branch": "main"}
+
+    def ensure_label(self, _):
+        pass
+
+    def write(self, *_, **__):
+        return {"number": 0}
+
+
+def test_tools_edit_a_clone_and_refuse_protected_or_unchecked_changes(tmp_path, monkeypatch):
+    pytest.importorskip("anthropic")
+    origin = tmp_path / "origin"
+    origin.mkdir()
+    (origin / "README.md").write_text("hello world\n", encoding="utf-8")
+    (origin / ".github").mkdir()
+    (origin / ".github" / "ci.yml").write_text("on: push\n", encoding="utf-8")
+    for command in (["init", "-q", "-b", "main"], ["add", "-A"],
+                    ["-c", "user.name=t", "-c", "user.email=t@example.test", "commit", "-q", "-m", "init"]):
+        subprocess.run(["git", *command], cwd=origin, check=True)
+
+    real_git = agent.Workspace.git
+
+    def local_clone(self, *args, **kwargs):
+        if args[0] == "clone":
+            args = ("clone", "--quiet", str(origin), ".")
+        return real_git(self, *args, **{**kwargs, "auth": False})
+
+    monkeypatch.setattr(agent.Workspace, "git", local_clone)
+    clone = tmp_path / "clone"
+    clone.mkdir()
+    workspace = agent.Workspace(FakeGitHub(), "joaosnet/joaosnet.github.io", "joaosnet", True, clone)
+    tools = {tool.name: tool for tool in workspace.tools()}
+    assert set(tools) >= {"read_file", "replace_in_file", "run_checks", "create_issue", "publish_changes"}
+    assert tools["publish_changes"].to_dict()["input_schema"]["required"] == ["title", "body"]
+
+    assert "hello world" in tools["read_file"].call({"path": "README.md"})
+    assert tools["read_file"].call({"path": ".git/config"}).startswith("ERROR")
+    assert tools["write_file"].call({"path": ".github/ci.yml", "content": "x"}).startswith("ERROR")
+    assert tools["replace_in_file"].call(
+        {"path": "README.md", "old_text": "hello", "new_text": "olá"}
+    ) == "edited README.md"
+    # The portfolio requires green checks after the last edit.
+    assert "run_checks must pass" in tools["publish_changes"].call({"title": "t", "body": "b"})
+    workspace.checks_passed = True
+    assert tools["publish_changes"].call({"title": "t", "body": "b"}).startswith("dry-run")
+    assert "already published" in tools["publish_changes"].call({"title": "t", "body": "b"})

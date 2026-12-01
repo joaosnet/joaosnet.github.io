@@ -1,0 +1,116 @@
+name: Continuous improvement agent
+
+# Claude studies telemetry, issues and code, then opens issues and pull requests in the
+# portfolio and in one showcased project per run. scripts/portfolio_agent.py merges its own
+# pull requests once their CI is green.
+#
+# Claude credentials, one of:
+#   Workload Identity Federation (preferred, no stored key). Repository variables:
+#     ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID, ANTHROPIC_SERVICE_ACCOUNT_ID,
+#     and ANTHROPIC_WORKSPACE_ID when the rule covers more than one workspace.
+#     Rule subject: repo:<owner>/<repo>:ref:refs/heads/main, audience https://api.anthropic.com
+#   or the secret ANTHROPIC_API_KEY.
+#
+# Secrets:
+#   AGENT_GITHUB_TOKEN  Fine-grained PAT limited to the portfolio and project repositories:
+#                       Contents, Issues and Pull requests read/write. No Workflows scope.
+#                       The built-in GITHUB_TOKEN cannot replace it: it cannot reach other
+#                       repositories, and pull requests it opens do not start CI.
+#   REPORT_KEY          Optional. The collector's REPORT_KEY script property (telemetry report).
+
+on:
+  schedule:
+    - cron: "0 6 * * 1,4" # Mondays and Thursdays at 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "owner/name to work on (empty: portfolio + next project in rotation)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Analyse only: no issues, pushes or merges"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write # GitHub OIDC token exchanged for a short-lived Claude credential
+
+concurrency:
+  group: improvement-agent
+  cancel-in-progress: false
+
+jobs:
+  agent:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+      ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+      CLAUDE_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      AGENT_GITHUB_TOKEN: ${{ secrets.AGENT_GITHUB_TOKEN }}
+      REPORT_KEY: ${{ secrets.REPORT_KEY }}
+      AGENT_DRY_RUN: ${{ inputs.dry_run }}
+      TARGET_REPO: ${{ inputs.repo }}
+    steps:
+      - name: Require agent credentials
+        id: ready
+        run: |
+          if [ -z "$AGENT_GITHUB_TOKEN" ] || { [ -z "$ANTHROPIC_FEDERATION_RULE_ID" ] && [ -z "$CLAUDE_API_KEY" ]; }; then
+            echo "::warning::AGENT_GITHUB_TOKEN plus federation variables or ANTHROPIC_API_KEY are required; skipping."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          python-version: "3.14"
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          node-version: "24"
+
+      - name: Install the agent
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          python -m pip install uv==0.11.28
+          uv sync --frozen --extra agent
+
+      - name: Run the agent
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          if [ -n "$ANTHROPIC_FEDERATION_RULE_ID" ]; then
+            # The GitHub OIDC token lives about five minutes and the SDK re-reads the file on
+            # every refresh, so keep it fresh for the whole run.
+            export ANTHROPIC_IDENTITY_TOKEN_FILE="$RUNNER_TEMP/claude-identity-token"
+            fetch_token() {
+              curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+                "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" \
+                | jq -er .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE.new" \
+                && mv "$ANTHROPIC_IDENTITY_TOKEN_FILE.new" "$ANTHROPIC_IDENTITY_TOKEN_FILE"
+            }
+            (umask 077; fetch_token)
+            ( while sleep 180; do fetch_token || true; done ) &
+            [ -n "$ANTHROPIC_WORKSPACE_ID" ] || unset ANTHROPIC_WORKSPACE_ID
+          else
+            # An API key outranks federation in the SDK, so it is only exported as a fallback.
+            export ANTHROPIC_API_KEY="$CLAUDE_API_KEY"
+            unset ANTHROPIC_FEDERATION_RULE_ID ANTHROPIC_ORGANIZATION_ID ANTHROPIC_SERVICE_ACCOUNT_ID ANTHROPIC_WORKSPACE_ID
+          fi
+          unset CLAUDE_API_KEY
+          if [ -n "$TARGET_REPO" ]; then
+            uv run python scripts/portfolio_agent.py --repo "$TARGET_REPO"
+          else
+            uv run python scripts/portfolio_agent.py
+          fi

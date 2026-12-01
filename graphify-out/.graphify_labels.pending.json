@@ -3,7 +3,7 @@
   "2": "test_env_variables.py",
   "4": "João Natividade · Portafolio",
   "6": "build_site.py",
-  "11": "reveal.js",
+  "11": ".tools",
   "13": "with",
   "14": "João Natividade · Portfólio",
   "15": "jobs",
@@ -24,7 +24,9 @@
   "38": "status-bar.js",
   "39": "content/HANDOVER.md",
   "40": "brand/HANDOVER.md",
-  "41": "json",
+  "41": "portfolio_agent.py",
   "43": "reveal.js",
-  "136": "build_site.py"
+  "45": "steps",
+  "47": "gate.js",
+  "136": "pathlib"
 }

@@ -327,6 +327,7 @@ def build(output=None):
         "assets/js/boot.js",
         "assets/js/portfolio.js",
         "assets/js/analytics.js",
+        "assets/js/gate.js",
         "assets/js/languages.js",
         "assets/js/easter-eggs.js",
         "assets/js/animations/orchestrator.js",

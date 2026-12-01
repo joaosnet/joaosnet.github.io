@@ -891,3 +891,30 @@ test("setupDashboard formats OS, Tablet, and closes all visit totals without orp
   assert.equal(sheets.Dashboard.rows[10][7], 2); // iOS / iPadOS (1 iOS + 1 iPadOS)
   assert.equal(sheets.Dashboard.rows[11][7], 1); // ChromeOS / Outros
 });
+
+test("report route needs the private key and returns only aggregated counts", () => {
+  const { scope, props } = runtime();
+  const post = (body) =>
+    scope.doPost({ postData: { contents: JSON.stringify(body) } });
+  post({
+    version: 1,
+    events: [
+      event({ element: "gate-recruiter", section: "page" }),
+      event({ element: "gate-recruiter", section: "page" }),
+      event({ element: "exit-no", section: "page" }),
+    ],
+  });
+  // Disabled until the owner configures a long REPORT_KEY.
+  assert.equal(post({ type: "report", key: "" }).ok, false);
+  props.REPORT_KEY = "short";
+  assert.equal(post({ type: "report", key: "short" }).ok, false);
+  props.REPORT_KEY = "k".repeat(32);
+  assert.equal(post({ type: "report", key: "wrong" }).ok, false);
+  const res = post({ type: "report", key: "k".repeat(32), days: 7 });
+  assert.equal(res.ok, true);
+  assert.equal(res.report.days, 7);
+  assert.equal(res.report.events, 3);
+  assert.equal(res.report.element["gate-recruiter"], 2);
+  assert.equal(res.report.element["exit-no"], 1);
+  assert.doesNotMatch(JSON.stringify(res.report), /[0-9a-f]{8}-[0-9a-f]{4}-4/);
+});
