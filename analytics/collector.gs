@@ -1045,7 +1045,7 @@ function setup() {
   if (!visitas.getLastRow()) visitas.appendRow(VISIT_FIELDS);
   visitas.setFrozenRows(1);
 
-  ["Dashboard"].forEach(function (name) {
+  ["MonthlyV1", "Dashboard"].forEach(function (name) {
     if (!book.getSheetByName(name)) book.insertSheet(name);
   });
 
@@ -1106,7 +1106,10 @@ function maintain() {
 
     var events = book.getSheetByName("EventsV1") || book.getSheetByName("Eventos");
     if (!events) return;
-    var summary = book.getSheetByName("MonthlyV1");
+    // Created on demand: without it, expired events would be deleted with no monthly totals kept.
+    var summary =
+      book.getSheetByName("MonthlyV1") ||
+      (typeof book.insertSheet === "function" ? book.insertSheet("MonthlyV1") : null);
 
     var rows =
       events.getLastRow() > 1
