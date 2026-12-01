@@ -28,6 +28,8 @@ import time
 from pathlib import Path, PurePosixPath
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL = "claude-opus-5-5"
@@ -308,6 +310,11 @@ class GitHub:
         self.token = token
         self.dry_run = dry_run
         self.session = requests.Session()
+        # The model can work for many minutes between calls, and GitHub closes idle connections.
+        # Retry the idempotent requests instead of failing the run on a dropped connection.
+        retries = Retry(total=4, backoff_factor=2, status_forcelist=(502, 503, 504),
+                        allowed_methods=frozenset({"GET", "PUT", "DELETE"}))
+        self.session.mount("https://", HTTPAdapter(max_retries=retries))
         self.session.headers.update({
             "Authorization": f"Bearer {token}",
             "Accept": "application/vnd.github+json",
