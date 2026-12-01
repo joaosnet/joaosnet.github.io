@@ -251,6 +251,21 @@ test("lab computes actual results and reset restores them", async ({
 
 
 
+for (const [route, text] of [
+  ["/", "Sinal puro encontrado"],
+  ["/en/", "Pure signal found"],
+  ["/es/", "Señal pura encontrada"],
+]) {
+  test(`lab hidden signal speaks the page language at ${route}`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    await page.locator("#noise").fill("0");
+    await page.locator("#smoothing").fill("1");
+    await expect(page.locator(".signal-secret")).toContainText(text);
+  });
+}
+
 test("language switch preserves project and name", async ({ page }) => {
 
   await page.goto("/projects/dmovel/");

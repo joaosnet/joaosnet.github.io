@@ -59,10 +59,12 @@
     const note = document.createElement("p");
     note.className = "signal-secret";
     note.setAttribute("role", "status");
-    note.textContent =
-      document.body.dataset.lang === "pt"
-        ? "✦ Sinal puro encontrado. Às vezes, a melhor solução é remover o que atrapalha."
-        : "✦ Pure signal found. Sometimes the best solution is removing what gets in the way.";
+    const messages = {
+      pt: "✦ Sinal puro encontrado. Às vezes, a melhor solução é remover o que atrapalha.",
+      es: "✦ Señal pura encontrada. A veces, la mejor solución es quitar lo que estorba.",
+      en: "✦ Pure signal found. Sometimes the best solution is removing what gets in the way.",
+    };
+    note.textContent = messages[document.body.dataset.lang] || messages.en;
     document.querySelector(".lab-info").append(note);
   };
   document.getElementById("noise")?.addEventListener("input", revealSignal);
