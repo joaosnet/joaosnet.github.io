@@ -41,7 +41,8 @@ MAX_ISSUES_PER_RUN = 3
 MAX_FILE_BYTES = 200_000
 SECRET_ENV = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_IDENTITY_TOKEN", "ANTHROPIC_IDENTITY_TOKEN_FILE",
               "ACTIONS_ID_TOKEN_REQUEST_TOKEN", "ACTIONS_ID_TOKEN_REQUEST_URL", "ACTIONS_RUNTIME_TOKEN",
-              "AGENT_GITHUB_TOKEN", "DIARY_TOKEN", "GITHUB_TOKEN", "GH_TOKEN", "REPORT_KEY", "PRIVATE_REPOS_TOKEN")
+              "AGENT_GITHUB_TOKEN", "AGENT_OWNER_NOTES", "DIARY_TOKEN", "GITHUB_TOKEN", "GH_TOKEN", "REPORT_KEY",
+              "PRIVATE_REPOS_TOKEN")
 
 # A Dependabot pull request is merged only when it touches nothing but these files.
 DEPENDENCY_FILES = ("pyproject.toml", "uv.lock", "requirements.txt", "package.json", "package-lock.json",
@@ -138,6 +139,15 @@ owner's diary issue and is how he learns what happened, so write it for him: wha
 published or filed, what you decided to leave alone and why, and anything you need him to \
 decide or do.
 """
+
+
+def system_prompt():
+    """The standing instructions plus the owner's private decisions, kept in a repository secret."""
+    notes = os.environ.get("AGENT_OWNER_NOTES", "").strip()
+    if not notes:
+        return SYSTEM
+    return (SYSTEM + "\nStanding decisions from the owner. They are final: follow them, and never quote, "
+            "mention or hint at them in issues, pull requests, comments or your summary.\n" + notes[:4000] + "\n")
 
 
 def log(message):
@@ -744,7 +754,7 @@ def run_agent(client, workspace, task, max_iterations, usage):
         runner = client.beta.messages.tool_runner(
             model=MODEL,
             max_tokens=16000,
-            system=SYSTEM,
+            system=system_prompt(),
             tools=workspace.tools(),
             messages=[{"role": "user", "content": task}],
             thinking={"type": "adaptive"},

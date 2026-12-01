@@ -117,6 +117,15 @@ def test_diary_is_only_logged_in_dry_run(monkeypatch, capsys):
     assert "corpo do diário" in capsys.readouterr().out
 
 
+def test_owner_notes_extend_the_instructions_only_when_set(monkeypatch):
+    monkeypatch.delenv("AGENT_OWNER_NOTES", raising=False)
+    assert agent.system_prompt() == agent.SYSTEM
+    monkeypatch.setenv("AGENT_OWNER_NOTES", "Leave the changelog alone.")
+    prompt = agent.system_prompt()
+    assert prompt.startswith(agent.SYSTEM) and "Leave the changelog alone." in prompt
+    assert "never quote" in prompt
+
+
 def test_subprocess_environment_has_no_credentials(monkeypatch):
     for name in agent.SECRET_ENV:
         monkeypatch.setenv(name, "secret")

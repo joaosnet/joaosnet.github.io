@@ -311,6 +311,8 @@ def build(output=None):
                 csp=page_csp,
                 schema=schema,
                 cv=f"/docs/cv-joao-natividade-{lang}.pdf",
+                # Footer and visitor counter follow the build date; the daily rebuild keeps it current.
+                year=datetime.now(timezone.utc).year,
             )
             html = env.get_template(template).render(**context)
             track_ids.update(re.findall(r'data-track="([a-z0-9-]+)"', html))
