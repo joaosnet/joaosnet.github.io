@@ -40,6 +40,10 @@ SECRET_ENV = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_IDENTITY_T
               "ACTIONS_ID_TOKEN_REQUEST_TOKEN", "ACTIONS_ID_TOKEN_REQUEST_URL", "ACTIONS_RUNTIME_TOKEN",
               "AGENT_GITHUB_TOKEN", "GITHUB_TOKEN", "GH_TOKEN", "REPORT_KEY", "PRIVATE_REPOS_TOKEN")
 
+# A Dependabot pull request is merged only when it touches nothing but these files.
+DEPENDENCY_FILES = ("pyproject.toml", "uv.lock", "requirements.txt", "package.json", "package-lock.json",
+                    "Cargo.toml", "Cargo.lock", "pubspec.yaml", "pubspec.lock")
+
 # Never readable: credentials and git internals.
 UNREADABLE = (".git", ".env")
 # Never writable: the agent's own guardrails, CI, and the telemetry contract. Changing the
@@ -169,6 +173,10 @@ def checks_verdict(runs):
     return "red"
 
 
+def only_dependency_files(names):
+    return bool(names) and all(PurePosixPath(name).name in DEPENDENCY_FILES for name in names)
+
+
 def project_repos(owner):
     """Public repositories of the owner that the portfolio showcases."""
     repos = []
@@ -245,6 +253,15 @@ class GitHub:
             and p["user"]["login"] == self.login
         ]
 
+    def dependency_pulls(self, repo):
+        pulls = self.call("GET", f"/repos/{repo}/pulls", params={"state": "open", "per_page": 50})
+        return [
+            p for p in pulls
+            if p["user"]["login"] == "dependabot[bot]" and p["user"]["type"] == "Bot"
+            and p["head"]["ref"].startswith("dependabot/") and not p.get("draft")
+            and p["head"]["repo"] and p["head"]["repo"]["full_name"].lower() == repo.lower()
+        ]
+
     def verdict(self, repo, sha):
         runs = self.call("GET", f"/repos/{repo}/commits/{sha}/check-runs", params={"per_page": 100})
         return checks_verdict(runs.get("check_runs", []))
@@ -284,6 +301,27 @@ def settle_pull_requests(gh, repo, wait_seconds):
         if not waiting or time.monotonic() >= deadline or gh.dry_run:
             return results
         time.sleep(30)
+
+
+def settle_dependency_pulls(gh, repo):
+    """Merge Dependabot updates that only touch manifests or lockfiles and have green CI."""
+    results = {}
+    for pull in gh.dependency_pulls(repo):
+        number, sha = pull["number"], pull["head"]["sha"]
+        files = gh.call("GET", f"/repos/{repo}/pulls/{number}/files", params={"per_page": 100})
+        if len(files) >= 100 or not only_dependency_files([item["filename"] for item in files]):
+            results[number] = "left: changes more than dependency files"
+        elif gh.verdict(repo, sha) != "green":
+            results[number] = "left: CI is not green"
+        else:
+            try:
+                gh.write("PUT", f"/repos/{repo}/pulls/{number}/merge", json={"merge_method": "squash", "sha": sha})
+                results[number] = "would merge (dry-run)" if gh.dry_run else "merged"
+                log(f"  Dependabot {repo}#{number}: {results[number]}")
+            except RuntimeError:
+                # Usually a conflict after an earlier merge; Dependabot rebases it by itself.
+                results[number] = "left: not mergeable yet"
+    return results
 
 
 class Workspace:
@@ -648,11 +686,13 @@ def improve(client, gh, repo, owner, is_portfolio, telemetry, args, usage):
     try:
         if gh.repo(repo).get("archived"):
             return "skipped: archived"
+        dependencies = settle_dependency_pulls(gh, repo)
+        note = f"; Dependabot: {dependencies}" if dependencies else ""
         settled = settle_pull_requests(gh, repo, 0)
         open_pulls = gh.agent_pulls(repo)
         failing = next((p for p in open_pulls if settled.get(p["number"]) == "failing checks"), None)
         if open_pulls and not failing:
-            return f"skipped: earlier pull request still open ({settled})"
+            return f"skipped: earlier pull request still open ({settled})" + note
         with tempfile.TemporaryDirectory(prefix="agent-", ignore_cleanup_errors=True) as directory:
             workspace = Workspace(gh, repo, owner, is_portfolio, directory)
             if failing:
@@ -662,7 +702,7 @@ def improve(client, gh, repo, owner, is_portfolio, telemetry, args, usage):
             published = workspace.published
         if published and not gh.dry_run:
             outcome += f"; pull requests: {settle_pull_requests(gh, repo, args.merge_wait)}"
-        return outcome
+        return outcome + note
     except (RuntimeError, requests.RequestException, OSError) as error:
         return f"failed: {error}"
 

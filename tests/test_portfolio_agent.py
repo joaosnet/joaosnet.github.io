@@ -43,6 +43,45 @@ def test_checks_verdict():
     assert agent.checks_verdict([done, {"status": "completed", "conclusion": "cancelled"}]) == "red"
 
 
+def test_dependabot_merges_are_limited_to_manifests_and_lockfiles():
+    assert agent.only_dependency_files(["uv.lock"])
+    assert agent.only_dependency_files(["package.json", "package-lock.json", "tools/pyproject.toml"])
+    assert not agent.only_dependency_files([])
+    assert not agent.only_dependency_files(["uv.lock", ".github/workflows/validate.yml"])
+    assert not agent.only_dependency_files(["package.json", "scripts/postinstall.js"])
+
+
+class DependabotGitHub:
+    dry_run = False
+
+    def __init__(self, files, runs, mergeable=True):
+        self.files, self.runs, self.mergeable, self.merged = files, runs, mergeable, []
+
+    def dependency_pulls(self, _):
+        return [{"number": 7, "head": {"sha": "abc"}}]
+
+    def call(self, *_, **__):
+        return [{"filename": name} for name in self.files]
+
+    def verdict(self, *_):
+        return agent.checks_verdict(self.runs)
+
+    def write(self, method, path, **_):
+        if not self.mergeable:
+            raise RuntimeError("405")
+        self.merged.append(path)
+
+
+def test_dependabot_pull_requests_merge_only_when_safe_and_green():
+    green = [{"status": "completed", "conclusion": "success"}]
+    red = [{"status": "completed", "conclusion": "failure"}]
+    ok = DependabotGitHub(["uv.lock"], green)
+    assert agent.settle_dependency_pulls(ok, "o/r") == {7: "merged"} and ok.merged
+    for gh in (DependabotGitHub(["uv.lock"], red), DependabotGitHub(["uv.lock"], []),
+               DependabotGitHub(["uv.lock", "setup.py"], green), DependabotGitHub(["uv.lock"], green, False)):
+        assert agent.settle_dependency_pulls(gh, "o/r")[7].startswith("left") and not gh.merged
+
+
 def test_project_repos_only_lists_the_owners_public_repositories():
     repos = agent.project_repos("joaosnet")
     assert repos and all(repo.startswith("joaosnet/") for repo in repos)
