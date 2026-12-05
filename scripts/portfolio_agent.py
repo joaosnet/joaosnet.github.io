@@ -784,6 +784,9 @@ class Workspace:
 
             Args:
                 path: Address of the page inside the site, such as "/", "/en/" or "/projects/dmovel/".
+                    The browser speaks the language of the address: English under "/en/", Spanish
+                    under "/es/", Brazilian Portuguese anywhere else. When the page sends the
+                    visitor to another address, the answer says so in redirected_to.
                 viewport: "desktop" is 1440x900. "mobile" is a 390x844 phone with touch.
                 color_scheme: The visitor's system theme, "dark" or "light".
                 whole_page: False for one screen. True for the whole page on one sheet: columns read
@@ -834,7 +837,7 @@ class Workspace:
             links, console errors, and what the page tried to load from other sites.
 
             Args:
-                path: Address of the page inside the site, such as "/", "/en/" or "/projects/dmovel/".
+                path: Address of the page inside the site, as in view_page.
                 viewport: "desktop" is 1440x900. "mobile" is a 390x844 phone with touch.
                 color_scheme: The visitor's system theme, "dark" or "light".
                 actions: Up to 6 steps a visitor takes before measuring, as in view_page.

@@ -834,9 +834,9 @@
     "semantic_hash": ""
   },
   "scripts/portfolio_agent.py": {
-    "mtime": 1796433993.1774364,
-    "seen": 1796434137.5355396,
-    "ast_hash": "b7721e5d11c4cd389a3a2f86867d6a19",
+    "mtime": 1796434387.3452737,
+    "seen": 1796434494.5172553,
+    "ast_hash": "ec9304456616af90bd45d43988a84626",
     "semantic_hash": ""
   },
   "tests/test_portfolio_agent.py": {
@@ -930,15 +930,15 @@
     "semantic_hash": ""
   },
   "scripts/page_probe.cjs": {
-    "mtime": 1796434097.4812713,
-    "seen": 1796434137.5355382,
-    "ast_hash": "8a195c3ebbc2c346ce554de9541c29ca",
+    "mtime": 1796434367.8646967,
+    "seen": 1796434494.5172536,
+    "ast_hash": "2f89a2c16bbe16de11bca1606895ff27",
     "semantic_hash": ""
   },
   "tests/browser/page_probe.spec.cjs": {
-    "mtime": 1796433953.6960652,
-    "seen": 1796434137.535544,
-    "ast_hash": "5c24a3312d5cab24ac39be277ce5ec47",
+    "mtime": 1796434393.2976482,
+    "seen": 1796434494.5172613,
+    "ast_hash": "9c9ce1a851d28adc6eea83370b3a6802",
     "semantic_hash": ""
   },
   "tests/page_probe.test.cjs": {

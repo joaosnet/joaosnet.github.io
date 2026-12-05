@@ -54,6 +54,22 @@ test.describe("page probe", () => {
     expect(JSON.stringify(facts).length).toBeLessThan(20000);
   });
 
+  test("opens each language as a visitor who speaks it, and says when a page sends them elsewhere", async () => {
+    // The site sends a visitor to the pages in their browser's language. To look at the
+    // English and Spanish pages, the probe's browser has to speak English and Spanish.
+    for (const [address, language, spoken] of [["/", "pt-BR", "pt-BR"], ["/en/", "en", "en-US"], ["/es/", "es", "es-ES"],
+                                               ["/en/projects/dmovel/", "en", "en-US"]]) {
+      const facts = await probe(dist, "--mode", "measure", "--path", address, "--viewport", "mobile");
+      expect(facts.error || "").toBe("");
+      expect([address, facts.page.lang, facts.browser_language]).toEqual([address, language, spoken]);
+      expect(facts.redirected_to).toBeUndefined();
+    }
+    // A folder asked for without its closing slash lands on the page, and the answer says so.
+    const moved = await probe(dist, "--mode", "measure", "--path", "/services");
+    expect(moved.error || "").toBe("");
+    expect(moved.redirected_to).toBe("/services/");
+  });
+
   test("pictures one screen and the whole page within what one image may cost", async ({}, testInfo) => {
     const screen = testInfo.outputPath("screen.jpg");
     const shot = await probe(dist, "--mode", "screen", "--path", "/en/", "--viewport", "desktop", "--scheme", "light",

@@ -28,6 +28,9 @@ const VIEWPORTS = {
   // Twice the pixels of a 390 px phone, so small text is as readable as it is on the device.
   mobile: { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
 };
+// The browser speaks the language of the address it is sent to, as the visitor of that page does.
+const LOCALES = { en: "en-US", es: "es-ES" };
+const DEFAULT_LOCALE = "pt-BR";
 const MODES = ["screen", "sheet", "measure"];
 const SCHEMES = ["dark", "light"];
 const MAX_ACTIONS = 6;
@@ -676,7 +679,7 @@ async function captureSheet(browser, page, options) {
                + "Look at it with single screens at several scroll_to positions" })) } : {}) };
 }
 
-async function measurePage(browser, page, site, errors) {
+async function measurePage(browser, page, site, errors, visitor) {
   const facts = await page.evaluate(inPage(measureStatic));
   facts.weight = { first_load: weigh(site.log) };
   const modal = facts.entry.open_dialogs.some((dialog) => dialog.modal);
@@ -743,7 +746,7 @@ async function measurePage(browser, page, site, errors) {
   }
 
   // The same page for a visitor who asked the system for less motion.
-  const calm = await browser.newContext({ viewport: page.viewportSize(), reducedMotion: "reduce", serviceWorkers: "block" });
+  const calm = await browser.newContext({ ...visitor, reducedMotion: "reduce" });
   try {
     const quiet = await calm.newPage();
     await quiet.goto(page.url().split("#")[0], { waitUntil: "load", timeout: 20000 });
@@ -797,11 +800,15 @@ async function main() {
   }
   try {
     const viewport = VIEWPORTS[options.viewport];
-    const context = await browser.newContext({
+    // A site may send a visitor to the pages in the language of their browser before anything
+    // is painted. To see the page that was asked for, the browser speaks its language.
+    const spoken = /^\/(en|es)(?=\/|$)/.exec(options.path);
+    const visitor = {
       viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: viewport.deviceScaleFactor,
-      isMobile: viewport.isMobile, hasTouch: viewport.hasTouch, locale: "pt-BR", timezoneId: "America/Belem",
-      colorScheme: options.scheme, reducedMotion: "no-preference", serviceWorkers: "block", acceptDownloads: false,
-    });
+      isMobile: viewport.isMobile, hasTouch: viewport.hasTouch, locale: spoken ? LOCALES[spoken[1]] : DEFAULT_LOCALE,
+      timezoneId: "America/Belem", colorScheme: options.scheme, serviceWorkers: "block", acceptDownloads: false,
+    };
+    const context = await browser.newContext({ ...visitor, reducedMotion: "no-preference" });
     context.setDefaultTimeout(8000);
     const page = await context.newPage();
     const errors = [];
@@ -823,15 +830,20 @@ async function main() {
     await page.addInitScript(observePage);
     await page.goto(origin + start, { waitUntil: "load", timeout: 20000 });
     await settle(page);
+    // Said out loud when the page sent the visitor somewhere else: the picture is of that place.
+    const landed = new URL(page.url());
+    const moved = landed.origin === origin && landed.pathname !== start.split(/[?#]/)[0]
+      ? { redirected_to: landed.pathname.slice(options.prefix ? options.prefix.length + 1 : 0) || "/" } : {};
     await runActions(page, options.actions);
 
     let result;
     if (options.mode === "screen") result = await captureScreen(page, options);
     else if (options.mode === "sheet") result = await captureSheet(browser, page, options);
-    else result = await measurePage(browser, page, site, errors);
+    else result = await measurePage(browser, page, site, errors, visitor);
     if (result.image) result.image.bytes = fs.statSync(options.out).size;
-    return { ok: true, mode: options.mode, path: options.path, viewport: options.viewport, scheme: options.scheme,
-             ...result, console_errors: errors.length, blocked_outside_requests: [...outside].slice(0, 8) };
+    return { ok: true, mode: options.mode, path: options.path, ...moved, viewport: options.viewport,
+             scheme: options.scheme, browser_language: visitor.locale, ...result, console_errors: errors.length,
+             blocked_outside_requests: [...outside].slice(0, 8) };
   } finally {
     await browser.close().catch(() => {});
     await site.close();
