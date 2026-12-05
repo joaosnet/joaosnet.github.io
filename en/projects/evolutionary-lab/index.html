@@ -100,6 +100,9 @@
               <button type="button" class="palette-preset preset-amber" data-hue="35" data-track="theme-palette" aria-label="Amber 35°" title="Amber (35°)"></button>
               <button type="button" class="palette-preset preset-rose" data-hue="330" data-track="theme-palette" aria-label="Rose 330°" title="Rose (330°)"></button>
             </div>
+            <div class="palette-pointer-row" data-pointer-row hidden>
+              <button type="button" class="pointer-toggle" data-pointer-toggle aria-pressed="true"><span class="pointer-toggle-track" aria-hidden="true"><span class="pointer-toggle-thumb"></span></span><span>Cursor and pointer effects</span></button>
+            </div>
           </div>
         </div>
         <a class="header-contact" href="/en/#contact" data-track="header-contact">Let&#39;s talk <span aria-hidden="true">↗</span></a>
@@ -109,9 +112,11 @@
   <main id="main-content" tabindex="-1">
 <article class="case-page container" data-section="case" data-project="evolutionary-lab"><a class="back-link" href="/en/#projects" data-track="case-back">← Back to projects</a><div class="case-hero"><div><p class="eyebrow">Algorithms · Visualization</p><p class="case-name">Evolutionary Lab</p><h1>Algorithms you can actually watch.</h1><p class="case-summary">A browser-based lab comparing genetic algorithms, particle swarm optimization and differential evolution on benchmark functions.</p><p class="case-status"><span class="tiny-dot" aria-hidden="true"></span>Public interactive demo</p><ul class="tags"><li>JavaScript</li><li>Plotly</li><li>AG</li><li>PSO</li><li>ED</li></ul><div class="case-actions"><a class="button primary" href="https://github.com/joaosnet/evolutionary-optimization-viz-ag-pso" target="_blank" rel="noopener noreferrer" data-track="case-code">Code on GitHub ↗</a><a class="button secondary" href="https://joaosnet.github.io/evolutionary-optimization-viz-ag-pso/" target="_blank" rel="noopener noreferrer" data-track="case-demo">Open demo ↗</a></div></div>
 <div class="project-visual visual-optimization" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/joaosnet_evolutionary-optimization-viz-ag-pso_demo.webp?v=87459248" alt="" loading="lazy" width="600" height="338">
+  <img class="project-card-image" src="/assets/project-images/joaosnet_evolutionary-optimization-viz-ag-pso_demo.webp?v=87459248" alt="" loading="lazy" decoding="async" width="600" height="338">
   <span class="visual-index">04 / Evolutionary Lab</span>
-  <div class="contour-map"><div class="contour c1"></div><div class="contour c2"></div><div class="contour c3"></div><div class="contour c4"></div><div class="contour c5"></div><span class="point p1"></span><span class="point p2"></span><span class="point p3"></span><span class="point p4"></span><span class="point p5"></span><span class="point p6"></span></div><span class="visual-caption">AG / PSO / ED → f(x, y)</span>
+  <div class="contour-map"><div class="contour c1"></div><div class="contour c2"></div><div class="contour c3"></div><div class="contour c4"></div><div class="contour c5"></div><span class="point p1"></span><span class="point p2"></span><span class="point p3"></span><span class="point p4"></span><span class="point p5"></span><span class="point p6"></span></div>
+  
+  <span class="visual-caption">AG / PSO / ED → f(x, y)</span>
 </div>
 </div>
 
@@ -172,9 +177,10 @@
   <div class="toast" role="status" aria-live="polite" hidden></div>
   
   <dialog id="visitor-gate" class="gate-dialog" aria-labelledby="gate-title" aria-describedby="gate-note">
-    <p class="eyebrow">Before you enter</p>
+    <button class="gate-close" type="button" data-dismiss aria-label="Not now" title="Not now">×</button>
+    <p class="eyebrow">Quick question</p>
     <h2 id="gate-title">What brings you here?</h2>
-    <p>One quick answer helps improve this portfolio for the people who visit it.</p>
+    <p class="gate-intro">One quick answer helps improve this portfolio for the people who visit it.</p>
     <div class="gate-options">
       <button class="button secondary" type="button" data-answer="recruiter" data-track="gate-recruiter">I&#39;m hiring</button>
       <button class="button secondary" type="button" data-answer="client" data-track="gate-client">I have a project</button>
@@ -184,9 +190,10 @@
     <p class="gate-note" id="gate-note">Anonymous answer: only the chosen option is recorded, nothing that identifies you. <a href="/en/privacy/" data-track="privacy">Privacy</a></p>
   </dialog>
   <dialog id="exit-poll" class="gate-dialog" aria-labelledby="exit-title" aria-describedby="exit-note">
+    <button class="gate-close" type="button" data-dismiss aria-label="Not now" title="Not now">×</button>
     <p class="eyebrow">Before you go</p>
     <h2 id="exit-title">Did you find what you were looking for?</h2>
-    <p>Your answer guides the next improvements to this site.</p>
+    <p class="gate-intro">Your answer guides the next improvements to this site.</p>
     <div class="gate-options">
       <button class="button secondary" type="button" data-answer="yes" data-track="exit-yes">Yes</button>
       <button class="button secondary" type="button" data-answer="partly" data-track="exit-partly">Partly</button>

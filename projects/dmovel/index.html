@@ -100,6 +100,9 @@
               <button type="button" class="palette-preset preset-amber" data-hue="35" data-track="theme-palette" aria-label="Amber 35°" title="Amber (35°)"></button>
               <button type="button" class="palette-preset preset-rose" data-hue="330" data-track="theme-palette" aria-label="Rose 330°" title="Rose (330°)"></button>
             </div>
+            <div class="palette-pointer-row" data-pointer-row hidden>
+              <button type="button" class="pointer-toggle" data-pointer-toggle aria-pressed="true"><span class="pointer-toggle-track" aria-hidden="true"><span class="pointer-toggle-thumb"></span></span><span>Cursor e efeitos do ponteiro</span></button>
+            </div>
           </div>
         </div>
         <a class="header-contact" href="/#contact" data-track="header-contact">Vamos conversar <span aria-hidden="true">↗</span></a>
@@ -109,10 +112,12 @@
   <main id="main-content" tabindex="-1">
 <article class="case-page container" data-section="case" data-project="dmovel"><a class="back-link" href="/#projects" data-track="case-back">← Voltar aos projetos</a><div class="case-hero"><div><p class="eyebrow">Produto &amp; Engenharia · LaPS / UFPA</p><p class="case-name">DMóvel</p><h1>Um projeto, diferentes telas: acessibilidade móvel, backend AWS e telemetria.</h1><p class="case-summary">Ecossistema de tecnologia assistiva com aplicativo móvel em Flutter, backend em FastAPI hospedado na AWS e dashboards analíticos de dados. Coautoria de software registrado no INPI (BR512025004902-1).</p><p class="case-status"><span class="tiny-dot" aria-hidden="true"></span>Estágio concluído com nota máxima 10,0 · Software Registrado no INPI</p><ul class="tags"><li>Flutter</li><li>Dart</li><li>FastAPI</li><li>AWS</li><li>Dash</li></ul><div class="case-actions"><a class="button primary" href="https://github.com/LAPSHub/dmovel_web_app" target="_blank" rel="noopener noreferrer" data-track="case-code">Código no GitHub ↗</a><a class="button secondary" href="https://lapshub.github.io/dmovel_web_app/" target="_blank" rel="noopener noreferrer" data-track="case-demo">Abrir demonstração ↗</a></div></div>
 <div class="project-visual visual-mobile" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/LAPSHub_dmovel_web_app_banner.png?v=a04bcae1" alt="" loading="lazy" width="600" height="338">
+  <img class="project-card-image" src="/assets/project-images/LAPSHub_dmovel_web_app_banner.png?v=a04bcae1" alt="" loading="lazy" decoding="async" width="600" height="338">
   <span class="visual-index">02 / DMóvel</span>
-  <div class="device-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><span class="device-logo">D<span>m</span></span><div class="device-lines"><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i><i></i></div></div></div><span class="visual-caption">WEB + MOBILE / LAPSHub</span>
+  <div class="device-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><span class="device-logo">D<span>m</span></span><div class="device-lines"><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i><i></i></div></div></div>
   
+  
+  <span class="visual-caption">WEB + MOBILE / LAPSHub</span>
 </div>
 </div>
 
@@ -178,9 +183,10 @@
   <div class="toast" role="status" aria-live="polite" hidden></div>
   
   <dialog id="visitor-gate" class="gate-dialog" aria-labelledby="gate-title" aria-describedby="gate-note">
-    <p class="eyebrow">Antes de entrar</p>
+    <button class="gate-close" type="button" data-dismiss aria-label="Agora não" title="Agora não">×</button>
+    <p class="eyebrow">Pergunta rápida</p>
     <h2 id="gate-title">O que traz você aqui?</h2>
-    <p>Uma resposta rápida ajuda a melhorar este portfólio para quem o visita.</p>
+    <p class="gate-intro">Uma resposta rápida ajuda a melhorar este portfólio para quem o visita.</p>
     <div class="gate-options">
       <button class="button secondary" type="button" data-answer="recruiter" data-track="gate-recruiter">Estou recrutando</button>
       <button class="button secondary" type="button" data-answer="client" data-track="gate-client">Tenho um projeto</button>
@@ -190,9 +196,10 @@
     <p class="gate-note" id="gate-note">Resposta anônima: registramos apenas a opção escolhida, sem identificar você. <a href="/privacy/" data-track="privacy">Privacidade</a></p>
   </dialog>
   <dialog id="exit-poll" class="gate-dialog" aria-labelledby="exit-title" aria-describedby="exit-note">
+    <button class="gate-close" type="button" data-dismiss aria-label="Agora não" title="Agora não">×</button>
     <p class="eyebrow">Antes de sair</p>
     <h2 id="exit-title">Você encontrou o que procurava?</h2>
-    <p>Sua resposta orienta as próximas melhorias do site.</p>
+    <p class="gate-intro">Sua resposta orienta as próximas melhorias do site.</p>
     <div class="gate-options">
       <button class="button secondary" type="button" data-answer="yes" data-track="exit-yes">Sim</button>
       <button class="button secondary" type="button" data-answer="partly" data-track="exit-partly">Em parte</button>

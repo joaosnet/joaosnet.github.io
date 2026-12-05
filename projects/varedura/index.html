@@ -100,6 +100,9 @@
               <button type="button" class="palette-preset preset-amber" data-hue="35" data-track="theme-palette" aria-label="Amber 35°" title="Amber (35°)"></button>
               <button type="button" class="palette-preset preset-rose" data-hue="330" data-track="theme-palette" aria-label="Rose 330°" title="Rose (330°)"></button>
             </div>
+            <div class="palette-pointer-row" data-pointer-row hidden>
+              <button type="button" class="pointer-toggle" data-pointer-toggle aria-pressed="true"><span class="pointer-toggle-track" aria-hidden="true"><span class="pointer-toggle-thumb"></span></span><span>Cursor e efeitos do ponteiro</span></button>
+            </div>
           </div>
         </div>
         <a class="header-contact" href="/#contact" data-track="header-contact">Vamos conversar <span aria-hidden="true">↗</span></a>
@@ -109,10 +112,12 @@
   <main id="main-content" tabindex="-1">
 <article class="case-page container" data-section="case" data-project="varedura"><a class="back-link" href="/#projects" data-track="case-back">← Voltar aos projetos</a><div class="case-hero"><div><p class="eyebrow">Segurança · Automação Assíncrona</p><p class="case-name">Varedura</p><h1>Varredura assíncrona e auditoria de superfície de ataque.</h1><p class="case-summary">Ferramenta CLI e conector MCP de alta vazão para enumeração de subdomínios, verificação de portas e auditoria rápida de ativos de rede.</p><p class="case-status"><span class="tiny-dot" aria-hidden="true"></span>Ferramenta open-source em produção</p><ul class="tags"><li>Python</li><li>AsyncIO</li><li>Docker</li><li>MCP</li><li>Segurança</li></ul><div class="case-actions"><a class="button primary" href="https://github.com/joaosnet/Varedura" target="_blank" rel="noopener noreferrer" data-track="case-code">Código no GitHub ↗</a></div></div>
 <div class="project-visual visual-code" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/joaosnet_Varedura_demo.gif?v=26175e13" alt="" loading="lazy" width="600" height="338">
+  <img class="project-card-image" src="/assets/project-images/joaosnet_Varedura_demo.gif?v=26175e13" alt="" loading="lazy" decoding="async" width="600" height="338">
   <span class="visual-index">03 / Varedura</span>
-  <div class="device-window code-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><div class="device-lines code-lines"><i></i><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i></div></div></div><span class="visual-caption">CLI + MCP / ASYNC RECON</span>
+  <div class="device-window code-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><div class="device-lines code-lines"><i></i><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i></div></div></div>
   
+  
+  <span class="visual-caption">CLI + MCP / ASYNC RECON</span>
 </div>
 </div>
 
@@ -173,9 +178,10 @@
   <div class="toast" role="status" aria-live="polite" hidden></div>
   
   <dialog id="visitor-gate" class="gate-dialog" aria-labelledby="gate-title" aria-describedby="gate-note">
-    <p class="eyebrow">Antes de entrar</p>
+    <button class="gate-close" type="button" data-dismiss aria-label="Agora não" title="Agora não">×</button>
+    <p class="eyebrow">Pergunta rápida</p>
     <h2 id="gate-title">O que traz você aqui?</h2>
-    <p>Uma resposta rápida ajuda a melhorar este portfólio para quem o visita.</p>
+    <p class="gate-intro">Uma resposta rápida ajuda a melhorar este portfólio para quem o visita.</p>
     <div class="gate-options">
       <button class="button secondary" type="button" data-answer="recruiter" data-track="gate-recruiter">Estou recrutando</button>
       <button class="button secondary" type="button" data-answer="client" data-track="gate-client">Tenho um projeto</button>
@@ -185,9 +191,10 @@
     <p class="gate-note" id="gate-note">Resposta anônima: registramos apenas a opção escolhida, sem identificar você. <a href="/privacy/" data-track="privacy">Privacidade</a></p>
   </dialog>
   <dialog id="exit-poll" class="gate-dialog" aria-labelledby="exit-title" aria-describedby="exit-note">
+    <button class="gate-close" type="button" data-dismiss aria-label="Agora não" title="Agora não">×</button>
     <p class="eyebrow">Antes de sair</p>
     <h2 id="exit-title">Você encontrou o que procurava?</h2>
-    <p>Sua resposta orienta as próximas melhorias do site.</p>
+    <p class="gate-intro">Sua resposta orienta as próximas melhorias do site.</p>
     <div class="gate-options">
       <button class="button secondary" type="button" data-answer="yes" data-track="exit-yes">Sim</button>
       <button class="button secondary" type="button" data-answer="partly" data-track="exit-partly">Em parte</button>
