@@ -30,8 +30,8 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796434133.7679656,
-    "seen": 1796434137.535595,
+    "mtime": 1796435383.115994,
+    "seen": 1796435387.2749312,
     "ast_hash": "e3a38eb67a4696bf30c03bb4560df0d1",
     "semantic_hash": ""
   },
@@ -48,8 +48,8 @@
     "semantic_hash": ""
   },
   "docs/crv.pdf": {
-    "mtime": 1796434133.752983,
-    "seen": 1796434137.535614,
+    "mtime": 1796435383.0949144,
+    "seen": 1796435387.2749531,
     "ast_hash": "bc2512bdac94a3160ed993df7c29a5aa",
     "semantic_hash": ""
   },
@@ -90,8 +90,8 @@
     "semantic_hash": ""
   },
   "robots.txt": {
-    "mtime": 1796434022.986396,
-    "seen": 1796434137.5356016,
+    "mtime": 1796435353.2698789,
+    "seen": 1796435387.2749388,
     "ast_hash": "df0d2b5994669461bda579862d1f28e9",
     "semantic_hash": ""
   },
@@ -174,8 +174,8 @@
     "semantic_hash": ""
   },
   "analytics/catalog.json": {
-    "mtime": 1796434022.9853973,
-    "seen": 1796434137.5355022,
+    "mtime": 1796435353.2688818,
+    "seen": 1796435387.2748172,
     "ast_hash": "432797bdec7de010f704635a4b1afd21",
     "semantic_hash": ""
   },
@@ -366,56 +366,56 @@
     "semantic_hash": ""
   },
   "en/404.html": {
-    "mtime": 1796434133.75657,
-    "seen": 1796434137.5355759,
+    "mtime": 1796435383.0988717,
+    "seen": 1796435387.2749102,
     "ast_hash": "fd1882739babf034babda3704131fd72",
     "semantic_hash": ""
   },
   "en/index.html": {
-    "mtime": 1796434133.7571836,
-    "seen": 1796434137.535577,
+    "mtime": 1796435383.099846,
+    "seen": 1796435387.2749114,
     "ast_hash": "716ae82c0ad5cb0466f69df3b552c6a3",
     "semantic_hash": ""
   },
   "en/privacy/index.html": {
-    "mtime": 1796434133.7582355,
-    "seen": 1796434137.5355778,
+    "mtime": 1796435383.1018498,
+    "seen": 1796435387.2749128,
     "ast_hash": "469598d83c6c6085de87f4cbf7ff5918",
     "semantic_hash": ""
   },
   "en/projects/aethersense/index.html": {
-    "mtime": 1796434133.758888,
-    "seen": 1796434137.535579,
+    "mtime": 1796435383.1038475,
+    "seen": 1796435387.2749138,
     "ast_hash": "8d9779c68215516ae29182d234df8f3c",
     "semantic_hash": ""
   },
   "en/projects/dmovel/index.html": {
-    "mtime": 1796434133.7596123,
-    "seen": 1796434137.53558,
+    "mtime": 1796435383.1048481,
+    "seen": 1796435387.274915,
     "ast_hash": "9409705ec7ee1b5b701cff1232d15e88",
     "semantic_hash": ""
   },
   "en/projects/evolutionary-lab/index.html": {
-    "mtime": 1796434133.7602675,
-    "seen": 1796434137.5355809,
+    "mtime": 1796435383.1058471,
+    "seen": 1796435387.2749164,
     "ast_hash": "cff4a64e0b41f6f5a127ad8c3562a3bc",
     "semantic_hash": ""
   },
   "privacy/index.html": {
-    "mtime": 1796434133.7679656,
-    "seen": 1796434137.5355961,
+    "mtime": 1796435383.1170115,
+    "seen": 1796435387.2749321,
     "ast_hash": "d129761b779ff41351d1dc2d423cec75",
     "semantic_hash": ""
   },
   "projects/dmovel/index.html": {
-    "mtime": 1796434133.7699654,
-    "seen": 1796434137.535598,
+    "mtime": 1796435383.117991,
+    "seen": 1796435387.2749345,
     "ast_hash": "f2717446b52abe510e4cad45e025dfe2",
     "semantic_hash": ""
   },
   "projects/evolutionary-lab/index.html": {
-    "mtime": 1796434133.7699654,
-    "seen": 1796434137.5355988,
+    "mtime": 1796435383.1199956,
+    "seen": 1796435387.2749355,
     "ast_hash": "63ab39067c8eb6318b649ae2a6bc0a75",
     "semantic_hash": ""
   },
@@ -432,32 +432,32 @@
     "semantic_hash": ""
   },
   "en/projects/interactive-signals/index.html": {
-    "mtime": 1796434133.7607975,
-    "seen": 1796434137.5355823,
+    "mtime": 1796435383.1068487,
+    "seen": 1796435387.2749174,
     "ast_hash": "54f50420cd670146d3d07930f66e91fd",
     "semantic_hash": ""
   },
   "projects/interactive-signals/index.html": {
-    "mtime": 1796434133.770965,
-    "seen": 1796434137.5355997,
+    "mtime": 1796435383.1209946,
+    "seen": 1796435387.2749367,
     "ast_hash": "541dfd685ad30be4a62e845895161922",
     "semantic_hash": ""
   },
   "docs/cv-joao-natividade-en.pdf": {
-    "mtime": 1796434133.7535174,
-    "seen": 1796434137.535615,
+    "mtime": 1796435383.095893,
+    "seen": 1796435387.2749543,
     "ast_hash": "3bf6ad1062be096063184379fa643beb",
     "semantic_hash": ""
   },
   "docs/cv-joao-natividade-pt.pdf": {
-    "mtime": 1796434133.7546606,
-    "seen": 1796434137.5356169,
+    "mtime": 1796435383.0968392,
+    "seen": 1796435387.2749565,
     "ast_hash": "bc2512bdac94a3160ed993df7c29a5aa",
     "semantic_hash": ""
   },
   "docs/cv-joao-silva-neto-en.pdf": {
-    "mtime": 1796434133.755538,
-    "seen": 1796434137.535618,
+    "mtime": 1796435383.0978475,
+    "seen": 1796435387.274958,
     "ast_hash": "3bf6ad1062be096063184379fa643beb",
     "semantic_hash": ""
   },
@@ -522,92 +522,92 @@
     "semantic_hash": ""
   },
   "en/projects/varedura/index.html": {
-    "mtime": 1796434133.7613788,
-    "seen": 1796434137.535583,
+    "mtime": 1796435383.1078467,
+    "seen": 1796435387.2749186,
     "ast_hash": "f04325396f8a6b1b53d01b285304be07",
     "semantic_hash": ""
   },
   "projects/varedura/index.html": {
-    "mtime": 1796434133.770965,
-    "seen": 1796434137.5356007,
+    "mtime": 1796435383.1209946,
+    "seen": 1796435387.2749379,
     "ast_hash": "d99c398c1860e9bf1033b39c6fc248cc",
     "semantic_hash": ""
   },
   "es/404.html": {
-    "mtime": 1796434133.7619593,
-    "seen": 1796434137.5355852,
+    "mtime": 1796435383.109847,
+    "seen": 1796435387.274921,
     "ast_hash": "fa543eff90ffedfce10cd78c9c4fb5c2",
     "semantic_hash": ""
   },
   "es/index.html": {
-    "mtime": 1796434133.7629623,
-    "seen": 1796434137.5355866,
+    "mtime": 1796435383.1108449,
+    "seen": 1796435387.274922,
     "ast_hash": "663ee8427c8160089aebfb868be217bf",
     "semantic_hash": ""
   },
   "es/privacy/index.html": {
-    "mtime": 1796434133.7639654,
-    "seen": 1796434137.5355875,
+    "mtime": 1796435383.1108449,
+    "seen": 1796435387.2749233,
     "ast_hash": "ce8c8c3f8a313d18333fb71059de157f",
     "semantic_hash": ""
   },
   "es/projects/aethersense/index.html": {
-    "mtime": 1796434133.7639654,
-    "seen": 1796434137.5355885,
+    "mtime": 1796435383.111845,
+    "seen": 1796435387.2749243,
     "ast_hash": "623eb125a696340dd4395361a9aa6cab",
     "semantic_hash": ""
   },
   "es/projects/dmovel/index.html": {
-    "mtime": 1796434133.764965,
-    "seen": 1796434137.53559,
+    "mtime": 1796435383.1129918,
+    "seen": 1796435387.2749255,
     "ast_hash": "9279885c0807013f7c2fefbfa71b2c6e",
     "semantic_hash": ""
   },
   "es/projects/evolutionary-lab/index.html": {
-    "mtime": 1796434133.765965,
-    "seen": 1796434137.535591,
+    "mtime": 1796435383.1129918,
+    "seen": 1796435387.2749267,
     "ast_hash": "52336e53b2a4a9e8cd60c94e7174015c",
     "semantic_hash": ""
   },
   "es/projects/interactive-signals/index.html": {
-    "mtime": 1796434133.765965,
-    "seen": 1796434137.5355918,
+    "mtime": 1796435383.113992,
+    "seen": 1796435387.2749279,
     "ast_hash": "fe14fd2a8f3bde8a454da3aa4d51a3b1",
     "semantic_hash": ""
   },
   "es/projects/varedura/index.html": {
-    "mtime": 1796434133.765965,
-    "seen": 1796434137.5355933,
+    "mtime": 1796435383.113992,
+    "seen": 1796435387.2749288,
     "ast_hash": "7611b55ddf17bbe71cfa21bcb9568081",
     "semantic_hash": ""
   },
   "docs/cv-joao-natividade-es.pdf": {
-    "mtime": 1796434133.7540476,
-    "seen": 1796434137.535616,
+    "mtime": 1796435383.0968392,
+    "seen": 1796435387.2749555,
     "ast_hash": "4029abcd7d868455a280d3c72d83a713",
     "semantic_hash": ""
   },
   "docs/inpi-dmovel-br512025004902-1.pdf": {
-    "mtime": 1796434022.6626835,
-    "seen": 1796434137.535619,
+    "mtime": 1796435352.866317,
+    "seen": 1796435387.2749586,
     "ast_hash": "b28400821e748e4905b5e7b06f107ad8",
     "semantic_hash": ""
   },
   "assets/analytics-config.json": {
-    "mtime": 1796434023.0798545,
-    "seen": 1796434137.5355039,
+    "mtime": 1796435353.3841448,
+    "seen": 1796435387.2748199,
     "ast_hash": "c4db2a1b77c50c578b8b8a1235e953eb",
     "semantic_hash": ""
   },
   "404.html": {
-    "mtime": 1796434133.751931,
-    "seen": 1796434137.5355577,
+    "mtime": 1796435383.0928414,
+    "seen": 1796435387.2748854,
     "ast_hash": "8270828e8e87f052decb85898697174a",
     "semantic_hash": ""
   },
   "docs/index.html": {
-    "mtime": 1796434022.9843884,
-    "seen": 1796434137.5355709,
+    "mtime": 1796435353.2679186,
+    "seen": 1796435387.2749038,
     "ast_hash": "f5fe2bbdaf65a736f3272e3b54d512dd",
     "semantic_hash": ""
   },
@@ -792,20 +792,20 @@
     "semantic_hash": ""
   },
   "en/services/index.html": {
-    "mtime": 1796434133.7619593,
-    "seen": 1796434137.535584,
+    "mtime": 1796435383.108849,
+    "seen": 1796435387.2749197,
     "ast_hash": "88ed004ae85f09f2f987f871419433e4",
     "semantic_hash": ""
   },
   "es/services/index.html": {
-    "mtime": 1796434133.7669652,
-    "seen": 1796434137.535594,
+    "mtime": 1796435383.1150162,
+    "seen": 1796435387.2749302,
     "ast_hash": "9f3b432d43659d7e62168f4eb9bee52d",
     "semantic_hash": ""
   },
   "services/index.html": {
-    "mtime": 1796434133.7719655,
-    "seen": 1796434137.5356026,
+    "mtime": 1796435383.121992,
+    "seen": 1796435387.2749403,
     "ast_hash": "846c6fe2a0c998f3b0501d9fc9078315",
     "semantic_hash": ""
   },
@@ -834,15 +834,15 @@
     "semantic_hash": ""
   },
   "scripts/portfolio_agent.py": {
-    "mtime": 1796434387.3452737,
-    "seen": 1796434494.5172553,
-    "ast_hash": "ec9304456616af90bd45d43988a84626",
+    "mtime": 1796435325.7114902,
+    "seen": 1796435387.274864,
+    "ast_hash": "0acb4c6df4938ee0d6fd041dbd8a8e3d",
     "semantic_hash": ""
   },
   "tests/test_portfolio_agent.py": {
-    "mtime": 1796434004.937077,
-    "seen": 1796434137.5355504,
-    "ast_hash": "b685fb5ceced9b924f2dc36ec2c75b46",
+    "mtime": 1796435310.5028546,
+    "seen": 1796435387.2748768,
+    "ast_hash": "1770e5b4e1d33076503fe3aae3b78088",
     "semantic_hash": ""
   },
   "assets/js/animations/media.js": {
@@ -870,8 +870,8 @@
     "semantic_hash": ""
   },
   "projects/aethersense/index.html": {
-    "mtime": 1796434133.7689652,
-    "seen": 1796434137.535597,
+    "mtime": 1796435383.1170115,
+    "seen": 1796435387.2749336,
     "ast_hash": "9269f5d5df229be1b86a703e1e5b316a",
     "semantic_hash": ""
   },

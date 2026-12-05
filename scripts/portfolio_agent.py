@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import contextlib
 import datetime
 import fnmatch
 import functools
@@ -27,6 +28,7 @@ import math
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -93,10 +95,18 @@ PORTFOLIO_CHECKS = (
     ("npm", "ci", "--ignore-scripts"),
     ("npm", "run", "test:syntax"),
     ("npm", "test"),
-    # The same suite CI runs before the merge: a change is never published on the hope that
-    # CI catches what a look at the page would have shown.
-    ("npm", "run", "test:browser"),
 )
+# The same suite CI runs before the merge: a change is never published on the hope that CI
+# catches what a look at the page would have shown. It gives up at the fifth failure, and by
+# itself after fifteen minutes, so that a broken page costs minutes and not the whole run.
+BROWSER_CHECK = ("npm", "run", "test:browser", "--", "--max-failures=5", "--global-timeout=900000")
+# The browser suite runs in the background and run_checks answers within this many seconds,
+# with the verdict or with "still running". The prompt cache lives five minutes from the start
+# of a request: a tool that keeps the model waiting longer makes the next request pay for the
+# whole conversation again, at the price of new input.
+CHECK_WAIT = 180
+# Past its own time limit the suite is stopped from outside.
+BROWSER_CHECK_LIMIT = 1200
 # Build for the page tools, before any check has synced the environment. Never rewrites the lockfile.
 SITE_BUILD = ("uv", "run", "--frozen", "python", "build_site.py")
 SITE_PATH = re.compile(r"/[A-Za-z0-9/._~%!$&'()*+,;=:@?#-]*")
@@ -207,8 +217,10 @@ issue describing it instead.
 - In the portfolio you must run run_checks after your last edit, and it must pass, before \
 publish_changes will accept the work. It runs the linters, the build and the unit and \
 browser tests and takes several minutes, so judge a change with view_page first and run the \
-checks when it looks right. Other repositories have no local checks: their own CI decides, \
-so be more conservative there.
+checks when it looks right. While the browser tests are still running, run_checks answers \
+that they are: call it again to wait for the result. An edit made meanwhile stops them and \
+the checks start over. Other repositories have no local checks: their own CI decides, so be \
+more conservative there.
 - One pull request and at most three new issues per repository per run.
 - The page tools show your working tree and nothing else. Their browser has no network: \
 whatever a page tries to load from another site is missing from the picture and listed \
@@ -269,6 +281,42 @@ def run_fixed(command, cwd, timeout):
         raise RuntimeError(f"{command[0]} is not installed on the runner")
     return subprocess.run([executable, *command[1:]], cwd=cwd, capture_output=True, text=True, encoding="utf-8",
                           errors="replace", env=clean_env(), timeout=timeout, check=False)
+
+
+def start_fixed(command, cwd):
+    """Start a fixed argument list in the background. Returns the process and the file it writes to.
+
+    The process leads a group of its own, so that what it starts (a web server, browsers) can
+    be stopped together with it.
+    """
+    executable = shutil.which(command[0])
+    if not executable:
+        raise RuntimeError(f"{command[0]} is not installed on the runner")
+    output = tempfile.TemporaryFile()
+    process = subprocess.Popen([executable, *command[1:]], cwd=cwd, stdin=subprocess.DEVNULL, stdout=output,
+                               stderr=subprocess.STDOUT, env=clean_env(), start_new_session=os.name == "posix")
+    return process, output
+
+
+def stop_tree(process, grace=20):
+    """End a background process and everything it started.
+
+    It is asked first, the way Ctrl+C asks, so that it can close what it opened; what is still
+    there after the grace period is killed.
+    """
+    if process.poll() is not None:
+        return
+    if os.name == "posix":
+        with contextlib.suppress(ProcessLookupError, PermissionError):
+            os.killpg(process.pid, signal.SIGINT)
+        with contextlib.suppress(subprocess.TimeoutExpired):
+            process.wait(timeout=grace)
+        with contextlib.suppress(ProcessLookupError, PermissionError):
+            os.killpg(process.pid, signal.SIGKILL)
+    else:
+        subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"], capture_output=True, check=False)
+    with contextlib.suppress(subprocess.TimeoutExpired):
+        process.wait(timeout=10)
 
 
 def site_path(value):
@@ -603,6 +651,7 @@ class Workspace:
         self.published = False
         self.issues_opened = 0
         self.checks_passed = False
+        self.browser_check = None
         self.modified = False
         self.site_built = False
         self.view_tokens = VIEW_TOKEN_BUDGET
@@ -636,7 +685,39 @@ class Workspace:
         return relative, target
 
     def touched(self):
+        self.stop_browser_check()
         self.modified, self.checks_passed, self.site_built = True, False, False
+
+    # --- the browser suite, which outlasts one answer ----------------------------------
+    def stop_browser_check(self):
+        """Stop a browser suite that is still running: the files it tests have changed, or the run is over."""
+        if self.browser_check:
+            process, output, _ = self.browser_check
+            self.browser_check = None
+            stop_tree(process)
+            output.close()
+
+    def browser_verdict(self, deadline):
+        """Wait for the browser suite until the deadline, and say how it went or that it is still going."""
+        process, output, started = self.browser_check
+        try:
+            process.wait(timeout=max(1.0, deadline - time.monotonic()))
+        except subprocess.TimeoutExpired:
+            running = time.monotonic() - started
+            if running > BROWSER_CHECK_LIMIT:
+                self.stop_browser_check()
+                return f"FAILED: the browser tests did not finish within {BROWSER_CHECK_LIMIT // 60} minutes"
+            return (f"The quick checks passed. The browser tests are still running ({running:.0f} seconds so far). "
+                    "Call run_checks again to wait for their result. Editing a file before that stops them, and "
+                    "the checks start over.")
+        self.browser_check = None
+        output.seek(0)
+        report = output.read().decode("utf-8", errors="replace")
+        output.close()
+        if process.returncode:
+            return f"FAILED: {' '.join(BROWSER_CHECK)}\n{report[-6000:]}"
+        self.checks_passed = True
+        return "All checks passed."
 
     def site(self):
         """The directory a visitor's browser would be served, and the path it is published under."""
@@ -859,22 +940,25 @@ class Workspace:
         def run_checks() -> str:
             """Run the portfolio's lint, build and test suites on the current changes.
 
-            Only available in the portfolio repository. Takes a few minutes.
+            Only available in the portfolio repository. The browser tests are the long part and
+            take several minutes: when they are still running after about three minutes the
+            answer says so, and calling run_checks again keeps waiting for their result.
             """
             if not self.is_portfolio:
                 return "No local checks for this repository: its own CI decides after you publish."
-            for command in PORTFOLIO_CHECKS:
-                executable = shutil.which(command[0])
-                if not executable:
-                    return f"ERROR: {command[0]} is not installed on the runner"
-                result = subprocess.run([executable, *command[1:]], cwd=self.dir, capture_output=True, text=True,
-                                        encoding="utf-8", errors="replace", env=clean_env(), timeout=900, check=False)
-                if result.returncode:
-                    self.checks_passed = False
-                    tail = (result.stdout + "\n" + result.stderr)[-6000:]
-                    return f"FAILED: {' '.join(command)}\n{tail}"
-            self.checks_passed = True
-            return "All checks passed."
+            deadline = time.monotonic() + CHECK_WAIT
+            if not self.browser_check:
+                self.checks_passed = False
+                for command in PORTFOLIO_CHECKS:
+                    result = run_fixed(command, self.dir, 900)
+                    if result.returncode:
+                        tail = (result.stdout + "\n" + result.stderr)[-6000:]
+                        return f"FAILED: {' '.join(command)}\n{tail}"
+                # These checks have just built the site from the current files. The page tools
+                # must not build it again under the browser suite that is about to read it.
+                self.site_built = True
+                self.browser_check = (*start_fixed(BROWSER_CHECK, self.dir), time.monotonic())
+            return self.browser_verdict(deadline)
 
         @beta_tool
         @guarded
@@ -936,6 +1020,8 @@ class Workspace:
             """
             if self.published:
                 return "ERROR: this run already published its pull request"
+            if self.browser_check:
+                return "ERROR: the browser tests are still running: call run_checks to wait for their result"
             if self.is_portfolio and not self.checks_passed:
                 return "ERROR: run_checks must pass after your last edit before publishing"
             if self.is_portfolio:
@@ -1069,10 +1155,14 @@ def improve(client, gh, repo, owner, is_portfolio, telemetry, args, usage, notes
             return f"skipped: earlier pull request still open ({settled})" + note
         with tempfile.TemporaryDirectory(prefix="agent-", ignore_cleanup_errors=True) as directory:
             workspace = Workspace(gh, repo, owner, is_portfolio, directory)
-            if failing:
-                workspace.resume(failing)
-            task = build_task(workspace, telemetry, gh.issues(repo, owner), failing)
-            outcome = run_agent(client, workspace, task, args.max_iterations, usage)
+            try:
+                if failing:
+                    workspace.resume(failing)
+                task = build_task(workspace, telemetry, gh.issues(repo, owner), failing)
+                outcome = run_agent(client, workspace, task, args.max_iterations, usage)
+            finally:
+                # Nothing of this run keeps running in a folder that is about to be removed.
+                workspace.stop_browser_check()
             published = workspace.published
             notes[repo] = workspace.summary
         if published and not gh.dry_run:

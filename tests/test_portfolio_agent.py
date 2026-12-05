@@ -4,6 +4,8 @@ import base64
 import json
 import re
 import subprocess
+import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -44,10 +46,15 @@ def test_checks_before_publishing_cover_what_ci_runs_before_the_merge():
     # The same files are linted, so a file added to CI cannot be forgotten here.
     linted = re.search(r"uv run (ruff check .+)", workflow).group(1).split()
     assert "uv run " + " ".join(linted) in checks
-    for command in ("npm run test:syntax", "npm test", "npm run test:browser"):
+    for command in ("npm run test:syntax", "npm test"):
         assert command in checks and f"run: {command}" in workflow
-    # Nothing is tested before the site it tests is built.
-    assert checks.index("uv run python build_site.py") < checks.index("npm run test:browser")
+    # The browser suite is the one CI runs, started after the quick checks have built the site
+    # it tests. Its extra options only make it give up sooner; none of them selects tests.
+    assert "uv run python build_site.py" in checks and "run: npm run test:browser" in workflow
+    assert agent.BROWSER_CHECK[:4] == ("npm", "run", "test:browser", "--")
+    assert all(re.fullmatch(r"--(max-failures|global-timeout)=\d+", option) for option in agent.BROWSER_CHECK[4:])
+    # One answer never outlasts the prompt cache, which lives five minutes from the start of a request.
+    assert agent.CHECK_WAIT <= 200
 
 
 def test_checks_verdict():
@@ -284,6 +291,82 @@ def test_tools_edit_a_clone_and_refuse_protected_or_unchecked_changes(workspace)
     workspace.checks_passed = True
     assert tools["publish_changes"].call({"title": "t", "body": "b"}).startswith("dry-run")
     assert "already published" in tools["publish_changes"].call({"title": "t", "body": "b"})
+
+
+def python(code):
+    """A stand-in for a check: a real process, because the checks are started, waited for and stopped."""
+    return (sys.executable, "-c", code)
+
+
+def test_checks_answer_while_the_browser_tests_run_and_again_with_their_verdict(workspace, monkeypatch):
+    tools = {tool.name: tool for tool in workspace.tools()}
+    monkeypatch.setattr(agent, "PORTFOLIO_CHECKS", (python("print('quick')"),))
+    monkeypatch.setattr(agent, "BROWSER_CHECK", python("import time; time.sleep(2.5); print('2 passed')"))
+    monkeypatch.setattr(agent, "CHECK_WAIT", 0.2)
+    workspace.touched()
+
+    answers = [tools["run_checks"].call({})]
+    assert "still running" in answers[0] and "Call run_checks again" in answers[0]
+    # The quick checks have built the site: a look at a page must not rebuild it under the suite.
+    assert workspace.site_built and not workspace.checks_passed
+    assert "still running" in tools["publish_changes"].call({"title": "t", "body": "b"})
+    while "still running" in answers[-1] and len(answers) < 30:
+        answers.append(tools["run_checks"].call({}))
+    # It kept answering instead of keeping the model waiting, and the last answer is the verdict.
+    assert len(answers) > 1 and answers[-1] == "All checks passed."
+    assert workspace.checks_passed and workspace.browser_check is None
+    assert tools["publish_changes"].call({"title": "t", "body": "b"}).startswith("ERROR: there are no changes")
+
+
+def test_failing_checks_are_reported_in_their_own_words(workspace, monkeypatch):
+    tools = {tool.name: tool for tool in workspace.tools()}
+    monkeypatch.setattr(agent, "BROWSER_CHECK", python("print('1 failed: hero overlaps'); raise SystemExit(1)"))
+    monkeypatch.setattr(agent, "PORTFOLIO_CHECKS", (python("raise SystemExit('lint: unused import')"),))
+    answer = tools["run_checks"].call({})
+    # A quick check that fails ends the round: the browser suite is not started for nothing.
+    assert answer.startswith("FAILED: ") and "lint: unused import" in answer and workspace.browser_check is None
+
+    monkeypatch.setattr(agent, "PORTFOLIO_CHECKS", ())
+    answer = tools["run_checks"].call({})
+    assert answer.startswith("FAILED: ") and "1 failed: hero overlaps" in answer
+    assert not workspace.checks_passed and workspace.browser_check is None
+    assert "run_checks must pass" in tools["publish_changes"].call({"title": "t", "body": "b"})
+
+    # A suite that never ends is stopped, and that is a failure too.
+    monkeypatch.setattr(agent, "BROWSER_CHECK", python("import time; time.sleep(120)"))
+    monkeypatch.setattr(agent, "CHECK_WAIT", 0.2)
+    monkeypatch.setattr(agent, "BROWSER_CHECK_LIMIT", 0.5)
+    assert "did not finish" in tools["run_checks"].call({})
+    assert not workspace.checks_passed and workspace.browser_check is None
+
+
+def test_an_edit_stops_the_browser_tests_and_whatever_they_started(workspace, monkeypatch, tmp_path):
+    tools = {tool.name: tool for tool in workspace.tools()}
+    beat = tmp_path / "heartbeat.txt"
+    # The suite starts a web server and browsers. Here: a second process that keeps writing.
+    writer = f"import time\nwhile True:\n    open({str(beat)!r}, 'a').write('x')\n    time.sleep(0.05)"
+    starter = f"import subprocess, sys, time; subprocess.Popen([sys.executable, '-c', {writer!r}]); time.sleep(120)"
+    monkeypatch.setattr(agent, "PORTFOLIO_CHECKS", ())
+    monkeypatch.setattr(agent, "BROWSER_CHECK", python(starter))
+    monkeypatch.setattr(agent, "CHECK_WAIT", 0.2)
+    assert "still running" in tools["run_checks"].call({})
+    suite = workspace.browser_check[0]
+    waited = time.monotonic()
+    while not beat.exists() and time.monotonic() - waited < 15:
+        time.sleep(0.05)
+    assert beat.exists()
+
+    edit = {"path": "README.md", "old_text": "hello", "new_text": "olá"}
+    assert tools["replace_in_file"].call(edit) == "edited README.md"
+    assert workspace.browser_check is None and suite.poll() is not None
+    assert not workspace.checks_passed and not workspace.site_built
+    time.sleep(0.5)
+    written = beat.stat().st_size
+    time.sleep(0.5)
+    assert beat.stat().st_size == written
+    # The next round starts from the beginning, on the files as they are now.
+    monkeypatch.setattr(agent, "BROWSER_CHECK", python("print('2 passed')"))
+    assert tools["run_checks"].call({}) == "All checks passed."
 
 
 def test_page_tools_return_a_picture_or_facts_within_the_budget_of_a_run(workspace, monkeypatch):
