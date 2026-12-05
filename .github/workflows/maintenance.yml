@@ -43,7 +43,7 @@ jobs:
 
       - name: Run test suite
         run: |
-          uv run ruff check build_site.py update_projects.py scripts/build_cv.py scripts/preview.py scripts/fetch_assets.py scripts/portfolio_agent.py tests
+          uv run ruff check build_site.py update_projects.py scripts/build_cv.py scripts/preview.py scripts/fetch_assets.py scripts/portfolio_agent.py scripts/project_media.py tests
           uv run pytest tests -q -p no:cacheprovider
           npm run test:syntax
           npm test

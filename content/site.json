@@ -78,7 +78,12 @@
       "location": "Belém, PA · Brasil (Remoto)",
       "education": "Engenharia de Computação · UFPA",
       "education_detail": "Bacharelado em andamento · previsão de conclusão em 2027. Inglês avançado.",
-      "about": "Atuo no perfil que o mercado chama de forward deployed: engenharia de software feita perto de quem usa. No DMóvel, tecnologia assistiva desenvolvida entre UFOPA, UFPA e UEMA, implantei e operei os serviços conteinerizados na AWS, acompanhei os erros de quem usava o aplicativo, conversei com usuários e parceiros (LED, LAMIC e estudantes da Alemanha) e apresentei o sistema a alunos de computação da UFPA. Coautor de software registrado no INPI (BR512025004902-1), com avaliação máxima (10,0) no laboratório LaPS da UFPA.",
+      "story": [
+        "Sou o João e trabalho de Belém do Pará, na Amazônia. Estudo Engenharia de Computação na UFPA e gosto de aprender e construir do mesmo jeito: mexo nos controles e observo o resultado.",
+        "No DMóvel, tecnologia assistiva desenvolvida entre UFOPA, UFPA e UEMA, coloquei os serviços na AWS e cuidei deles em produção. Acompanhei os erros de quem usava o aplicativo, conversei com usuários e parceiros (LED, LAMIC e estudantes da Alemanha) e apresentei o sistema a alunos de computação da UFPA. Desse trabalho saíram a coautoria de um software registrado no INPI (BR512025004902-1) e a avaliação máxima (10,0) no laboratório LaPS da UFPA.",
+        "Fora do estágio, entreguei um site em Django para uma loja de varejo e publico em código aberto o que construo por curiosidade: servidores MCP que ligam assistentes de IA a sistemas reais e o AetherSense, que lê sinais de Wi-Fi com ESP32 e Rust.",
+        "Procuro uma vaga remota (CLT, PJ ou contrato) no perfil que o mercado chama de forward deployed: engenharia de software feita perto de quem usa, do problema até a produção. Também aceito projetos de freela."
+      ],
       "experience": [
         [
           "Mar — Set 2026 · estágio",
@@ -113,7 +118,12 @@
       "location": "Belém, Brazil · Remote",
       "education": "Computer Engineering · UFPA",
       "education_detail": "Bachelor's degree in progress · expected graduation in 2027. Advanced English.",
-      "about": "I work in what the market calls a forward deployed profile: software engineering done close to the people who use it. On DMóvel, an assistive technology built by UFOPA, UFPA, and UEMA, I deployed and operated the containerized services on AWS, tracked the errors hitting the app's users, talked with users and partners (LED, LAMIC, and students from Germany), and demoed the system to computing students at UFPA. Co-author of software registered at INPI (#BR512025004902-1), graded 10.0/10 at UFPA's LaPS laboratory.",
+      "story": [
+        "I'm João, and I work from Belém, in the Brazilian Amazon. I study Computer Engineering at UFPA, and I learn and build the same way: I move the controls and watch what happens.",
+        "On DMóvel, an assistive technology built by UFOPA, UFPA, and UEMA, I put the services on AWS and kept them running in production. I tracked the errors hitting the app's users, talked with users and partners (LED, LAMIC, and students from Germany), and demoed the system to computing students at UFPA. That work led to co-authorship of software registered at INPI (#BR512025004902-1) and a 10.0/10 grade at UFPA's LaPS laboratory.",
+        "Outside the internship, I delivered a Django website for a retail store, and I publish as open source what I build out of curiosity: MCP servers that connect AI assistants to real systems, and AetherSense, which reads Wi-Fi signals with ESP32 and Rust.",
+        "I'm looking for a remote role (full-time or contract) in what the market calls a forward deployed profile: software engineering done close to the people who use it, from the problem to production. I also take freelance projects."
+      ],
       "experience": [
         [
           "Mar — Sep 2026 · internship",
@@ -148,7 +158,12 @@
       "location": "Belém, Brasil · Remoto",
       "education": "Ingeniería de Computación · UFPA",
       "education_detail": "Grado en curso · graduación prevista en 2027. Inglés avanzado.",
-      "about": "Trabajo en el perfil que el mercado llama forward deployed: ingeniería de software hecha cerca de quienes la usan. En DMóvel, tecnología asistiva desarrollada entre UFOPA, UFPA y UEMA, desplegué y operé los servicios en contenedores en AWS, seguí los errores de quienes usaban la aplicación, conversé con usuarios y socios (LED, LAMIC y estudiantes de Alemania) y presenté el sistema a alumnos de computación de la UFPA. Coautor de software registrado en el INPI (BR512025004902-1), con calificación máxima (10,0) en el laboratorio LaPS de la UFPA.",
+      "story": [
+        "Soy João y trabajo desde Belém do Pará, en la Amazonia brasileña. Estudio Ingeniería de Computación en la UFPA, y aprendo y construyo de la misma manera: muevo los controles y observo el resultado.",
+        "En DMóvel, tecnología asistiva desarrollada entre UFOPA, UFPA y UEMA, llevé los servicios a AWS y los mantuve en producción. Seguí los errores de quienes usaban la aplicación, conversé con usuarios y socios (LED, LAMIC y estudiantes de Alemania) y presenté el sistema a alumnos de computación de la UFPA. De ese trabajo salieron la coautoría de un software registrado en el INPI (BR512025004902-1) y la calificación máxima (10,0) en el laboratorio LaPS de la UFPA.",
+        "Fuera de la pasantía, entregué un sitio en Django para una tienda minorista y publico como código abierto lo que construyo por curiosidad: servidores MCP que conectan asistentes de IA con sistemas reales y AetherSense, que lee señales Wi-Fi con ESP32 y Rust.",
+        "Busco un puesto remoto (tiempo completo o contrato) en el perfil que el mercado llama forward deployed: ingeniería de software hecha cerca de quienes la usan, del problema a la producción. También acepto proyectos freelance."
+      ],
       "experience": [
         [
           "Mar — Sep 2026 · pasantía",

@@ -1,10 +1,26 @@
-{% macro visual(p, t) %}
+{# m: poster entry built by scripts/project_media.py (src, width, height, animated), when the project has a raster image. #}
+{% macro visual(p, t, m=none) %}
 <div class="project-visual visual-{{ p.visual }}" aria-hidden="true">
-  {% if p.image is defined and p.image %}<img class="project-card-image" src="{{ p.image }}" alt="" loading="lazy" width="600" height="338">{% endif %}
+  {% if m %}<img class="project-card-image" src="{{ m.src }}"{% if m.animated %} data-anim="{{ p.image }}"{% endif %} alt="" loading="lazy" decoding="async" width="{{ m.width }}" height="{{ m.height }}">
+  {% elif p.image is defined and p.image %}<img class="project-card-image" src="{{ p.image }}" alt="" loading="lazy" decoding="async" width="600" height="338">{% endif %}
   <span class="visual-index">{{ p.number }} / {{ p.name }}</span>
-  {% if p.visual == 'signal' %}<div class="signal-orbits"><span></span><span></span><span></span><div class="signal-core">a<span>~</span></div></div><span class="visual-caption">Wi-Fi CSI → ESP32 → Rust</span>
-  {% elif p.visual == 'mobile' %}<div class="device-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><span class="device-logo">D<span>m</span></span><div class="device-lines"><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i><i></i></div></div></div><span class="visual-caption">WEB + MOBILE / LAPSHub</span>
-  {% elif p.visual == 'code' %}<div class="device-window code-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><div class="device-lines code-lines"><i></i><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i></div></div></div><span class="visual-caption">CLI + MCP / ASYNC RECON</span>
-  {% else %}<div class="contour-map"><div class="contour c1"></div><div class="contour c2"></div><div class="contour c3"></div><div class="contour c4"></div><div class="contour c5"></div><span class="point p1"></span><span class="point p2"></span><span class="point p3"></span><span class="point p4"></span><span class="point p5"></span><span class="point p6"></span></div><span class="visual-caption">AG / PSO / ED → f(x, y)</span>{% endif %}
+  {% if p.visual == 'signal' %}<div class="signal-orbits"><span></span><span></span><span></span><div class="signal-core">a<span>~</span></div></div>
+  {% elif p.visual == 'mobile' %}<div class="device-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><span class="device-logo">D<span>m</span></span><div class="device-lines"><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i><i></i></div></div></div>
+  {% elif p.visual == 'code' %}<div class="device-window code-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><div class="device-lines code-lines"><i></i><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i></div></div></div>
+  {% else %}<div class="contour-map"><div class="contour c1"></div><div class="contour c2"></div><div class="contour c3"></div><div class="contour c4"></div><div class="contour c5"></div><span class="point p1"></span><span class="point p2"></span><span class="point p3"></span><span class="point p4"></span><span class="point p5"></span><span class="point p6"></span></div>{% endif %}
+  {# The caption belongs to the project, never to the kind of drawing behind it. #}
+  <span class="visual-caption">{{ p.caption if p.caption is defined and p.caption else p.tags[:3]|join(' · ') }}</span>
 </div>
+{% endmacro %}
+
+{# Featured-stream media: the poster first; the animation only on request (assets/js/animations/media.js). #}
+{% macro stream_media(p, t, m) %}
+{# No inline style (strict CSP tests): the frame takes the shape of the image through its width and height, limited in CSS. #}
+<figure class="stream-media" data-tilt>
+  <div class="stream-media-frame">
+    <img class="stream-media-image" src="{{ m.src }}"{% if m.animated %} data-anim="{{ p.image }}"{% endif %} alt="{{ p.name }}" loading="lazy" decoding="async" width="{{ m.width }}" height="{{ m.height }}">
+    {% if m.animated %}<button class="media-play" type="button" aria-pressed="false" data-media-toggle data-label-play="{{ t.media_play }}" data-label-stop="{{ t.media_stop }}" hidden><span class="media-play-icon" aria-hidden="true"></span><span class="media-play-text">{{ t.media_play }}</span></button>{% endif %}
+  </div>
+  <figcaption class="stream-media-caption"><span>{{ p.caption if p.caption is defined and p.caption else p.tags[:3]|join(' · ') }}</span><span aria-hidden="true">{{ p.number }}</span></figcaption>
+</figure>
 {% endmacro %}

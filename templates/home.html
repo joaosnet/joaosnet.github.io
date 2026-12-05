@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'components.html' import visual %}
+{% from 'components.html' import visual, stream_media %}
 {% block content %}
 <section class="hero section" id="home" data-section="home">
   <div class="hero-grid container">
@@ -15,6 +15,7 @@
         <a class="button secondary" href="#projects" data-track="hero-projects">{{ t.view_projects }} <span aria-hidden="true">↓</span></a>
         <a class="button outline" href="{{ cv }}" download data-track="cv-download">{{ t.cv }} <span aria-hidden="true">↓</span></a>
       </div>
+      <p class="hero-client"><a href="{{ base }}services/">{{ t.hero_services }} <span aria-hidden="true">→</span></a></p>
       <div class="hero-links">
         <span>{{ profile.focus }}</span>
         <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" data-track="linkedin">LinkedIn ↗</a>
@@ -126,13 +127,17 @@
                 <li><a class="stream-link" href="{{ base }}projects/{{ p.id }}/" data-track="stream-case" data-project="{{ p.id }}">{{ t.case }} <span aria-hidden="true">→</span></a></li>
               </ol>
             </div>
-            <svg class="stream-schematic" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
-              <g class="schematic-grid">{% for i in range(1, 6) %}<line x1="{{ i * 40 }}" y1="0" x2="{{ i * 40 }}" y2="240"></line><line x1="0" y1="{{ i * 40 }}" x2="240" y2="{{ i * 40 }}"></line>{% endfor %}</g>
-              {% set paths = ['M20 200 H80 V120 H160 V40 H220', 'M20 40 H100 V160 H180 V200 H220', 'M20 120 H60 V40 H140 V200 H220', 'M40 20 V100 H120 V220 M120 100 H200 V20'] %}
-              <path class="schematic-trace" d="{{ paths[loop.index0 % 4] }}" pathLength="1"></path>
-              <rect class="schematic-chip" x="96" y="96" width="48" height="48" rx="4"></rect>
-              <text class="schematic-label" x="120" y="124" text-anchor="middle">{{ '%02d' % loop.index }}</text>
-            </svg>
+            {% set m = media.get(p.id) %}
+            <div class="stream-visual{{ ' has-media' if m else '' }}">
+              <svg class="stream-schematic" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+                <g class="schematic-grid">{% for i in range(1, 6) %}<line x1="{{ i * 40 }}" y1="0" x2="{{ i * 40 }}" y2="240"></line><line x1="0" y1="{{ i * 40 }}" x2="240" y2="{{ i * 40 }}"></line>{% endfor %}</g>
+                {% set paths = ['M20 200 H80 V120 H160 V40 H220', 'M20 40 H100 V160 H180 V200 H220', 'M20 120 H60 V40 H140 V200 H220', 'M40 20 V100 H120 V220 M120 100 H200 V20'] %}
+                <path class="schematic-trace" d="{{ paths[loop.index0 % 4] }}" pathLength="1"></path>
+                <rect class="schematic-chip" x="96" y="96" width="48" height="48" rx="4"></rect>
+                <text class="schematic-label" x="120" y="124" text-anchor="middle">{{ '%02d' % loop.index }}</text>
+              </svg>
+              {% if m %}{{ stream_media(p, t, m) }}{% endif %}
+            </div>
           </article>
           {% endfor %}
         </div>
@@ -142,7 +147,7 @@
     <p class="sr-only" id="filter-status" role="status" data-results="{{ t.results }}" data-empty="{{ t.project_count_zero }}"></p>
     <!-- PROJECTS_START -->
     <div class="project-grid">{% for p in cards %}<article class="project-card" data-skills="{{ p.skills|join(' ') }}" data-project="{{ p.id }}">
-      <a class="visual-link" href="{{ p.get('card_url', base ~ 'projects/' ~ p.id ~ '/') }}" tabindex="-1" aria-hidden="true" data-track="project-visual"{% if p.get('card_url') %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ visual(p, t) }}</a>
+      <a class="visual-link" href="{{ p.get('card_url', base ~ 'projects/' ~ p.id ~ '/') }}" tabindex="-1" aria-hidden="true" data-track="project-visual"{% if p.get('card_url') %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ visual(p, t, media.get(p.id)) }}</a>
       <div class="project-body"><p class="card-eyebrow">{{ p[lang].eyebrow }}</p><h3><a href="{{ p.get('card_url', base ~ 'projects/' ~ p.id ~ '/') }}" data-track="project-title"{% if p.get('card_url') %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ p.name }} <span aria-hidden="true">↗</span></a></h3><p class="project-summary">{{ p[lang].summary }}</p><ul class="tags" aria-label="{{ t.filter }}">{% for tag in p.tags[:4] %}<li>{{ tag }}</li>{% endfor %}</ul><div class="card-footer"><a href="{{ p.get('card_cta_url', base ~ 'projects/' ~ p.id ~ '/') }}" data-track="project-case"{% if p.get('card_url') %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ (t.demo if p.demo else t.code) if p.get('card_url') else t.case }} <span aria-hidden="true">→</span></a><span class="project-number" aria-hidden="true">{{ p.number }}</span></div></div>
     </article>{% endfor %}</div>
     <p class="projects-more-row"><button type="button" class="button secondary projects-more" hidden>{{ t.projects_more }} <span aria-hidden="true">↓</span></button></p>
@@ -166,7 +171,16 @@
     <div class="about-copy" data-reveal>
       <p class="eyebrow">{{ t.about_kicker }}</p>
       <h2>{{ t.about_title }}</h2>
-      <p>{{ profile.about }}</p>
+      <div class="story">
+        <figure class="story-photo" data-tilt>
+          <img src="/assets/images/hero-avatar.jpg" alt="{{ t.portrait_alt }}" width="320" height="320" loading="lazy" decoding="async">
+          <figcaption>{% for part in t.story_photo_caption.split(' · ') %}<span>{{ part }}</span>{% endfor %}</figcaption>
+        </figure>
+        <div class="story-text">
+          {% for paragraph in profile.story %}<p>{{ paragraph }}</p>{% endfor %}
+          <p class="story-links"><a class="text-link" href="#contact">{{ t.contact }} <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ base }}services/">{{ t.rates_link }} <span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
       <div class="education-box"><span class="education-icon" aria-hidden="true">⌘</span><div><h3>{{ profile.education }}</h3><p>{{ profile.education_detail }}</p></div></div>
       <a href="{{ cv }}" class="text-link" data-track="cv-view">{{ t.view_cv }} <span aria-hidden="true">↗</span></a>
     </div>

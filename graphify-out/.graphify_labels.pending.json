@@ -1,10 +1,10 @@
 {
   "0": "João Natividade · Portfolio",
-  "2": "test_env_variables.py",
+  "2": "test_portfolio_agent.py",
   "4": "João Natividade · Portafolio",
   "6": "build_site.py",
   "7": "package.json",
-  "11": "collector.test.cjs",
+  "11": "DependabotGitHub",
   "13": "with",
   "14": "João Natividade · Portfólio",
   "15": "jobs",
@@ -30,8 +30,12 @@
   "45": "steps",
   "47": "gate.js",
   "48": ".tools",
-  "49": "portfolio.spec.cjs",
-  "50": "lighthouse.cjs",
-  "51": "scripts",
-  "136": "pathlib"
+  "49": "GitHub",
+  "50": "FakeGitHub",
+  "51": "pointer.js",
+  "52": "preview.py",
+  "53": "Handler",
+  "54": "fetch_telemetry",
+  "55": "media.js",
+  "136": "re"
 }

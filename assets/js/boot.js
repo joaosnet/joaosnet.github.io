@@ -1,12 +1,5 @@
 "use strict";
 document.documentElement.classList.add("js");
-// Hide the main content until gate.js opens the entry question (CSS has a timed failsafe).
-try {
-  if (!localStorage.getItem("portfolio-visitor-role"))
-    document.documentElement.classList.add("gate-pending");
-} catch {
-  document.documentElement.classList.add("gate-pending");
-}
 // Native translations are preferred; an explicit choice always wins on entry URLs.
 try {
   const saved = localStorage.getItem("portfolio-language");

@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 import pytest
+from markupsafe import escape
 from pypdf import PdfReader
 
 import build_site as builder
@@ -113,6 +114,40 @@ def test_strict_csp_and_no_inline_event_handlers(built):
             assert not any(k.startswith("on") or k == "style" for k in attrs)
             if tag == "script" and "src" in attrs:
                 assert attrs["src"].startswith("/assets/")
+
+
+def test_project_media_paints_posters_and_keeps_animations_on_demand(built):
+    for home in ("index.html", "en/index.html", "es/index.html"):
+        page = Page((built / home).read_text(encoding="utf-8"))
+        images = [a for a in page.find("img") if a.get("class") in ("project-card-image", "stream-media-image")]
+        posters = [a for a in images if a["src"].startswith("/assets/project-images/posters/")]
+        assert len(posters) >= 8
+        for attrs in images:
+            assert attrs.get("loading") == "lazy"
+            assert int(attrs["width"]) > 0 and int(attrs["height"]) > 0
+            # An animated original never travels on first paint, only on request (data-anim).
+            assert not urlsplit(attrs["src"]).path.endswith(".gif"), attrs["src"]
+        for attrs in posters:
+            poster = built / attrs["src"].lstrip("/")
+            assert poster.suffix == ".webp" and poster.stat().st_size < 150_000, attrs["src"]
+            if attrs.get("data-anim"):
+                assert (built / urlsplit(attrs["data-anim"]).path.lstrip("/")).is_file(), attrs["data-anim"]
+        assert any(a.get("data-anim") for a in posters)
+        # The play control exists in the static HTML but only JavaScript reveals it.
+        assert all("hidden" in a for a in page.find("button", **{"class": "media-play"}))
+
+
+def test_story_is_told_in_the_three_languages(built):
+    site = builder.read_json(builder.ROOT / "content/site.json")
+    lengths = set()
+    for lang, home in (("pt", "index.html"), ("en", "en/index.html"), ("es", "es/index.html")):
+        story = site["profile"][lang]["story"]
+        lengths.add(len(story))
+        text = (built / home).read_text(encoding="utf-8")
+        assert 'class="story-text"' in text
+        for paragraph in story:
+            assert str(escape(paragraph)) in text, (lang, paragraph[:40])
+    assert lengths == {4}
 
 
 def test_sitemap_covers_all_indexable_pages(built):

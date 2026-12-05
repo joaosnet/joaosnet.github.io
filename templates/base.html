@@ -106,6 +106,9 @@
               <button type="button" class="palette-preset preset-amber" data-hue="35" data-track="theme-palette" aria-label="Amber 35°" title="Amber (35°)"></button>
               <button type="button" class="palette-preset preset-rose" data-hue="330" data-track="theme-palette" aria-label="Rose 330°" title="Rose (330°)"></button>
             </div>
+            <div class="palette-pointer-row" data-pointer-row hidden>
+              <button type="button" class="pointer-toggle" data-pointer-toggle aria-pressed="true"><span class="pointer-toggle-track" aria-hidden="true"><span class="pointer-toggle-thumb"></span></span><span>{{ t.pointer_effects }}</span></button>
+            </div>
           </div>
         </div>
         <a class="header-contact" href="{{ base }}#contact" data-track="header-contact">{{ t.contact }} <span aria-hidden="true">↗</span></a>
@@ -146,9 +149,10 @@
   <div class="toast" role="status" aria-live="polite" hidden></div>
   {% if not path.endswith('404.html') and 'privacy' not in path %}
   <dialog id="visitor-gate" class="gate-dialog" aria-labelledby="gate-title" aria-describedby="gate-note">
+    <button class="gate-close" type="button" data-dismiss aria-label="{{ t.gate_skip }}" title="{{ t.gate_skip }}">×</button>
     <p class="eyebrow">{{ t.gate_kicker }}</p>
     <h2 id="gate-title">{{ t.gate_title }}</h2>
-    <p>{{ t.gate_intro }}</p>
+    <p class="gate-intro">{{ t.gate_intro }}</p>
     <div class="gate-options">
       <button class="button secondary" type="button" data-answer="recruiter" data-track="gate-recruiter">{{ t.gate_recruiter }}</button>
       <button class="button secondary" type="button" data-answer="client" data-track="gate-client">{{ t.gate_client }}</button>
@@ -158,9 +162,10 @@
     <p class="gate-note" id="gate-note">{{ t.gate_note }} <a href="{{ base }}privacy/" data-track="privacy">{{ t.privacy }}</a></p>
   </dialog>
   <dialog id="exit-poll" class="gate-dialog" aria-labelledby="exit-title" aria-describedby="exit-note">
+    <button class="gate-close" type="button" data-dismiss aria-label="{{ t.gate_skip }}" title="{{ t.gate_skip }}">×</button>
     <p class="eyebrow">{{ t.exit_kicker }}</p>
     <h2 id="exit-title">{{ t.exit_title }}</h2>
-    <p>{{ t.exit_intro }}</p>
+    <p class="gate-intro">{{ t.exit_intro }}</p>
     <div class="gate-options">
       <button class="button secondary" type="button" data-answer="yes" data-track="exit-yes">{{ t.exit_yes }}</button>
       <button class="button secondary" type="button" data-answer="partly" data-track="exit-partly">{{ t.exit_partly }}</button>

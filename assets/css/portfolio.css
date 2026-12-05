@@ -1694,34 +1694,73 @@ a:hover.text-link {
   font-size: inherit;
   color: var(--subtle);
 }
+/* The metrics notice never sits on the content. It is one line flush with the bottom edge,
+   where the page is cut off anyway; on wide screens it joins the status bar at the top. */
 .metrics-notice {
+  --notice-height: 36px;
   position: fixed;
-  bottom: 13px;
-  left: 16px;
+  inset: auto 0 0;
   z-index: 40;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  border: 1px solid var(--line);
-  border-radius: 7px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 10px;
-  padding: 7px 10px;
+  gap: 12px;
+  height: var(--notice-height);
+  padding: 0 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  font-size: 12px;
   color: var(--muted);
-  max-width: calc(100% - 32px);
-  flex-wrap: wrap;
+  white-space: nowrap;
+}
+#metrics-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Taller than the text, so the two controls are easy to hit without making the bar taller. */
+.metrics-notice a,
+.metrics-notice .text-button {
+  padding-block: 7px;
 }
 .metrics-notice a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .notice-close {
+  min-width: 28px;
+  margin-left: auto;
   border: 0;
   background: none;
   color: var(--muted);
   font-size: 17px;
-  padding: 0 4px;
+  padding: 4px;
+}
+@media (min-width: 1200px) {
+  /* Room to spare in the status bar: the notice is its right end and scrolls away with it. */
+  .metrics-notice {
+    --notice-height: 32px;
+    position: absolute;
+    inset: 0 max(48px, calc((100% - 1200px) / 2)) auto auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    font: 11px/1.4 var(--font-mono);
+    text-transform: lowercase;
+  }
+  /* Buttons do not inherit the case of the text around them. */
+  .metrics-notice .text-button {
+    text-transform: inherit;
+  }
+  .notice-close {
+    margin-left: 0;
+  }
+}
+@media (max-width: 1199px) {
+  /* The question cards stand on the notice instead of covering it. */
+  html:has(.metrics-notice:not([hidden])) .gate-dialog {
+    bottom: 48px;
+    max-height: calc(100% - 64px);
+  }
 }
 .toast {
   position: fixed;
@@ -1738,48 +1777,76 @@ a:hover.text-link {
   font-size: 0.86rem;
   box-shadow: var(--shadow);
 }
-/* Entry gate and end-of-page question */
-html.gate-pending main {
-  visibility: hidden;
-  /* If gate.js never runs, the content comes back by itself. */
-  animation: gate-failsafe 1ms 4s forwards;
-}
-@keyframes gate-failsafe {
-  to {
-    visibility: visible;
-  }
-}
+/* Entry and end-of-page questions: optional corner cards, never a wall over the page. */
 .gate-dialog {
-  width: min(520px, calc(100% - 32px));
+  position: fixed;
+  inset: auto 16px 16px auto;
+  z-index: 60;
+  margin: 0;
+  width: min(400px, calc(100% - 32px));
   max-height: calc(100% - 32px);
   overflow: hidden auto;
-  padding: var(--space-8);
+  padding: var(--space-6);
   background: var(--surface);
   color: var(--text);
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--cyan) 35%, var(--line));
   border-radius: 12px;
   box-shadow: var(--shadow);
+  /* Settles when the notice under it leaves. */
+  transition: bottom var(--dur-2) var(--ease-out-expo);
 }
-.gate-dialog::backdrop {
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter: blur(14px);
+.gate-dialog[open] {
+  animation: gateIn var(--dur-2) var(--ease-out-expo) backwards;
+}
+@keyframes gateIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.gate-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.gate-close:hover,
+.gate-close:focus-visible {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.gate-dialog .eyebrow {
+  padding-right: 44px;
 }
 .gate-dialog h2 {
-  margin: var(--space-2) 0 var(--space-3);
-  font-size: var(--step-2);
-  line-height: 1.2;
+  margin: var(--space-2) 0 var(--space-2);
+  padding-right: 32px;
+  font-size: var(--step-1);
+  line-height: 1.25;
 }
 .gate-dialog p {
   color: var(--muted);
+  font-size: 0.9rem;
 }
 .gate-options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: var(--space-3);
-  margin: var(--space-6) 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
 }
 .gate-options .button {
   width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  gap: 8px;
   cursor: pointer;
 }
 .gate-options .button:hover,
@@ -1795,7 +1862,16 @@ html.gate-pending main {
 }
 @media (max-width: 480px) {
   .gate-dialog {
-    padding: var(--space-6);
+    inset: auto 8px 8px 8px;
+    width: auto;
+    padding: var(--space-4);
+  }
+  /* Small screens: the question and its answers only, so the page stays readable behind. */
+  .gate-intro {
+    display: none;
+  }
+  .gate-options {
+    margin: var(--space-3) 0;
   }
 }
 .case-page {
@@ -2536,11 +2612,9 @@ html.gate-pending main {
     margin-bottom: 20px;
   }
   .metrics-notice {
-    font-size: 9px;
+    font-size: 11px;
     gap: 8px;
-    bottom: 8px;
-    left: 8px;
-    max-width: calc(100% - 16px);
+    padding: 0 8px 0 12px;
   }
   .case-details {
     grid-template-columns: 1fr;
@@ -3862,5 +3936,471 @@ html.gate-pending main {
   .reveal-ready [data-reveal] {
     opacity: 1 !important;
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   First impression pass: header on small screens, project posters, the
+   featured-stream media, the story block and pointer craft.
+   ========================================================================== */
+
+/* The name must never be cut on a phone: trim the language arrows first, then the second language. */
+.site-header .brand > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 540px) {
+  .lang-switch-group span[aria-hidden="true"] {
+    display: none;
+  }
+  .brand {
+    gap: 7px;
+  }
+  .brand-mark {
+    font-size: 1.25rem;
+    margin-right: 0;
+  }
+}
+@media (max-width: 380px) {
+  .language-switch-alt {
+    display: none;
+  }
+}
+
+/* Short path for visitors who came to hire a service. */
+.hero-client {
+  margin: 18px 0 0;
+  font-size: 0.86rem;
+}
+.hero-client a {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hero-client a:hover {
+  color: var(--text);
+}
+
+/* Cards with a real image drop the labels meant for the drawn fallback. */
+.project-visual:has(> .project-card-image:not(.img-fallback)) > :is(.visual-index, .visual-caption) {
+  display: none;
+}
+.project-visual.is-loading::after,
+.stream-media-frame.is-loading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  z-index: 3;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: mediaLoading 1.1s linear infinite;
+}
+@keyframes mediaLoading {
+  from {
+    background-position: -50% 0;
+  }
+  to {
+    background-position: 150% 0;
+  }
+}
+
+/* Featured stream: the project itself on screen, framed by the drawn trace. */
+.stream-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+.stream-visual.has-media .stream-schematic {
+  position: absolute;
+  top: -28px;
+  right: -22px;
+  width: 190px;
+  max-width: none;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.stream-visual.has-media :is(.schematic-chip, .schematic-label) {
+  display: none;
+}
+.stream-media {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.stream-media.is-tilting,
+.story-photo.is-tilting {
+  transition-duration: 0.12s;
+}
+.stream-media-frame {
+  position: relative;
+  overflow: hidden;
+  /* Lets the picture below measure itself against the width of this frame (cqi). */
+  container-type: inline-size;
+  border: 1px solid color-mix(in srgb, var(--cyan) 30%, var(--line));
+  border-radius: 12px;
+  background: #0d1723;
+  box-shadow: 0 22px 60px #0006;
+}
+.stream-media-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), #ffffff24, transparent 55%);
+  opacity: 0;
+  transition: opacity var(--dur-2);
+}
+.stream-media.is-tilting .stream-media-frame::before {
+  opacity: 1;
+}
+/* The picture keeps its own shape (width and height attributes), so screenshots are not
+   cropped; only extreme shapes are held between 2:1 and 5:4 of the frame width. */
+.stream-media-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 50cqi;
+  max-height: 80cqi;
+  object-fit: cover;
+  object-position: top left;
+}
+.stream-media-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  font: 11px/1.5 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.media-play {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+  font: 12px/1 var(--font-mono);
+  cursor: pointer;
+}
+.media-play:hover,
+.media-play:focus-visible {
+  border-color: var(--cyan);
+}
+.media-play-icon {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent var(--cyan);
+}
+.media-play[aria-pressed="true"] .media-play-icon {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  background: var(--cyan);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stream.is-tabbed .stream-panel:not([hidden]) .stream-media {
+    animation: mediaPop 0.7s
+      linear(0, 0.063, 0.223, 0.44, 0.67, 0.874, 1.027, 1.117, 1.148, 1.135, 1.098, 1.054, 1.016, 0.99, 0.977, 0.975, 0.981, 0.99, 0.998, 1)
+      backwards;
+  }
+}
+@keyframes mediaPop {
+  from {
+    opacity: 0;
+    scale: 0.94;
+    translate: 0 14px;
+  }
+}
+.stream-panel {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+@media (max-width: 900px) {
+  .stream-panel {
+    grid-template-columns: 1fr;
+  }
+  .stream-visual {
+    order: -1;
+  }
+  .stream-visual.has-media .stream-schematic {
+    display: none;
+  }
+}
+
+/* Story: a larger portrait beside a first-person text. */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+  margin-top: var(--space-6);
+}
+.story-photo {
+  margin: 0;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.story-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid color-mix(in srgb, var(--cyan) 30%, var(--line));
+  border-radius: 14px;
+  box-shadow: 0 18px 46px #0005;
+}
+.story-photo figcaption {
+  margin-top: var(--space-3);
+  font: 11px/1.5 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.story-photo figcaption span {
+  display: block;
+}
+.story-text p {
+  font-size: 0.97rem;
+  line-height: 1.85;
+  margin: 0 0 var(--space-4);
+}
+.story-text p:first-child {
+  font-size: 1.08rem;
+  color: var(--text);
+}
+.story-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+@media (max-width: 1150px) {
+  .story {
+    grid-template-columns: minmax(0, 160px) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+@media (max-width: 540px) {
+  .story {
+    grid-template-columns: 1fr;
+  }
+  .story-photo {
+    max-width: 220px;
+  }
+}
+
+/* Pointer craft (assets/js/animations/pointer.js). Fine pointers only. */
+html.has-cursor {
+  cursor: var(--cursor-default, auto);
+}
+html.has-cursor
+  :is(
+    a[href],
+    button:not(:disabled),
+    summary,
+    label[for],
+    select,
+    [role="tab"],
+    input[type="range"],
+    input[type="checkbox"],
+    input[type="radio"]
+  ) {
+  cursor: var(--cursor-pointer, pointer);
+}
+.pointer-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  overflow: hidden;
+}
+.reticle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    scale 0.15s;
+  will-change: transform, width, height;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cyan) 60%, transparent));
+}
+.reticle.is-visible {
+  opacity: 0.55;
+}
+.reticle.is-visible.is-locked {
+  opacity: 1;
+}
+.reticle.is-pressed {
+  scale: 0.94;
+}
+.reticle i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border: 1.5px solid var(--cyan);
+  transition:
+    width 0.2s,
+    height 0.2s;
+}
+.reticle.is-locked i {
+  width: 10px;
+  height: 10px;
+}
+.reticle i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 4px;
+}
+.reticle i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-left: 0;
+  border-bottom: 0;
+  border-top-right-radius: 4px;
+}
+.reticle i:nth-child(3) {
+  bottom: 0;
+  right: 0;
+  border-left: 0;
+  border-top: 0;
+  border-bottom-right-radius: 4px;
+}
+.reticle i:nth-child(4) {
+  bottom: 0;
+  left: 0;
+  border-right: 0;
+  border-top: 0;
+  border-bottom-left-radius: 4px;
+}
+.reticle-hint {
+  position: absolute;
+  top: -8px;
+  right: -16px;
+  font: 600 12px/1 var(--font-mono);
+  color: var(--cyan);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.reticle.is-locked .reticle-hint {
+  opacity: 1;
+}
+.pointer-ping {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border: 1.5px solid var(--cyan);
+  border-radius: 50%;
+  animation: pointerPing 0.5s var(--ease-out-expo) forwards;
+}
+@keyframes pointerPing {
+  from {
+    opacity: 0.9;
+    scale: 0.15;
+  }
+  to {
+    opacity: 0;
+    scale: 1;
+  }
+}
+html.has-pointer-fx :is(.project-card, .service-card) {
+  position: relative;
+}
+html.has-pointer-fx :is(.project-card, .service-card)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--cyan) 13%, transparent),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-2);
+}
+html.has-pointer-fx :is(.project-card, .service-card):hover::after {
+  opacity: 1;
+}
+html.has-pointer-fx :is(.hero-actions .button.primary, .header-contact) {
+  translate: var(--tx, 0px) var(--ty, 0px);
+  transition:
+    translate 0.25s var(--ease-out-expo),
+    transform 0.18s ease;
+}
+.palette-pointer-row {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.pointer-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+.pointer-toggle-track {
+  flex: none;
+  width: 34px;
+  height: 20px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  transition: background var(--dur-1);
+}
+.pointer-toggle-thumb {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition:
+    translate var(--dur-1),
+    background var(--dur-1);
+}
+.pointer-toggle[aria-pressed="true"] .pointer-toggle-thumb {
+  translate: 14px 0;
+  background: var(--cyan);
+}
+@media print {
+  .pointer-layer,
+  .gate-dialog,
+  .media-play {
+    display: none !important;
   }
 }
