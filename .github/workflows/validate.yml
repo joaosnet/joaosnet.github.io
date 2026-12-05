@@ -32,12 +32,18 @@ jobs:
               - 'package.json'
               - 'package-lock.json'
               - 'assets/js/**'
-              - 'tests/collector.test.cjs'
+              - 'scripts/**/*.cjs'
+              - 'tests/*.test.cjs'
               - '.github/workflows/validate.yml'
+            # Everything that decides what a visitor's browser gets. Text and templates
+            # included: the agent's pull requests are merged on this result alone.
             browser:
               - 'package.json'
               - 'package-lock.json'
               - 'assets/**'
+              - 'content/**'
+              - 'templates/**'
+              - 'scripts/**'
               - 'index.html'
               - 'build_site.py'
               - 'tests/browser/**'
