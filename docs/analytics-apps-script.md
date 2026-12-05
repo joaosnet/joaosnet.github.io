@@ -34,7 +34,7 @@ A coleta é ativa por padrão, conforme a preferência escolhida para o produto.
 
 ## Perguntas de entrada e de saída
 
-O site pergunta o perfil do visitante ao entrar (`gate-recruiter`, `gate-client`, `gate-developer`, `gate-explorer`) e, ao chegar ao rodapé, se encontrou o que procurava (`exit-yes`, `exit-partly`, `exit-no`). São cliques comuns com identificadores fixos; a resposta fica só no `localStorage` do navegador. Como o coletor rejeita o lote inteiro quando encontra um elemento fora do catálogo, **atualize o Apps Script com o novo `collector.gs` e execute `atualizarCatalogo()` antes de publicar o site com o gate**.
+O site pergunta o perfil do visitante depois que ele começa a rolar a página (`gate-recruiter`, `gate-client`, `gate-developer`, `gate-explorer`) e, ao chegar ao rodapé, se encontrou o que procurava (`exit-yes`, `exit-partly`, `exit-no`). As duas perguntas são cartões opcionais no canto da tela: a página fica legível desde o início e o visitante pode fechá-las sem responder (botão × ou Esc). São cliques comuns com identificadores fixos; a resposta fica só no `localStorage` do navegador. O fechamento também fica salvo ali (`dismissed`), para não perguntar de novo, não gera evento de resposta e conta como público `unknown`; quem fecha a primeira pergunta não recebe a segunda na mesma página. Como o coletor rejeita o lote inteiro quando encontra um elemento fora do catálogo, **atualize o Apps Script com o novo `collector.gs` e execute `atualizarCatalogo()` antes de publicar o site com o gate**.
 
 ## Extrair insights
 

@@ -681,10 +681,17 @@ test("reduced motion, denied storage, malformed hash and small screen remain usa
 
   await page.goto("/#%E0%A4%A");
 
-  // Without storage the entry question still has to be answered on each page.
-  await page.locator("#visitor-gate [data-answer=explorer]").click();
-
+  // The entry question never stands between the visitor and the page, storage or not.
   await expect(page.locator("h1")).toBeVisible();
+
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+
+  // The name in the header fits the narrowest supported screen.
+  expect(
+    await page
+      .locator(".site-header .brand > span:last-child")
+      .evaluate((name) => name.scrollWidth <= name.clientWidth),
+  ).toBe(true);
 
   await page.locator(".theme-toggle").click();
 
@@ -738,6 +745,12 @@ test("enhancements degrade to complete static content without JavaScript", async
   await expect(page.locator(".stack-controls")).toBeHidden();
   for (const card of await page.locator(".stack-card").all())
     await expect(card).toBeVisible();
+  // Posters, the story and the services path are plain HTML; nothing asks a question.
+  await expect(page.locator(".stream-media-image").first()).toBeVisible();
+  await expect(page.locator(".media-play").first()).toBeHidden();
+  await expect(page.locator(".story-text p").first()).toBeVisible();
+  await expect(page.locator(".hero-client a")).toHaveAttribute("href", "/services/");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
   await context.close();
 });
 
@@ -755,6 +768,8 @@ test("code stream tabs follow the WAI-ARIA keyboard pattern", async ({ page }) =
   await page.goto("/#projects");
   const tabs = page.locator('[role="tab"]');
   await expect(tabs).toHaveCount(4);
+  // The tabs exist in the static HTML; keys only work once the enhancement has loaded.
+  await expect(page.locator("[data-stream]")).toHaveClass(/is-tabbed/);
   await tabs.first().focus();
   await page.keyboard.press("ArrowRight");
   await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
@@ -848,28 +863,40 @@ test("hero mesh keeps a smooth frame rate and pauses off-screen", async ({
   expect(fps).toBeGreaterThan(30);
 });
 
-// --- Entry gate and end-of-page question ---
+// --- Entry and end-of-page questions: optional corner cards ---
+// Titles here contain "answering the" so beforeEach leaves the visitor unknown.
 
-test("first visit must answer the entry and exit questions, once", async ({
-  page,
-}) => {
-  await page.addInitScript(() => {
+const captureMetrics = (page) =>
+  page.addInitScript(() => {
     window.captured = [];
     document.addEventListener("portfolio:metric", (event) =>
       window.captured.push(event.detail),
     );
   });
+
+test("first visit reads the page before answering the optional questions, once", async ({
+  page,
+}) => {
+  await captureMetrics(page);
   await page.goto("/");
   const gate = page.locator("#visitor-gate");
-  await expect(gate).toBeVisible();
-  // Escape does not dismiss the question.
-  await page.keyboard.press("Escape");
-  await page.keyboard.press("Escape");
-  await expect(gate).toBeVisible();
+  // Nothing stands between the visitor and the first screen.
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
   await expect(page.locator(".metrics-notice")).toBeVisible();
+
+  // The question arrives as a corner card only after a sign of interest.
+  await page.evaluate(() => scrollTo(0, innerHeight));
+  await expect(gate).toBeVisible();
+  // It is not a modal: no focus was taken and the page behind still answers.
+  expect(await gate.evaluate((el) => el.contains(document.activeElement))).toBe(false);
+  const theme = await page.evaluate(() => document.documentElement.dataset.theme);
+  await page.locator(".theme-toggle").click();
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme", theme);
+  await expect(gate).toBeVisible();
+
   await gate.locator("[data-answer=recruiter]").click();
   await expect(gate).toBeHidden();
-  await expect(page.locator("h1")).toBeVisible();
 
   const exitPoll = page.locator("#exit-poll");
   await expect(exitPoll).toBeHidden();
@@ -889,7 +916,51 @@ test("first visit must answer the entry and exit questions, once", async ({
 
   await page.reload();
   await expect(page.locator("h1")).toBeVisible();
+  await page.locator(".site-footer").scrollIntoViewIfNeeded();
+  await expect(page.locator(".site-footer")).toBeInViewport();
   await expect(page.locator("dialog[open]")).toHaveCount(0);
+});
+
+test("first visit can close the question without answering the survey", async ({
+  page,
+}) => {
+  await captureMetrics(page);
+  await page.goto("/");
+  const gate = page.locator("#visitor-gate");
+  await page.evaluate(() => scrollTo(0, innerHeight));
+  await expect(gate).toBeVisible();
+  // Escape works from anywhere on the page, not only from inside the card.
+  await page.keyboard.press("Escape");
+  await expect(gate).toBeHidden();
+  expect(
+    await page.evaluate(() => localStorage.getItem("portfolio-visitor-role")),
+  ).toBe("dismissed");
+
+  // Closing one question does not bring the other on the same page.
+  await page.locator(".site-footer").scrollIntoViewIfNeeded();
+  await expect(page.locator(".site-footer")).toBeInViewport();
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+
+  // A dismissal is never reported as an audience.
+  await page.locator(".theme-toggle").click();
+  const events = await page.evaluate(() => window.captured);
+  expect(events.some((e) => e.element === "theme")).toBe(true);
+  expect(events.every((e) => e.audience === "unknown")).toBe(true);
+  expect(events.some((e) => /^(gate|exit)-/.test(e.element))).toBe(false);
+
+  // The entry question stays closed on the next visit; the close button works too.
+  await page.reload();
+  await page.evaluate(() => scrollTo(0, innerHeight));
+  await expect(page.locator("h1")).toBeAttached();
+  await expect(gate).toBeHidden();
+  const exitPoll = page.locator("#exit-poll");
+  await page.locator(".site-footer").scrollIntoViewIfNeeded();
+  await expect(exitPoll).toBeVisible();
+  await exitPoll.locator("[data-dismiss]").click();
+  await expect(exitPoll).toBeHidden();
+  expect(
+    await page.evaluate(() => localStorage.getItem("portfolio-exit-answer")),
+  ).toBe("dismissed");
 });
 
 test("privacy page stays readable without answering the gate", async ({
@@ -898,4 +969,259 @@ test("privacy page stays readable without answering the gate", async ({
   await page.goto("/privacy/");
   await expect(page.locator("h1")).toBeVisible();
   await expect(page.locator("dialog[open]")).toHaveCount(0);
+});
+
+test("open question card passes axe in both themes before answering the entry question", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => scrollTo(0, innerHeight));
+  const gate = page.locator("#visitor-gate");
+  await expect(gate).toBeVisible();
+  await expect(gate.locator("[data-dismiss]")).toHaveAccessibleName("Agora não");
+  for (const theme of ["dark", "light"]) {
+    if ((await page.locator("html").getAttribute("data-theme")) !== theme) {
+      await page.locator(".theme-toggle").click();
+      await page.waitForTimeout(400);
+    }
+    const result = await new AxeBuilder({ page })
+      .include("#visitor-gate")
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(
+      result.violations,
+      JSON.stringify(result.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }))),
+    ).toEqual([]);
+  }
+});
+
+// --- First impression pass: posters, section links, pointer craft ---
+
+test("project media paints a light poster and loads the animation only on request", async ({
+  page,
+}, testInfo) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const requested = [];
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    requested.push(url.pathname + url.search);
+  });
+  await page.goto("/#projects");
+  const panel = page.locator(".stream-panel:not([hidden])");
+  const image = panel.locator(".stream-media-image");
+  const play = panel.locator("[data-media-toggle]");
+  await expect(image).toBeVisible();
+  await expect(image).toHaveAttribute(
+    "src",
+    /^\/assets\/project-images\/posters\/[\w.-]+\.[0-9a-f]{10}\.webp$/,
+  );
+  expect(await image.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+  const animation = await image.getAttribute("data-anim");
+  expect(animation).toMatch(/^\/assets\/project-images\/[^/]+$/);
+  await expect(play).toBeVisible();
+  await expect(play).toHaveAttribute("aria-pressed", "false");
+  await expect(play).toHaveText("Reproduzir demonstração");
+
+  // Nothing heavy travels until the visitor asks: reduced motion and touch never autoplay.
+  const animations = await page
+    .locator("img[data-anim]")
+    .evaluateAll((images) => images.map((img) => img.dataset.anim));
+  expect(animations.length).toBeGreaterThan(1);
+  await page.waitForTimeout(1500);
+  expect(requested.filter((path) => animations.includes(path))).toEqual([]);
+
+  await play.click();
+  await expect(play).toHaveAttribute("aria-pressed", "true");
+  await expect(play).toHaveText("Parar demonstração");
+  await expect(image).toHaveAttribute("src", animation, { timeout: 20000 });
+  expect(requested.filter((path) => animations.includes(path))).toEqual([animation]);
+  await play.click();
+  await expect(play).toHaveAttribute("aria-pressed", "false");
+  await expect(image).toHaveAttribute("src", /\/posters\//);
+
+  // Mouse users with motion allowed get the demo after a short dwell on the panel.
+  if (testInfo.project.name !== "desktop") return;
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.reload();
+  await page.evaluate(() => {
+    const el = document.querySelector("[data-stream]");
+    const top = el.getBoundingClientRect().top + scrollY;
+    scrollTo(0, top + (el.offsetHeight - innerHeight) * 0.1);
+  });
+  await expect(page.locator(".stream-panel:not([hidden]) .stream-media-frame")).toHaveClass(
+    /is-playing/,
+    { timeout: 20000 },
+  );
+});
+
+test("a link to a section still lands on it after the page is enhanced", async ({
+  page,
+}) => {
+  for (const id of ["education", "contact"]) {
+    await page.goto("about:blank");
+    await page.goto("/#" + id);
+    await expect(page.locator("[data-status-render]")).toHaveText(/^\d+ms$/);
+    await expect
+      .poll(() =>
+        page.evaluate((target) => {
+          const top = document.getElementById(target).getBoundingClientRect().top;
+          return top > -2 && top < innerHeight * 0.4;
+        }, id),
+      )
+      .toBe(true);
+  }
+});
+
+test("pointer craft is for mouse users, follows controls and can be switched off", async ({
+  page,
+}, testInfo) => {
+  const html = page.locator("html");
+  const ready = () =>
+    expect(page.locator("[data-status-render]")).toHaveText(/^\d+ms$/);
+  await page.goto("/");
+  await ready();
+  if (testInfo.project.name !== "desktop") {
+    // Touch screens never download the module.
+    await page.waitForTimeout(500);
+    await expect(page.locator(".pointer-layer")).toHaveCount(0);
+    await expect(html).not.toHaveClass(/has-cursor/);
+    return;
+  }
+  await expect(html).toHaveClass(/has-cursor/);
+  // The arrow is drawn from the theme colours as a data: image, which the CSP allows.
+  expect(
+    await page.evaluate(() => getComputedStyle(document.documentElement).cursor),
+  ).toContain("data:image/svg+xml");
+  const layer = page.locator(".pointer-layer");
+  const reticle = layer.locator(".reticle");
+  expect(await layer.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe("none");
+  const button = page.locator(".hero-actions .button.primary");
+  await page.mouse.move(40, 400);
+  await button.hover();
+  await expect(reticle).toHaveClass(/is-visible/);
+  await expect(reticle).toHaveClass(/is-locked/);
+  // The frame settles around the control it locked onto.
+  await expect
+    .poll(async () => {
+      const frame = await reticle.boundingBox();
+      const target = await button.boundingBox();
+      return Boolean(
+        frame &&
+          target &&
+          Math.abs(frame.width - target.width - 12) < 4 &&
+          Math.abs(frame.height - target.height - 12) < 4,
+      );
+    })
+    .toBe(true);
+  // Leaving the control releases the frame.
+  await page.mouse.move(40, 400);
+  await expect(reticle).not.toHaveClass(/is-locked/);
+
+  await page.locator(".palette-toggle").click();
+  const toggle = page.locator("[data-pointer-toggle]");
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect(html).not.toHaveClass(/has-cursor/);
+  await expect(reticle).not.toHaveClass(/is-visible/);
+  expect(
+    await page.evaluate(() => getComputedStyle(document.documentElement).cursor),
+  ).toBe("auto");
+
+  // The choice survives a reload.
+  await page.reload();
+  await ready();
+  await page.waitForFunction(() => !document.querySelector("[data-pointer-row]").hidden);
+  await expect(html).not.toHaveClass(/has-cursor/);
+
+  // Reduced motion keeps the drawn cursor only: nothing follows the pointer.
+  await page.evaluate(() => localStorage.removeItem("portfolio-pointer"));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await ready();
+  await expect(html).toHaveClass(/has-cursor/);
+  await expect(html).not.toHaveClass(/has-pointer-fx/);
+  await expect(page.locator(".pointer-layer")).toHaveCount(0);
+});
+
+test("metrics notice stays off the content, also before answering the entry question", async ({
+  page,
+}, testInfo) => {
+  // Where the notice is, and how many things a visitor reads or taps on the first screen it touches.
+  const seen = () =>
+    page.evaluate(() => {
+      const rect = (node) => {
+        const box = node.getBoundingClientRect();
+        return { left: box.left, top: box.top, right: box.right, bottom: box.bottom };
+      };
+      const notice = rect(document.querySelector(".metrics-notice"));
+      const crossed = [
+        ...document.querySelectorAll(
+          ".status-item, .site-header a, .site-header button, .hero h1, .hero-intro, .hero-actions a, .hero-client a",
+        ),
+      ]
+        .map(rect)
+        .filter(
+          (box) =>
+            box.right > box.left &&
+            Math.min(box.right, notice.right) - Math.max(box.left, notice.left) > 1 &&
+            Math.min(box.bottom, notice.bottom) - Math.max(box.top, notice.top) > 1,
+        ).length;
+      return {
+        notice,
+        crossed,
+        strip: rect(document.querySelector(".status-bar")),
+        width: document.documentElement.clientWidth,
+        height: innerHeight,
+      };
+    });
+  // One line across the bottom edge: the page ends there, nothing shows through around a box.
+  const expectBottomLine = async () => {
+    const now = await seen();
+    expect(now.notice.left).toBe(0);
+    expect(now.notice.right).toBe(now.width);
+    expect(now.notice.bottom).toBe(now.height);
+    expect(now.notice.bottom - now.notice.top).toBeLessThanOrEqual(40);
+    return now;
+  };
+
+  await page.goto("/");
+  await expect(page.locator(".metrics-notice")).toBeVisible();
+  if (testInfo.project.name === "mobile") {
+    await expectBottomLine();
+    // Narrow phones keep it to that one line.
+    await page.setViewportSize({ width: 320, height: 568 });
+    await expectBottomLine();
+    await page.setViewportSize({ width: 390, height: 844 });
+  } else {
+    // Laptop windows: the notice is the right end of the status bar, clear of everything.
+    for (const size of [
+      { width: 1440, height: 900 },
+      { width: 1366, height: 657 },
+      { width: 1200, height: 620 },
+    ]) {
+      await page.setViewportSize(size);
+      const now = await seen();
+      expect(now.notice.top).toBeGreaterThanOrEqual(now.strip.top);
+      expect(now.notice.bottom).toBeLessThanOrEqual(now.strip.bottom);
+      expect(now.crossed).toBe(0);
+    }
+    // No room for it up there in a narrower window.
+    await page.setViewportSize({ width: 1024, height: 700 });
+    await expectBottomLine();
+  }
+
+  // The question card stands on the notice instead of covering it, and settles when it leaves.
+  await page.evaluate(() => scrollTo(0, innerHeight));
+  const gate = page.locator("#visitor-gate");
+  await expect(gate).toBeVisible();
+  const bottomOf = (locator) => locator.evaluate((el) => el.getBoundingClientRect().bottom);
+  const noticeTop = (await seen()).notice.top;
+  await expect.poll(() => bottomOf(gate)).toBeLessThanOrEqual(noticeTop);
+  await page.locator(".notice-close").click();
+  await expect(page.locator(".metrics-notice")).toBeHidden();
+  const height = await page.evaluate(() => innerHeight);
+  await expect.poll(() => bottomOf(gate)).toBeGreaterThan(noticeTop);
+  expect(await bottomOf(gate)).toBeLessThan(height);
 });

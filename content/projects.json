@@ -20,6 +20,7 @@
     ],
     "demo": "",
     "visual": "signal",
+    "caption": "Wi-Fi CSI → ESP32 → Rust",
     "image": "/assets/project-images/joaosnet_aethersense_aethersense_showcase.gif?v=d4f5525e",
     "pt": {
       "eyebrow": "IoT · Pesquisa aplicada",
@@ -158,6 +159,7 @@
     ],
     "demo": "https://lapshub.github.io/dmovel_web_app/",
     "visual": "mobile",
+    "caption": "WEB + MOBILE / LAPSHub",
     "image": "/assets/project-images/LAPSHub_dmovel_web_app_banner.png?v=a04bcae1",
     "registration": {
       "process": "BR512025004902-1",
@@ -326,6 +328,7 @@
     ],
     "demo": "",
     "visual": "code",
+    "caption": "CLI + MCP / ASYNC RECON",
     "image": "/assets/project-images/joaosnet_Varedura_demo.gif?v=26175e13",
     "pt": {
       "eyebrow": "Segurança · Automação Assíncrona",
@@ -465,6 +468,7 @@
     ],
     "demo": "https://joaosnet.github.io/evolutionary-optimization-viz-ag-pso/",
     "visual": "optimization",
+    "caption": "AG / PSO / ED → f(x, y)",
     "pt": {
       "eyebrow": "Algoritmos · Visualização",
       "title": "Algoritmos que você pode observar.",

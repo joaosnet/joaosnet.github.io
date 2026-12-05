@@ -191,6 +191,29 @@
   document.querySelector(".notice-close").addEventListener("click", () => {
     notice.hidden = true;
   });
+  // The notice steps aside once it had its time on screen and the visitor moved on; the
+  // same switch and the privacy link stay in the footer.
+  const NOTICE_MIN_MS = 8000;
+  const retireNotice = () => {
+    const origin = window.scrollY;
+    let hadItsTime = false;
+    const check = () => {
+      if (
+        !hadItsTime ||
+        Math.abs(window.scrollY - origin) < window.innerHeight * 0.6 ||
+        notice.contains(document.activeElement)
+      )
+        return;
+      window.removeEventListener("scroll", check);
+      notice.hidden = true;
+    };
+    window.addEventListener("scroll", check, { passive: true });
+    // Also when the visitor jumped ahead early and then stopped scrolling.
+    setTimeout(() => {
+      hadItsTime = true;
+      check();
+    }, NOTICE_MIN_MS);
+  };
   window.addEventListener("storage", (event) => {
     if (event.key === KEY) {
       enabled = event.newValue !== "true";
@@ -268,6 +291,7 @@
     window.__portfolioAnalyticsConfig = value;
     update();
     notice.hidden = false;
+    retireNotice();
     emit("page_view", {
       element: "page",
       section: "page",

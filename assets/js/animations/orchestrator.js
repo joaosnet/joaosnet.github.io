@@ -18,10 +18,40 @@ const load = (path, options) =>
     });
 
 const context = { motion };
-load("./status-bar.js", context);
-if (document.querySelector("[data-stream]")) load("./scroll-stream.js", context);
-if (document.querySelector("[data-stack]")) load("./draggable-cards.js", context);
+// Modules that change the page height (pinned stream, stacked cards).
+const layout = [load("./status-bar.js", context)];
+if (document.querySelector("[data-stream]")) layout.push(load("./scroll-stream.js", context));
+if (document.querySelector("[data-stack]")) layout.push(load("./draggable-cards.js", context));
 if (document.querySelector("[data-reveal]")) load("./reveal.js", context);
+if (document.querySelector("img[data-anim]")) load("./media.js", context);
+// Mouse and trackpad only; touch screens never download the pointer module.
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) load("./pointer.js", context);
+
+// A link to a section (/#education, /#contact) must still land on it after the
+// enhancements above resize the page, unless the visitor already moved on their own.
+if (location.hash.length > 1) {
+  let moved = false;
+  const stop = () => {
+    moved = true;
+  };
+  const inputs = ["wheel", "touchstart", "keydown", "pointerdown"];
+  inputs.forEach((type) => addEventListener(type, stop, { once: true, passive: true }));
+  Promise.all(layout).then(() =>
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        inputs.forEach((type) => removeEventListener(type, stop));
+        if (moved) return;
+        let target = null;
+        try {
+          target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        } catch {
+          /* Malformed hash: nothing to land on. */
+        }
+        target?.scrollIntoView({ block: "start", behavior: "instant" });
+      }),
+    ),
+  );
+}
 
 const heroArt = document.querySelector("[data-hero-mesh]");
 if (heroArt && motion === "full" && "IntersectionObserver" in window) {

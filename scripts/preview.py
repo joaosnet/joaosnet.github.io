@@ -38,12 +38,19 @@ class Handler(SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+class Server(ThreadingHTTPServer):
+    # A browser opens a burst of connections for one page. With the default backlog of 5,
+    # Windows refuses the excess, and a page then loads without some of its scripts.
+    request_queue_size = 128
+    daemon_threads = True
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
     if not (root / "index.html").exists():
         parser.error("Run build_site.py first")
-    server = ThreadingHTTPServer(("0.0.0.0", args.port), Handler)
+    server = Server(("0.0.0.0", args.port), Handler)
     print(f"Portfolio preview: http://localhost:{args.port}", flush=True)
     server.serve_forever()

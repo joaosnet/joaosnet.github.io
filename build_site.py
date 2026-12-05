@@ -144,6 +144,20 @@ def build(output=None):
         card["card_cta_url"] = card.get("demo") or card["card_url"]
     cards = projects + extra_cards
 
+    # Light static posters: the heavy original is fetched only when a visitor asks for motion.
+    from scripts.project_media import poster_for
+
+    project_images_dir = ROOT / "assets/project-images"
+    posters_dir = project_images_dir / "posters"
+    media = {}
+    for card in cards:
+        image = (card.get("image") or "").split("?")[0]
+        if not image.startswith("/assets/project-images/"):
+            continue
+        poster = poster_for(project_images_dir / Path(image).name, posters_dir)
+        if poster:
+            media[card["id"]] = {**poster, "src": "/assets/project-images/posters/" + poster["file"]}
+
     safe_url(site["url"])
     safe_url(site["github"], {"github.com"})
     safe_url(site["lattes"], {"lattes.cnpq.br"})
@@ -307,6 +321,7 @@ def build(output=None):
                 services=services,
                 projects=projects,
                 cards=cards,
+                media=media,
                 project=project,
                 csp=page_csp,
                 schema=schema,
@@ -337,6 +352,8 @@ def build(output=None):
         "assets/js/animations/scroll-stream.js",
         "assets/js/animations/reveal.js",
         "assets/js/animations/draggable-cards.js",
+        "assets/js/animations/media.js",
+        "assets/js/animations/pointer.js",
         "assets/js/3d/hero-mesh.js",
         "assets/images/hero-avatar.jpg",
         "assets/images/favicon.png",
@@ -354,10 +371,13 @@ def build(output=None):
         target_inpi.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(inpi_cert, target_inpi)
 
-    project_images_dir = ROOT / "assets/project-images"
     if project_images_dir.exists():
         target_images_dir = destination / "assets/project-images"
         target_images_dir.mkdir(parents=True, exist_ok=True)
+        if media:
+            (target_images_dir / "posters").mkdir(exist_ok=True)
+        for poster in media.values():
+            shutil.copyfile(posters_dir / poster["file"], target_images_dir / "posters" / poster["file"])
         allowed_img_exts = {".webp", ".png", ".jpg", ".jpeg", ".svg", ".gif"}
         for img in project_images_dir.iterdir():
             if (

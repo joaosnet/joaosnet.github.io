@@ -1,17 +1,16 @@
 "use strict";
-/* Entry gate and end-of-page question. The answer stays in this browser; metrics only
-   receive the fixed data-track identifier of the chosen button, through analytics.js. */
+/* Entry and end-of-page questions. Both are optional corner cards: the page is readable
+   from the first paint and nothing traps the visitor. The answer (or the dismissal) stays
+   in this browser; metrics only receive the fixed data-track identifier of the chosen
+   button, through analytics.js. */
 (() => {
-  const root = document.documentElement;
   const gate = document.getElementById("visitor-gate");
   const exitPoll = document.getElementById("exit-poll");
   const ROLE = "portfolio-visitor-role";
   const EXIT = "portfolio-exit-answer";
-  // Pages without a gate (privacy, 404) and browsers without <dialog> stay readable.
-  if (!gate || typeof gate.showModal !== "function") {
-    root.classList.remove("gate-pending");
-    return;
-  }
+  const DISMISSED = "dismissed";
+  // Pages without the questions (privacy, 404) have nothing to do.
+  if (!gate) return;
   const memory = {};
   const read = (key) => {
     try {
@@ -29,22 +28,43 @@
     }
   };
   const ask = (dialog, key, done) => {
-    dialog.addEventListener("cancel", (event) => event.preventDefault());
-    // Some browsers let a second Escape close a modal; reopen until answered.
-    dialog.addEventListener("close", () => {
-      if (!read(key)) dialog.showModal();
-    });
+    const onKey = (event) => {
+      if (event.key !== "Escape") return;
+      // Escape closes the card from anywhere, so a keyboard visitor never has to walk
+      // the whole page to reach it. A layer opened by the visitor (terminal, menu,
+      // palette) takes the key first.
+      const inside = dialog.contains(document.activeElement);
+      if (
+        !inside &&
+        document.querySelector(
+          'dialog[open]:not(.gate-dialog), [aria-expanded="true"]',
+        )
+      )
+        return;
+      if (inside) event.preventDefault();
+      finish(DISMISSED);
+    };
+    const finish = (value) => {
+      document.removeEventListener("keydown", onKey, true);
+      write(key, value);
+      // Keyboard users who answered from inside the card continue from the content.
+      if (dialog.contains(document.activeElement))
+        document.getElementById("main-content")?.focus({ preventScroll: true });
+      dialog.removeAttribute("open");
+      if (done) done(value);
+    };
     dialog.addEventListener("click", (event) => {
-      const button =
-        event.target instanceof Element
-          ? event.target.closest("[data-answer]")
-          : null;
-      if (!button) return;
-      write(key, button.dataset.answer);
-      dialog.close();
-      if (done) done();
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      const answer = target.closest("[data-answer]");
+      if (answer) finish(answer.dataset.answer);
+      else if (target.closest("[data-dismiss]")) finish(DISMISSED);
     });
-    dialog.showModal();
+    // Capture phase: read the page state before other handlers react to the same key.
+    document.addEventListener("keydown", onKey, true);
+    // Opened through the attribute, not show(): a non-modal card must not move focus
+    // away from what the visitor is reading.
+    dialog.setAttribute("open", "");
   };
   const watchEnd = () => {
     const footer = document.querySelector(".site-footer");
@@ -64,10 +84,19 @@
     observer.observe(footer);
   };
   if (read(ROLE)) {
-    root.classList.remove("gate-pending");
     watchEnd();
-  } else {
-    ask(gate, ROLE, watchEnd);
-    root.classList.remove("gate-pending");
+    return;
   }
+  // The entry question waits for a sign of interest, so the first screen stays clean.
+  const engaged = () => window.scrollY > window.innerHeight * 0.6;
+  const onScroll = () => {
+    if (!engaged()) return;
+    window.removeEventListener("scroll", onScroll);
+    // Whoever closed the first question is not asked a second one on the same page.
+    ask(gate, ROLE, (value) => {
+      if (value !== DISMISSED) watchEnd();
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 })();
