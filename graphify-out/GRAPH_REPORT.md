@@ -1,7 +1,7 @@
 # Graph Report - portfolio-agent  (2026-12-04)
 
 ## Corpus Check
-- 74 files · ~123,329 words
+- 74 files · ~123,343 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: (none) 4, .woff2 2, .gs 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `86418a2b`
+- Built from commit: `b90dfdd5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -76,21 +76,21 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `Sheet` - 16 edges
-2. `fetch_project_images()` - 14 edges
-3. `build()` - 14 edges
+2. `build()` - 14 edges
+3. `fetch_project_images()` - 14 edges
 4. `with` - 14 edges
 5. `Workspace` - 13 edges
 6. `read_json()` - 13 edges
-7. `GitHub` - 12 edges
-8. `poster_for()` - 12 edges
-9. `private_preview()` - 12 edges
-10. `env` - 12 edges
+7. `env` - 12 edges
+8. `GitHub` - 12 edges
+9. `poster_for()` - 12 edges
+10. `private_preview()` - 12 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `3. Isolamento e Segurança de Projetos Privados (`private_preview`)` --references--> `private_preview()`  [INFERRED]
-  docs/architecture-security-isolation.md → update_projects.py
 - `Dados e controles` --references--> `client()`  [INFERRED]
   docs/analytics-apps-script.md → tests/test_update_projects.py
+- `3. Isolamento e Segurança de Projetos Privados (`private_preview`)` --references--> `private_preview()`  [INFERRED]
+  docs/architecture-security-isolation.md → update_projects.py
 - `4. Testes de Segurança em Ambiente Sintético (`tests/test_env_variables.py`)` --references--> `test_private_review_and_env_are_ignored()`  [INFERRED]
   docs/architecture-security-isolation.md → tests/test_env_variables.py
 - `4. Testes de Segurança em Ambiente Sintético (`tests/test_env_variables.py`)` --references--> `private_preview()`  [INFERRED]

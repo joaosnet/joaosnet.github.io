@@ -23,7 +23,8 @@ name: Continuous improvement agent
 
 on:
   schedule:
-    - cron: "0 6 * * 1,4" # Mondays and Thursdays at 06:00 UTC
+    # Once a week: every run spends API credit, and the owner chose this pace (2026-12-04).
+    - cron: "0 6 * * 1" # Mondays at 06:00 UTC
   workflow_dispatch:
     inputs:
       repo:
