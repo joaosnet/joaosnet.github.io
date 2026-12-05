@@ -1,8 +1,9 @@
 name: Continuous improvement agent
 
-# Claude studies telemetry, issues and code, then opens issues and pull requests in the
-# portfolio and in one showcased project per run. scripts/portfolio_agent.py merges its own
-# pull requests once their CI is green.
+# Claude looks at the rendered site (scripts/page_probe.cjs), studies telemetry, issues and
+# code, then opens issues and pull requests in the portfolio and in one showcased project per
+# run. scripts/portfolio_agent.py merges its own pull requests once their CI is green.
+# The owner's public standing decisions are in .github/agent-brief.md.
 #
 # Claude credentials, one of:
 #   Workload Identity Federation (preferred, no stored key). Repository variables:
@@ -47,7 +48,9 @@ jobs:
   agent:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Looking at pages and running the browser suite before publishing takes longer than
+    # reading code did; the model's turns per repository stay capped by the script.
+    timeout-minutes: 180
     env:
       ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
       ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
@@ -91,6 +94,14 @@ jobs:
         run: |
           python -m pip install uv==0.11.28
           uv sync --frozen --extra agent
+
+      - name: Install the page viewer
+        if: steps.ready.outputs.ok == 'true'
+        # The agent sees the site through a headless browser that can reach nothing but the
+        # working copy. The same browser runs the test suite before the agent may publish.
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium
 
       - name: Run the agent
         if: steps.ready.outputs.ok == 'true'

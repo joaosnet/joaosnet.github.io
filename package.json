@@ -3,9 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "test": "node --test tests/collector.test.cjs",
+    "test": "node --test tests/collector.test.cjs tests/page_probe.test.cjs",
     "test:browser": "playwright test",
-    "test:syntax": "node --check assets/js/boot.js && node --check assets/js/portfolio.js && node --check assets/js/analytics.js && node --check assets/js/gate.js && node --check assets/js/languages.js && node --check assets/js/easter-eggs.js && node --check assets/js/animations/orchestrator.js && node --check assets/js/animations/status-bar.js && node --check assets/js/animations/scroll-stream.js && node --check assets/js/animations/draggable-cards.js && node --check assets/js/animations/reveal.js && node --check assets/js/animations/media.js && node --check assets/js/animations/pointer.js && node --check assets/js/3d/hero-mesh.js",
+    "test:syntax": "node --check assets/js/boot.js && node --check assets/js/portfolio.js && node --check assets/js/analytics.js && node --check assets/js/gate.js && node --check assets/js/languages.js && node --check assets/js/easter-eggs.js && node --check assets/js/animations/orchestrator.js && node --check assets/js/animations/status-bar.js && node --check assets/js/animations/scroll-stream.js && node --check assets/js/animations/draggable-cards.js && node --check assets/js/animations/reveal.js && node --check assets/js/animations/media.js && node --check assets/js/animations/pointer.js && node --check assets/js/3d/hero-mesh.js && node --check scripts/page_probe.cjs",
     "audit:performance": "node scripts/lighthouse.cjs",
     "install:hooks": "uv run python scripts/install_hooks.py"
   },
