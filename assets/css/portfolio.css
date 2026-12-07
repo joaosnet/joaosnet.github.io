@@ -1823,7 +1823,10 @@ a:hover.text-link {
   color: var(--text);
   background: var(--surface-2);
 }
+/* The kicker keeps the site's small cyan label: the card's paragraph rules below are
+   scoped to its own text so they no longer enlarge it. */
 .gate-dialog .eyebrow {
+  margin: 0;
   padding-right: 44px;
 }
 .gate-dialog h2 {
@@ -1832,8 +1835,12 @@ a:hover.text-link {
   font-size: var(--step-1);
   line-height: 1.25;
 }
-.gate-dialog p {
+.gate-intro,
+.gate-note {
+  margin: 0;
   color: var(--muted);
+}
+.gate-intro {
   font-size: 0.9rem;
 }
 .gate-options {
@@ -1841,6 +1848,10 @@ a:hover.text-link {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
   margin: var(--space-4) 0;
+}
+/* Three short answers (end-of-page question) sit on one row. */
+.gate-options:has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .gate-options .button {
   width: 100%;
@@ -1870,8 +1881,19 @@ a:hover.text-link {
   .gate-intro {
     display: none;
   }
+  .gate-dialog h2 {
+    margin: var(--space-1) 0 0;
+    font-size: 1.1rem;
+  }
   .gate-options {
     margin: var(--space-3) 0;
+  }
+  .gate-options .button {
+    padding: 6px 8px;
+    font-size: 0.85rem;
+  }
+  .gate-note {
+    line-height: 1.5;
   }
 }
 .case-page {
