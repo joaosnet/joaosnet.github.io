@@ -46,6 +46,80 @@ def test_api_failure_does_not_accept_redirect_or_data(status):
         updater.fetch_repository("owner/public", session=client(status=status))
 
 
+@pytest.mark.parametrize(
+    ("status", "headers"),
+    [
+        (403, {"x-ratelimit-remaining": "0"}),
+        (429, {"x-ratelimit-remaining": "0"}),
+        (403, {"retry-after": "60"}),
+        (429, {"retry-after": "60"}),
+    ],
+)
+def test_rate_limit_is_told_apart_from_other_failures(status, headers):
+    session = client(status=status)
+    session.get.return_value.headers = headers
+    with pytest.raises(updater.RateLimited):
+        updater.fetch_repository("owner/public", session=session)
+
+
+@pytest.mark.parametrize(
+    ("status", "headers"),
+    [
+        (403, {}),
+        (403, {"x-ratelimit-remaining": "41"}),
+        (404, {"x-ratelimit-remaining": "0"}),
+        (500, {"retry-after": "60"}),
+        (302, {"x-ratelimit-remaining": "0", "retry-after": "60"}),
+    ],
+)
+def test_other_refusals_are_not_treated_as_rate_limit(status, headers):
+    session = client(status=status)
+    session.get.return_value.headers = headers
+    with pytest.raises(RuntimeError) as failure:
+        updater.fetch_repository("owner/public", session=session)
+    assert not isinstance(failure.value, updater.RateLimited)
+
+
+def _catalog(tmp_path, monkeypatch):
+    content = tmp_path / "content"
+    content.mkdir()
+    projects = '[{"id": "public", "repo": "owner/public", "visibility": "public"}]\n'
+    metadata = '{"public": {"stars": 3}}\n'
+    (content / "projects.json").write_text(projects, encoding="utf-8")
+    (content / "project-cards.json").write_text("[]\n", encoding="utf-8")
+    (content / "public-metadata.json").write_text(metadata, encoding="utf-8")
+    monkeypatch.setattr(updater, "ROOT", tmp_path)
+    monkeypatch.setattr("sys.argv", ["update_projects.py", "public"])
+    return content, {"projects.json": projects, "project-cards.json": "[]\n", "public-metadata.json": metadata}
+
+
+def test_rate_limited_public_refresh_keeps_content_and_does_not_fail(tmp_path, monkeypatch, capsys):
+    content, before = _catalog(tmp_path, monkeypatch)
+
+    def limited(projects, session=None):
+        raise updater.RateLimited("limit")
+
+    monkeypatch.setattr(updater, "public_snapshot", limited)
+    monkeypatch.setattr(updater, "fetch_project_images", lambda *a, **k: pytest.fail("must not fetch images"))
+    updater.main()
+    assert "::warning" in capsys.readouterr().out
+    assert {name: (content / name).read_text(encoding="utf-8") for name in before} == before
+    assert sorted(path.name for path in tmp_path.rglob("*") if path.is_file()) == sorted(before)
+
+
+def test_other_public_refresh_failures_still_stop_the_job(tmp_path, monkeypatch):
+    content, before = _catalog(tmp_path, monkeypatch)
+
+    def broken(projects, session=None):
+        raise RuntimeError("Repository request failed")
+
+    monkeypatch.setattr(updater, "public_snapshot", broken)
+    with pytest.raises(SystemExit) as stopped:
+        updater.main()
+    assert stopped.value.code == 1
+    assert {name: (content / name).read_text(encoding="utf-8") for name in before} == before
+
+
 def test_public_to_private_change_is_rejected():
     with pytest.raises(ValueError):
         updater.public_snapshot(
