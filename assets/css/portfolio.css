@@ -669,25 +669,23 @@ p {
   color: var(--violet);
   transform: rotate(-3deg);
 }
-.art-coordinate {
-  position: absolute;
-  bottom: 9px;
-  right: 10px;
-  font: 9px var(--font-mono);
-  color: var(--subtle);
-}
 .hero-art-caption {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 12px 35px 0;
-  font: 9px var(--font-mono);
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 12px 20px 0;
+  font: 11px var(--font-mono);
   letter-spacing: 0.07em;
   color: var(--muted);
 }
-.hero-art-caption > span:last-child {
+/* Sits at the end of the caption line and drops below it when the line is too short. */
+.art-coordinate {
   margin-left: auto;
-  color: var(--cyan);
+  font-size: 10px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--subtle);
 }
 .hero-bottom {
   display: flex;
@@ -2110,7 +2108,6 @@ a:hover.text-link {
   }
   .hero-art-caption {
     margin-inline: 15px;
-    font-size: 8px;
   }
   .hero h1 {
     font-size: 3.5rem;
@@ -2240,12 +2237,18 @@ a:hover.text-link {
   }
   .hero-links {
     font-size: 0.7rem;
-    gap: 12px;
+    gap: 0 22px;
   }
   .hero-links > span {
     width: 100%;
     border: 0;
     padding: 0;
+  }
+  /* The focus line sits alone; the two links share the next one, tall enough to tap. */
+  .hero-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   .portrait-frame {
     height: 285px;
@@ -2274,10 +2277,21 @@ a:hover.text-link {
     bottom: 35px;
     left: 22px;
   }
+  /* Narrow column: one centred block, so the dot stays beside the first word when the line breaks. */
   .hero-art-caption {
-    font-size: 7px;
-    gap: 6px;
+    display: block;
     margin-inline: 0;
+    text-align: center;
+    line-height: 1.6;
+  }
+  .hero-art-caption .tiny-dot {
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .art-coordinate {
+    display: block;
+    margin: 2px 0 0;
   }
   .hero-bottom {
     margin-top: 8px;
@@ -2479,13 +2493,11 @@ a:hover.text-link {
   }
   .hero-links {
     margin-top: 20px;
-    gap: 16px;
+    gap: 0 24px;
   }
   .hero-links > span {
-    width: auto;
     border: 0;
-    font-size: 0.64rem;
-    margin-right: auto;
+    font-size: 0.72rem;
   }
   .hero-art {
     align-self: center;
@@ -2501,9 +2513,7 @@ a:hover.text-link {
     height: 165px;
   }
   .hero-art-caption {
-    justify-content: center;
-    font-size: 7px;
-    margin-inline: 22px;
+    margin-inline: 0;
   }
   .orbit-code {
     left: 12px;
@@ -4002,6 +4012,63 @@ a:hover.text-link {
 }
 .hero-client a:hover {
   color: var(--text);
+}
+
+/* Phones: real project pictures right after the hero, long before the projects section. */
+.hero-proof {
+  display: none;
+}
+@media (max-width: 540px) {
+  .hero-proof {
+    display: block;
+    margin-top: 30px;
+  }
+  .hero-proof-label {
+    margin: 0 0 12px;
+    font: 11px/1.5 var(--font-mono);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .hero-proof ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hero-proof li:first-child {
+    grid-column: 1 / -1;
+  }
+  .hero-proof a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .hero-proof img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+  }
+  .hero-proof-name {
+    padding: 10px 12px 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .hero-proof-tags {
+    padding: 2px 12px 11px;
+    font: 12px/1.5 var(--font-mono);
+    color: var(--subtle);
+  }
 }
 
 /* Cards with a real image drop the labels meant for the drawn fallback. */

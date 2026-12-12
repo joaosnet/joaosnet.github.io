@@ -37,9 +37,18 @@
         <span class="orbit-label orbit-code" aria-hidden="true">&lt;/&gt; software</span>
         <span class="orbit-label orbit-signal" aria-hidden="true">∿ systems</span>
         <span class="orbit-label orbit-data" aria-hidden="true">{ } experiments</span>
-        <span class="art-coordinate" aria-hidden="true">01°27′ S / 48°30′ W</span>
       </div>
-      <div class="hero-art-caption"><span class="tiny-dot" aria-hidden="true"></span><span>{{ t.signal_label }}</span><span aria-hidden="true">↗</span></div>
+      <div class="hero-art-caption"><span class="tiny-dot" aria-hidden="true"></span><span>{{ t.signal_label }}</span><span class="art-coordinate" aria-hidden="true">01°27′ S / 48°30′ W</span></div>
+    </div>
+    {# Phones only (.hero-proof in portfolio.css): real project pictures right after the hero, long before the projects section. #}
+    {% set proof = projects|selectattr('visibility', 'equalto', 'public')|list %}
+    <div class="hero-proof">
+      <p class="hero-proof-label">{{ t.stream_label }}</p>
+      <ul>
+        {% for p in proof if media.get(p.id) %}{% if loop.index <= 3 %}{% set m = media.get(p.id) %}
+        <li><a href="{{ base }}projects/{{ p.id }}/"><img src="{{ m.src }}" alt="" loading="lazy" decoding="async" width="{{ m.width }}" height="{{ m.height }}"><span class="hero-proof-name">{{ p.name }}</span><span class="hero-proof-tags">{{ p.tags[:2]|join(' · ') }}</span></a></li>
+        {% endif %}{% endfor %}
+      </ul>
     </div>
   </div>
   <div class="container hero-bottom"><p>{{ t.hero_note }}</p><a href="#services" class="scroll-link" aria-label="{{ t.nav_services }}" data-track="hero-scroll">↓</a><span>UFPA / COMPUTING</span></div>
