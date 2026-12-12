@@ -298,6 +298,25 @@ def fetch_project_images(
     return changed
 
 
+class RateLimited(RuntimeError):
+    """GitHub refused an anonymous request because the caller's shared address used up its quota."""
+
+
+def is_rate_limited(response) -> bool:
+    """True only for GitHub's documented rate-limit answers; any other refusal stays a real failure."""
+    if response.status_code not in (403, 429):
+        return False
+    headers = getattr(response, "headers", None) or {}
+    try:
+        remaining = headers.get("x-ratelimit-remaining")
+        retry_after = headers.get("retry-after")
+    except AttributeError:
+        return False
+    return (isinstance(remaining, str) and remaining.strip() == "0") or (
+        isinstance(retry_after, str) and retry_after.strip() != ""
+    )
+
+
 def fetch_repository(repo, token="", session=None):
     if not REPO.fullmatch(repo):
         raise ValueError("Invalid repository identifier")
@@ -307,6 +326,8 @@ def fetch_repository(repo, token="", session=None):
     if token:
         headers["Authorization"] = "Bearer " + token
     response = client.get("https://api.github.com/repos/" + repo, headers=headers, timeout=15, allow_redirects=False)
+    if is_rate_limited(response):
+        raise RateLimited("GitHub rate limit reached; previous approved content is preserved")
     if response.status_code != 200:
         raise RuntimeError("Repository request failed; previous approved content is preserved")
     data = response.json()
@@ -451,7 +472,17 @@ def main():
             metadata = read_json(meta_path) if meta_path.exists() else {}
 
             if args.command == "public":
-                snapshot = public_snapshot(projects)
+                try:
+                    snapshot = public_snapshot(projects)
+                except RateLimited:
+                    # The daily job asks anonymously from an address shared with other GitHub users,
+                    # so the hourly quota is sometimes already spent. Nothing was written: keep the
+                    # approved content and let the next run refresh it, instead of failing the job.
+                    print(
+                        "::warning title=Update Projects::GitHub rate limit reached for anonymous requests. "
+                        "Kept the previous approved content; the next run will refresh it."
+                    )
+                    return
                 for pid, pdata in snapshot.items():
                     if pid not in metadata:
                         metadata[pid] = {}
