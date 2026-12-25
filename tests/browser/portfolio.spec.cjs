@@ -999,7 +999,7 @@ test("open question card passes axe in both themes before answering the entry qu
 
 test("project media paints a light poster and loads the animation only on request", async ({
   page,
-}, testInfo) => {
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const requested = [];
   page.on("request", (request) => {
@@ -1038,12 +1038,18 @@ test("project media paints a light poster and loads the animation only on reques
   await play.click();
   await expect(play).toHaveAttribute("aria-pressed", "false");
   await expect(image).toHaveAttribute("src", /\/posters\//);
+});
 
-  // With motion allowed and a mouse, scrolling to a panel or focusing a card is still not a request.
-  if (testInfo.project.name !== "desktop") return;
+// Motion allowed and a mouse: not scrolling to a panel, focusing a card, crossing it slowly, or
+// scrolling it under a pointer that does not move. Each test starts with an empty browser cache.
+test("with a mouse, only the play button loads an animation", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Needs a mouse");
+  const requested = [];
+  page.on("request", (request) => requested.push(new URL(request.url()).pathname));
+  const heavy = () =>
+    requested.filter((path) => /^\/assets\/project-images\/(?!posters\/).*(?<!\.svg)$/.test(path));
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  requested.length = 0;
-  await page.reload();
+  await page.goto("/");
   await expect(page.locator("[data-status-render]")).toHaveText(/^\d+ms$/);
   await page.evaluate(() => {
     const el = document.querySelector("[data-stream]");
@@ -1054,17 +1060,35 @@ test("project media paints a light poster and loads the animation only on reques
     ratio: 0.6,
   });
   await page.waitForTimeout(1500);
-  const card = page.locator(".project-card:has(img[data-anim])").first();
-  await card.locator("a").first().focus();
-  await page.waitForTimeout(1000);
-  expect(requested.filter((path) => animations.includes(path))).toEqual([]);
+  expect(heavy()).toEqual([]);
 
-  // Resting the pointer on a card is.
-  const cardAnimation = await card.locator("img[data-anim]").getAttribute("data-anim");
-  await card.hover();
-  await expect(card.locator("img[data-anim]")).toHaveAttribute("src", cardAnimation, {
-    timeout: 20000,
-  });
+  const cards = page.locator(".project-card:has(.project-card-image):visible");
+  expect(await cards.count()).toBeGreaterThan(1);
+  const center = (card) =>
+    card.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await cards.first().locator("a").first().focus();
+  await page.waitForTimeout(500);
+  for (const card of await cards.all()) {
+    await center(card);
+    const box = await card.boundingBox();
+    for (let step = 1; step < 5; step += 1) {
+      await page.mouse.move(box.x + (box.width * step) / 5, box.y + box.height / 2);
+      await page.waitForTimeout(150);
+    }
+  }
+  await page.mouse.move(0, 0);
+  await center(cards.first());
+  const box = await cards.first().boundingBox();
+  await page.evaluate(() => scrollBy({ top: -400, behavior: "instant" }));
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.evaluate(() => scrollBy({ top: 400, behavior: "instant" }));
+  await expect.poll(() => cards.first().evaluate((el) => el.matches(":hover"))).toBe(true);
+  await page.waitForTimeout(1000);
+  expect(heavy()).toEqual([]);
+
+  const demo = page.locator(".stream-panel:not([hidden])");
+  await demo.locator("[data-media-toggle]").click();
+  await expect.poll(() => heavy().length).toBe(1);
 });
 
 test("the colour slider shows the site's focus ring for keyboard users", async ({ page }) => {

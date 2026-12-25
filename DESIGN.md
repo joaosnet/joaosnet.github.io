@@ -117,7 +117,7 @@ Focus is always a 3px cyan ring, 5px away. Do not remove or restyle it per compo
 
 - Animate `transform` and `opacity`. All durations become 0 under `prefers-reduced-motion`.
 - Pointer effects: fine pointers only, off with reduced motion, and off with the switch in the appearance panel.
-- Posters load first. A heavy animation loads only when the visitor asks: the play button, or a mouse resting on a project card. Scrolling and keyboard focus never load it; on touch and with reduced motion, only the play button does.
+- Posters load first. A heavy animation loads only when the visitor presses its play button, on every device. Scrolling, hovering and keyboard focus never load it. A project card answers the pointer with a light CSS movement and keeps its poster; animations play in the featured stream and on project pages.
 - Nothing covers the page on opening. Entry questions stay optional in a corner.
 
 ## Mobile
