@@ -18,7 +18,7 @@ O fluxo antigo consultava privados, baixava imagens e podia traduzir descriçõe
 
 Política CSP com fontes locais e endpoints de contato explícitos; hash específico para JSON-LD; ausência de scripts/eventos inline executáveis, `unsafe-inline` e `unsafe-eval`. Links externos com isolamento de janela. Conteúdo editorial escapado pelo template e URLs HTTPS verificadas. Formulário sem redirecionamento automático em falhas.
 
-A auditoria de dependências é repetível com `npm audit` e `uv run pip-audit --local`; as versões resolvidas estão em lockfiles. Os workflows usam SHA de Actions e separam leitura, validação e permissões de publicação. Não há token de repositórios privados no CI.
+A auditoria de dependências é repetível com `npm audit` e `uv run pip-audit --local`; as versões resolvidas estão em lockfiles. Exceção temporária (25/12/2026): o CI ignora apenas a CVE-2026-137940 do Pillow 13.0.0, restrita ao ImageMath, que o projeto não usa; remover quando a versão 13.1.0 for adotada. Os workflows usam SHA de Actions e separam leitura, validação e permissões de publicação. Não há token de repositórios privados no CI.
 
 O coletor novo aceita somente dados do catálogo, não retorna registros no GET e impõe retenção, limites, lock e deduplicação. Veja as limitações de abuso e quotas em `analytics-apps-script.md`.
 
