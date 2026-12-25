@@ -1,7 +1,13 @@
-{% extends 'base.html' %}{% from 'components.html' import visual %}
+{% extends 'base.html' %}{% from 'components.html' import visual, flow_diagram %}
 {% block title %}{{ project.name }} | {{ site.name }}{% endblock %}
 {% block content %}{% set p = project %}{% set detail = p[lang] %}
 <article class="case-page container" data-section="case" data-project="{{ p.id }}"><a class="back-link" href="{{ base }}#projects" data-track="case-back">← {{ t.back }}</a><div class="case-hero"><div><p class="eyebrow">{{ detail.eyebrow }}</p><p class="case-name">{{ p.name }}</p><h1>{{ detail.title }}</h1><p class="case-summary">{{ detail.summary }}</p><p class="case-status"><span class="tiny-dot" aria-hidden="true"></span>{{ detail.status }}</p><ul class="tags">{% for tag in p.tags %}<li>{{ tag }}</li>{% endfor %}</ul><div class="case-actions">{% if p.github %}<a class="button primary" href="{{ p.github }}" target="_blank" rel="noopener noreferrer" data-track="case-code">{{ t.code }} ↗</a>{% endif %}{% if p.demo %}<a class="button secondary" href="{{ p.demo }}" target="_blank" rel="noopener noreferrer" data-track="case-demo">{{ t.demo }} ↗</a>{% endif %}</div></div>{{ visual(p, t) }}</div>
+{% if p.id in flows %}
+<section class="case-flow">
+  <p class="eyebrow">{{ t.flow }}</p>
+  {{ flow_diagram(flows[p.id], lang, base, p.id) }}
+</section>
+{% endif %}
 {% if detail.get('outcomes') %}
 <section class="case-outcomes">
   <p class="eyebrow">{{ t.outcomes }}</p>

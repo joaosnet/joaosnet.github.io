@@ -103,7 +103,7 @@
   // Never let the translation engine inspect editable/contact content.
   document
     .querySelectorAll(
-      "form,input,textarea,[contenteditable],.brand,.portrait-frame",
+      "form,input,textarea,[contenteditable],.brand,.flow-name",
     )
     .forEach((element) => {
       element.classList.add("notranslate");

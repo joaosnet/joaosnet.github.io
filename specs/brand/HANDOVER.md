@@ -1,6 +1,7 @@
 # Handover: Brand & Design
 - **Última Atualização**: 2026-11-12 por Claude Code (sessão do roadmap de craft)
 - **Status Atual**: Tokens de fonte, escala 1.25, espaçamento 4/8, bordas e movimento definidos e aplicados no CSS. JetBrains Mono auto-hospedada para metadados. Anotações `fig. 0X` nas seções.
+- **Edição em grafo (proposta em rascunho)**: tela quase preta com destaque azul-gelo, faixa `.band-ice` em paleta invertida, títulos leves, mono em botões e navegação, e diagramas de nós e arestas gerados no build a partir de `content/flows.json` (`layout_flow` em `build_site.py`, macros `flow_diagram` e `flow_chain`). Todo nó repete um fato já publicado em `content/`; não acrescente nós sem fonte.
 - **Arquivos sob Propriedade Rígida**:
   - `specs/brand/tokens.json`, `specs/brand/typography.md`
   - Bloco de tokens no topo de `assets/css/portfolio.css`

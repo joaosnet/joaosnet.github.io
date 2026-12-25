@@ -24,6 +24,48 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def layout_flow(flow, project_ids):
+    """Turn a diagram of content/flows.json into edges and node classes for templates/components.html.
+
+    Coordinates are per mille of the frame, so the same numbers fit the SVG edges
+    (stretched viewBox) and the CSS grid that places the nodes.
+    """
+    nodes = {key: dict(node, enters=[]) for key, node in flow["nodes"].items()}
+    for node in nodes.values():
+        if node.get("project") and node["project"] not in project_ids:
+            raise ValueError("Flow links to an unknown project")
+    layout = {"wide": flow["wide"], "narrow": flow["narrow"], "chain": flow.get("chain", []), "edges": {}}
+    for size, key in (("wide", "at"), ("narrow", "narrow")):
+        columns, rows = flow[size]
+        for node in nodes.values():
+            if node[key] and not (0 < node[key][0] < columns * 2 and 0 < node[key][1] < rows * 2):
+                raise ValueError("Flow node outside its grid")
+
+        def point(x, y, columns=columns, rows=rows):
+            return f"{round(x * 500 / columns)},{round(y * 500 / rows)}"
+
+        edges = []
+        for start, end in flow["edges"]:
+            a, b = nodes[start][key], nodes[end][key]
+            if not a or not b:
+                continue
+            (ax, ay), (bx, by) = a, b
+            points = [point(ax, ay)]
+            if ax != bx and ay != by:  # an elbow halfway, along the reading direction
+                if size == "wide":
+                    points += [point((ax + bx) / 2, ay), point((ax + bx) / 2, by)]
+                else:
+                    points += [point(ax, (ay + by) / 2), point(bx, (ay + by) / 2)]
+            edges.append(" ".join([*points, point(bx, by)]))
+            sideways = ax != bx and (size == "wide" or ay == by)
+            side = ("left" if ax < bx else "right") if sideways else ("top" if ay < by else "bottom")
+            if f"{size}-{side}" not in nodes[end]["enters"]:
+                nodes[end]["enters"].append(f"{size}-{side}")
+        layout["edges"][size] = edges
+    layout["nodes"] = list(nodes.values())
+    return layout
+
+
 def get_content_lastmod():
     site_file = ROOT / "content/site.json"
     try:
@@ -134,6 +176,9 @@ def build(output=None):
     extra_cards = read_json(ROOT / "content/project-cards.json")
     services = read_json(ROOT / "content/services.json")
     ids = {p["id"] for p in projects}
+    flows = {
+        key: layout_flow(flow, ids) for key, flow in read_json(ROOT / "content/flows.json").items() if key != "$comment"
+    }
     for index, card in enumerate(extra_cards, start=len(projects) + 1):
         if not REPO.fullmatch(card["repo"]) or not TOKEN.fullmatch(card["id"]) or card["id"] in ids:
             raise ValueError("Invalid or duplicate project card")
@@ -322,6 +367,7 @@ def build(output=None):
                 projects=projects,
                 cards=cards,
                 media=media,
+                flows=flows,
                 project=project,
                 csp=page_csp,
                 schema=schema,

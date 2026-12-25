@@ -2,8 +2,8 @@
 
 | Papel | Fonte | Onde |
 | --- | --- | --- |
-| Títulos e texto corrido | **Outfit** (variável 100–900, `assets/fonts/outfit-latin.woff2`, `font-display: swap`, com preload) | `body`, `h1–h3`, botões |
-| Metadados, métricas, anotações | **JetBrains Mono** (variável 400–700, `assets/fonts/jetbrains-mono-latin.woff2`, `font-display: optional`, sem preload) | `.eyebrow`, `.fig-label`, `.tags`, `.card-eyebrow`, barra de status, abas do code stream, números de linha |
+| Títulos e texto corrido | **Outfit** (variável 100–900, `assets/fonts/outfit-latin.woff2`, `font-display: swap`, com preload) | `body`, `h1–h3`; `h1`/`h2` em peso leve (250–300) |
+| Metadados, métricas, anotações | **JetBrains Mono** (variável 400–700, `assets/fonts/jetbrains-mono-latin.woff2`, `font-display: optional`, sem preload) | Botões, navegação, `.flow-node` (nome), `.eyebrow`, `.fig-label`, `.tags`, `.card-eyebrow`, barra de status, abas do code stream, números de linha |
 
 ## Regras
 

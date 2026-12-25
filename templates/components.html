@@ -13,6 +13,28 @@
 </div>
 {% endmacro %}
 
+{# Diagram of content/flows.json: edges in a stretched SVG, nodes as real text on a CSS grid with the same coordinates.
+   poster: the hero mesh (assets/js/3d/hero-mesh.js) reads these edges and draws the pulses. #}
+{% macro flow_diagram(flow, lang, base, id, poster=false) %}
+<div class="flow-frame flow-{{ id }} wide-{{ flow.wide|join('x') }} narrow-{{ flow.narrow|join('x') }}">
+  <svg class="flow-edges{{ ' hero-mesh-poster' if poster else '' }}" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    {% for size in ['wide', 'narrow'] %}<g class="edges-{{ size }}">{% for points in flow.edges[size] %}<polyline points="{{ points }}"{% if poster %} data-mesh-trace{% endif %}></polyline>{% endfor %}</g>{% endfor %}
+  </svg>
+  <ol class="flow-nodes">
+    {% for node in flow.nodes %}{% set name = node.name if node.name is string else node.name[lang] %}
+    <li class="flow-node at-x{{ node.at[0] }} at-y{{ node.at[1] }} {{ 'to-x%d to-y%d' % (node.narrow[0], node.narrow[1]) if node.narrow else 'wide-only' }}{% for side in node.enters %} in-{{ side }}{% endfor %}{{ ' is-project' if node.project is defined else '' }}">
+      {% if node.project is defined %}<a href="{{ base }}projects/{{ node.project }}/"><span class="flow-name">{{ name }} <span aria-hidden="true">↗</span></span><span class="flow-note">{{ node.note[lang] }}</span></a>
+      {% else %}<span class="flow-name">{{ name }}</span><span class="flow-note">{{ node.note[lang] }}</span>{% endif %}
+    </li>{% endfor %}
+  </ol>
+</div>
+{% endmacro %}
+
+{# The same flow in one line, for the featured-project panels. #}
+{% macro flow_chain(flow, lang) %}
+<ol class="flow-chain">{% for step in flow.chain %}<li><span>{{ step if step is string else step[lang] }}</span></li>{% endfor %}</ol>
+{% endmacro %}
+
 {# Featured-stream media: the poster first; the animation only on request (assets/js/animations/media.js). #}
 {% macro stream_media(p, t, m) %}
 {# No inline style (strict CSP tests): the frame takes the shape of the image through its width and height, limited in CSS. #}

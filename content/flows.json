@@ -1,0 +1,77 @@
+{
+  "$comment": "Node-and-edge diagrams of real systems, restating facts from projects.json and site.json. at/narrow = [column, row] of a node in half-cell steps of the wide/narrow grid (null hides it there); see layout_flow() in build_site.py.",
+  "hero": {
+    "wide": [5, 3],
+    "narrow": [2, 5],
+    "nodes": {
+      "aethersense": { "name": "AetherSense", "project": "aethersense", "at": [1, 1], "narrow": [1, 1], "note": { "pt": "localização · 0,68 m", "en": "localization · 0.68 m", "es": "localización · 0,68 m" } },
+      "esp32": { "name": "ESP32", "at": [3, 1], "narrow": [1, 3], "note": { "pt": "sinais Wi-Fi (CSI)", "en": "Wi-Fi signals (CSI)", "es": "señales Wi-Fi (CSI)" } },
+      "rust": { "name": "Rust", "at": [5, 1], "narrow": [1, 5], "note": { "pt": "ingestão e processamento", "en": "ingestion and processing", "es": "ingesta y procesamiento" } },
+      "onnx": { "name": "ONNX", "at": [7, 1], "narrow": [1, 7], "note": { "pt": "inferência local", "en": "local inference", "es": "inferencia local" } },
+      "react": { "name": "React", "at": [9, 1], "narrow": [1, 9], "note": { "pt": "visualização web", "en": "web visualization", "es": "visualización web" } },
+      "python": { "name": "Python", "at": [7, 3], "narrow": null, "note": { "pt": "treino e avaliação", "en": "training and evaluation", "es": "entrenamiento y evaluación" } },
+      "glitchtip": { "name": "GlitchTip", "at": [5, 3], "narrow": null, "note": { "pt": "erros em produção", "en": "production errors", "es": "errores en producción" } },
+      "dmovel": { "name": "DMóvel", "project": "dmovel", "at": [1, 5], "narrow": [3, 1], "note": { "pt": "registro no INPI", "en": "registered at INPI", "es": "registro en el INPI" } },
+      "flutter": { "name": "Flutter", "at": [3, 5], "narrow": [3, 3], "note": { "pt": "aplicativo móvel", "en": "mobile app", "es": "aplicación móvil" } },
+      "fastapi": { "name": "FastAPI", "at": [5, 5], "narrow": [3, 5], "note": { "pt": "API na AWS", "en": "API on AWS", "es": "API en AWS" } },
+      "dash": { "name": "Dash", "at": [9, 5], "narrow": [3, 9], "note": { "pt": "painéis de dados", "en": "data dashboards", "es": "paneles de datos" } }
+    },
+    "edges": [["aethersense", "esp32"], ["esp32", "rust"], ["rust", "onnx"], ["onnx", "react"], ["python", "onnx"], ["dmovel", "flutter"], ["flutter", "fastapi"], ["fastapi", "glitchtip"], ["fastapi", "dash"]]
+  },
+  "aethersense": {
+    "wide": [4, 2],
+    "narrow": [2, 4],
+    "chain": ["ESP32", "Rust", "ONNX", "React"],
+    "nodes": {
+      "esp32": { "name": "ESP32", "at": [1, 1], "narrow": [1, 1], "note": { "pt": "aquisição de sinais Wi-Fi", "en": "Wi-Fi signal acquisition", "es": "adquisición de señales Wi-Fi" } },
+      "replay": { "name": "Replay", "at": [1, 3], "narrow": [3, 1], "note": { "pt": "Docker, sem hardware", "en": "Docker, no hardware", "es": "Docker, sin hardware" } },
+      "rust": { "name": "Rust", "at": [3, 1], "narrow": [2, 3], "note": { "pt": "ingestão e processamento", "en": "ingestion and processing", "es": "ingesta y procesamiento" } },
+      "onnx": { "name": "ONNX", "at": [5, 1], "narrow": [1, 5], "note": { "pt": "inferência local", "en": "local inference", "es": "inferencia local" } },
+      "python": { "name": "Python", "at": [5, 3], "narrow": [3, 5], "note": { "pt": "treino e avaliação", "en": "training and evaluation", "es": "entrenamiento y evaluación" } },
+      "react": { "name": "React + TypeScript", "at": [7, 1], "narrow": [1, 7], "note": { "pt": "visualização web", "en": "web visualization", "es": "visualización web" } }
+    },
+    "edges": [["esp32", "rust"], ["replay", "rust"], ["rust", "onnx"], ["python", "onnx"], ["onnx", "react"]]
+  },
+  "dmovel": {
+    "wide": [3, 2],
+    "narrow": [2, 3],
+    "chain": ["Flutter", "FastAPI", "Dash"],
+    "nodes": {
+      "flutter": { "name": "Flutter", "at": [1, 1], "narrow": [1, 1], "note": { "pt": "aplicativo móvel", "en": "mobile app", "es": "aplicación móvil" } },
+      "fastapi": { "name": "FastAPI", "at": [3, 1], "narrow": [1, 3], "note": { "pt": "REST e BackgroundTasks, na AWS", "en": "REST and BackgroundTasks, on AWS", "es": "REST y BackgroundTasks, en AWS" } },
+      "dash": { "name": "Dash + Plotly", "at": [5, 1], "narrow": [1, 5], "note": { "pt": "painéis de dados", "en": "data dashboards", "es": "paneles de datos" } },
+      "glitchtip": { "name": "GlitchTip", "at": [3, 3], "narrow": [3, 3], "note": { "pt": "erros em produção", "en": "production errors", "es": "errores en producción" } }
+    },
+    "edges": [["flutter", "fastapi"], ["fastapi", "dash"], ["fastapi", "glitchtip"]]
+  },
+  "varedura": {
+    "wide": [4, 2],
+    "narrow": [2, 4],
+    "chain": [{ "pt": "Assistente", "en": "Assistant", "es": "Asistente" }, "MCP", "AsyncIO", "DNS/HTTP"],
+    "nodes": {
+      "assistant": { "name": { "pt": "Assistente de IA", "en": "AI assistant", "es": "Asistente de IA" }, "at": [1, 1], "narrow": [1, 1], "note": { "pt": "consulta a rede", "en": "queries the network", "es": "consulta la red" } },
+      "terminal": { "name": "Terminal", "at": [1, 3], "narrow": [3, 1], "note": { "pt": "local ou CI/CD", "en": "local or CI/CD", "es": "local o CI/CD" } },
+      "mcp": { "name": { "pt": "Servidor MCP", "en": "MCP server", "es": "Servidor MCP" }, "at": [3, 1], "narrow": [1, 3], "note": { "pt": "para agentes de IA", "en": "for AI agents", "es": "para agentes de IA" } },
+      "cli": { "name": "CLI", "at": [3, 3], "narrow": [3, 3], "note": { "pt": "linha de comando", "en": "command line", "es": "línea de comandos" } },
+      "asyncio": { "name": "AsyncIO", "at": [5, 2], "narrow": [2, 5], "note": { "pt": "motor concorrente", "en": "concurrent engine", "es": "motor concurrente" } },
+      "dns": { "name": "DNS", "at": [7, 1], "narrow": [1, 7], "note": { "pt": "resoluções", "en": "resolutions", "es": "resoluciones" } },
+      "http": { "name": "HTTP", "at": [7, 3], "narrow": [3, 7], "note": { "pt": "sondagens", "en": "probes", "es": "sondeos" } }
+    },
+    "edges": [["assistant", "mcp"], ["terminal", "cli"], ["mcp", "asyncio"], ["cli", "asyncio"], ["asyncio", "dns"], ["asyncio", "http"]]
+  },
+  "evolutionary-lab": {
+    "wide": [4, 3],
+    "narrow": [3, 4],
+    "chain": [{ "pt": "AG · PSO · ED", "en": "GA · PSO · DE", "es": "AG · PSO · ED" }, "JavaScript", "Plotly"],
+    "nodes": {
+      "params": { "name": { "pt": "Parâmetros", "en": "Parameters", "es": "Parámetros" }, "at": [1, 3], "narrow": [3, 1], "note": { "pt": "ajustáveis na página", "en": "adjustable on the page", "es": "ajustables en la página" } },
+      "ga": { "name": { "pt": "AG", "en": "GA", "es": "AG" }, "at": [3, 1], "narrow": [1, 3], "note": { "pt": "algoritmo genético", "en": "genetic algorithm", "es": "algoritmo genético" } },
+      "pso": { "name": "PSO", "at": [3, 3], "narrow": [3, 3], "note": { "pt": "enxame de partículas", "en": "particle swarm", "es": "enjambre de partículas" } },
+      "de": { "name": { "pt": "ED", "en": "DE", "es": "ED" }, "at": [3, 5], "narrow": [5, 3], "note": { "pt": "evolução diferencial", "en": "differential evolution", "es": "evolución diferencial" } },
+      "plotly": { "name": "Plotly", "at": [5, 3], "narrow": [3, 5], "note": { "pt": "no navegador, sem backend", "en": "in the browser, no backend", "es": "en el navegador, sin backend" } },
+      "surface": { "name": { "pt": "Superfícies 3D", "en": "3D surfaces", "es": "Superficies 3D" }, "at": [7, 2], "narrow": [2, 7], "note": { "pt": "e populações", "en": "and populations", "es": "y poblaciones" } },
+      "curves": { "name": { "pt": "Curvas", "en": "Curves", "es": "Curvas" }, "at": [7, 4], "narrow": [4, 7], "note": { "pt": "de convergência", "en": "of convergence", "es": "de convergencia" } }
+    },
+    "edges": [["params", "ga"], ["params", "pso"], ["params", "de"], ["ga", "plotly"], ["pso", "plotly"], ["de", "plotly"], ["plotly", "surface"], ["plotly", "curves"]]
+  }
+}

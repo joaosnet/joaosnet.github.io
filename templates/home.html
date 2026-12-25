@@ -1,44 +1,40 @@
 {% extends 'base.html' %}
-{% from 'components.html' import visual, stream_media %}
+{% from 'components.html' import visual, stream_media, flow_diagram, flow_chain %}
 {% block content %}
 <section class="hero section" id="home" data-section="home">
   <div class="hero-grid container">
+    <div class="hero-lead">
+      <p class="availability"><img class="hero-avatar" src="/assets/images/hero-avatar.jpg" alt="{{ t.portrait_alt }}" width="240" height="240" fetchpriority="high"><span class="tiny-dot" aria-hidden="true"></span><span>{{ profile.availability }}</span></p>
+      <h1>{{ profile.headline }}<br><span class="hero-accent">{{ profile.headline_accent }}</span></h1>
+    </div>
     <div class="hero-copy">
-      <p class="availability"><span class="tiny-dot" aria-hidden="true"></span>{{ profile.availability }}</p>
-      <h1>{{ profile.headline }}<br><span class="gradient-text">{{ profile.headline_accent }}</span></h1>
       <p class="hero-intro">{{ profile.intro }}</p>
       <div class="hero-actions">
         <a class="button primary" href="#contact" data-track="hero-contact">{{ t.contact }} <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="{{ cv }}" download data-track="cv-download">{{ t.cv }} <span aria-hidden="true">↓</span></a>
         {% if site.scheduling %}
-        <a class="button secondary" href="{{ site.scheduling }}" target="_blank" rel="noopener noreferrer" data-track="hero-schedule">{{ t.schedule_cta }} <span aria-hidden="true">↗</span></a>
+        <a class="button outline" href="{{ site.scheduling }}" target="_blank" rel="noopener noreferrer" data-track="hero-schedule">{{ t.schedule_cta }} <span aria-hidden="true">↗</span></a>
         {% endif %}
-        <a class="button secondary" href="#projects" data-track="hero-projects">{{ t.view_projects }} <span aria-hidden="true">↓</span></a>
-        <a class="button outline" href="{{ cv }}" download data-track="cv-download">{{ t.cv }} <span aria-hidden="true">↓</span></a>
+        <a class="button outline" href="#projects" data-track="hero-projects">{{ t.view_projects }} <span aria-hidden="true">↓</span></a>
       </div>
       <p class="hero-client"><a href="{{ base }}services/">{{ t.hero_services }} <span aria-hidden="true">→</span></a></p>
+    </div>
+    <div class="hero-side">
+      {# Proof next to the first call to action: outcomes already published on the case pages. #}
+      {% set by_id = {} %}{% for p in projects %}{% set _ = by_id.update({p.id: p}) %}{% endfor %}
+      <dl class="hero-facts">
+        {% for id, index in [('dmovel', 0), ('dmovel', 3), ('aethersense', 0)] %}{% if id in by_id %}{% set fact = by_id[id][lang].outcomes[index] %}
+        <div><dt>{{ fact.value }}</dt><dd><strong>{{ by_id[id].name }}</strong> {{ fact.label }}</dd></div>
+        {% endif %}{% endfor %}
+      </dl>
       <div class="hero-links">
-        <span>{{ profile.focus }}</span>
         <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" data-track="linkedin">LinkedIn ↗</a>
         <a href="{{ site.github }}" target="_blank" rel="noopener noreferrer" data-track="github">GitHub ↗</a>
       </div>
     </div>
-    <div class="hero-art" data-hero-mesh>
-      <div class="portrait-frame">
-        {% set mesh_traces = ['40,40 140,40 140,100 100,100', '140,40 260,40', '260,40 360,40 360,140', '260,40 260,100 300,100', '40,140 100,140 100,100', '360,140 300,140 300,100', '40,140 40,260', '40,260 100,260 100,300', '360,260 360,360 260,360', '300,300 300,260 360,260', '300,300 260,300 260,360', '260,360 140,360', '40,360 140,360 140,300 100,300'] %}
-        {% set mesh_nodes = ['40,40', '140,40', '260,40', '360,140', '100,100', '300,100', '40,140', '40,260', '360,260', '100,300', '300,300', '40,360', '140,360', '260,360'] %}
-        <svg class="hero-mesh-poster" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-          {% for points in mesh_traces %}<polyline points="{{ points }}" data-mesh-trace></polyline>{% endfor %}
-          {% for node in mesh_nodes %}{% set xy = node.split(',') %}<circle cx="{{ xy[0] }}" cy="{{ xy[1] }}" r="3.5" data-mesh-node></circle>{% endfor %}
-        </svg>
-        <div class="portrait-orbit orbit-one"></div>
-        <div class="portrait-orbit orbit-two"></div>
-        <div class="portrait-dots" aria-hidden="true"></div>
-        <img class="portrait" src="/assets/images/hero-avatar.jpg" alt="{{ t.portrait_alt }}" width="240" height="240" fetchpriority="high">
-        <span class="orbit-label orbit-code" aria-hidden="true">&lt;/&gt; software</span>
-        <span class="orbit-label orbit-signal" aria-hidden="true">∿ systems</span>
-        <span class="orbit-label orbit-data" aria-hidden="true">{ } experiments</span>
-      </div>
-      <div class="hero-art-caption"><span class="tiny-dot" aria-hidden="true"></span><span>{{ t.signal_label }}</span><span class="art-coordinate" aria-hidden="true">01°27′ S / 48°30′ W</span></div>
+    <div class="hero-flow" data-hero-mesh>
+      <p class="hero-flow-caption"><span>{{ t.signal_label }}</span><span class="hero-flow-focus">{{ profile.focus }}</span></p>
+      {{ flow_diagram(flows.hero, lang, base, 'hero', poster=true) }}
     </div>
     {# Phones only (.hero-proof in portfolio.css): real project pictures right after the hero, long before the projects section. #}
     {% set proof = projects|selectattr('visibility', 'equalto', 'public')|list %}
@@ -85,7 +81,7 @@
   </div>
 </section>
 
-<section class="section process-section" id="process" data-section="process">
+<section class="section process-section band-ice" id="process" data-section="process">
   <div class="container">
     <div class="section-heading" data-reveal><div><p class="eyebrow"><span class="fig-label" aria-hidden="true">fig. 02 · bus</span>{{ t.process_kicker }}</p><h2>{{ t.process_title }}</h2></div><p class="section-intro">{{ t.process_intro }}</p></div>
     <ol class="cycle-grid" data-reveal>
@@ -138,14 +134,8 @@
             </div>
             {% set m = media.get(p.id) %}
             <div class="stream-visual{{ ' has-media' if m else '' }}">
-              <svg class="stream-schematic" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
-                <g class="schematic-grid">{% for i in range(1, 6) %}<line x1="{{ i * 40 }}" y1="0" x2="{{ i * 40 }}" y2="240"></line><line x1="0" y1="{{ i * 40 }}" x2="240" y2="{{ i * 40 }}"></line>{% endfor %}</g>
-                {% set paths = ['M20 200 H80 V120 H160 V40 H220', 'M20 40 H100 V160 H180 V200 H220', 'M20 120 H60 V40 H140 V200 H220', 'M40 20 V100 H120 V220 M120 100 H200 V20'] %}
-                <path class="schematic-trace" d="{{ paths[loop.index0 % 4] }}" pathLength="1"></path>
-                <rect class="schematic-chip" x="96" y="96" width="48" height="48" rx="4"></rect>
-                <text class="schematic-label" x="120" y="124" text-anchor="middle">{{ '%02d' % loop.index }}</text>
-              </svg>
               {% if m %}{{ stream_media(p, t, m) }}{% endif %}
+              {% if p.id in flows %}{{ flow_chain(flows[p.id], lang) }}{% endif %}
             </div>
           </article>
           {% endfor %}
