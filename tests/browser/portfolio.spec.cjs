@@ -1039,19 +1039,46 @@ test("project media paints a light poster and loads the animation only on reques
   await expect(play).toHaveAttribute("aria-pressed", "false");
   await expect(image).toHaveAttribute("src", /\/posters\//);
 
-  // Mouse users with motion allowed get the demo after a short dwell on the panel.
+  // With motion allowed and a mouse, scrolling to a panel or focusing a card is still not a request.
   if (testInfo.project.name !== "desktop") return;
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  requested.length = 0;
   await page.reload();
+  await expect(page.locator("[data-status-render]")).toHaveText(/^\d+ms$/);
   await page.evaluate(() => {
     const el = document.querySelector("[data-stream]");
     const top = el.getBoundingClientRect().top + scrollY;
     scrollTo(0, top + (el.offsetHeight - innerHeight) * 0.1);
   });
-  await expect(page.locator(".stream-panel:not([hidden]) .stream-media-frame")).toHaveClass(
-    /is-playing/,
-    { timeout: 20000 },
-  );
+  await expect(page.locator(".stream-panel:not([hidden]) .stream-media-frame")).toBeInViewport({
+    ratio: 0.6,
+  });
+  await page.waitForTimeout(1500);
+  const card = page.locator(".project-card:has(img[data-anim])").first();
+  await card.locator("a").first().focus();
+  await page.waitForTimeout(1000);
+  expect(requested.filter((path) => animations.includes(path))).toEqual([]);
+
+  // Resting the pointer on a card is.
+  const cardAnimation = await card.locator("img[data-anim]").getAttribute("data-anim");
+  await card.hover();
+  await expect(card.locator("img[data-anim]")).toHaveAttribute("src", cardAnimation, {
+    timeout: 20000,
+  });
+});
+
+test("the colour slider shows the site's focus ring for keyboard users", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".palette-toggle").click();
+  const slider = page.locator("#palette-hue-slider");
+  await expect(slider).toBeVisible();
+  for (let i = 0; i < 12; i += 1) {
+    if (await slider.evaluate((el) => el === document.activeElement)) break;
+    await page.keyboard.press("Tab");
+  }
+  await expect(slider).toBeFocused();
+  await expect(slider).toHaveCSS("outline-style", "solid");
+  await expect(slider).toHaveCSS("outline-width", "3px");
 });
 
 test("a link to a section still lands on it after the page is enhanced", async ({

@@ -396,7 +396,6 @@ p {
     hsl(300, 85%, 60%),
     hsl(360, 85%, 60%)
   );
-  outline: none;
   cursor: pointer;
   margin: 0;
   border: none;

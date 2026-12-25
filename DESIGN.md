@@ -8,7 +8,7 @@ How this portfolio should look and behave. Read it before touching `templates/` 
 
 ## Purpose and audiences
 
-1. **Recruiters and hiring managers** (remote job). In one screen: who I am, what I do, that I am available, how to talk to me, my CV, and proof.
+1. **Recruiters and hiring managers** (remote job). In one screen: who I am, what I do, that I am available, how to talk to me and my CV. Proof starts on that screen on a desktop at least 900px tall, and right after it on a phone.
 2. **Freelance clients.** One short visible path to `/services/`. It never competes with the recruiter's actions on the first screen, and prices stay off the home page.
 3. **Engineers who check.** Case pages with decisions, limits and links to code.
 
@@ -117,7 +117,7 @@ Focus is always a 3px cyan ring, 5px away. Do not remove or restyle it per compo
 
 - Animate `transform` and `opacity`. All durations become 0 under `prefers-reduced-motion`.
 - Pointer effects: fine pointers only, off with reduced motion, and off with the switch in the appearance panel.
-- Posters load first. A heavy animation loads when the visitor hovers, focuses or stays on a home panel; on a case page, on touch and with reduced motion, only with the play button.
+- Posters load first. A heavy animation loads only when the visitor asks: the play button, or a mouse resting on a project card. Scrolling and keyboard focus never load it; on touch and with reduced motion, only the play button does.
 - Nothing covers the page on opening. Entry questions stay optional in a corner.
 
 ## Mobile
@@ -131,7 +131,7 @@ Check 360, 390, 768 and 1440px. Breakpoints: 1150, 800, 540.
 ## Accessibility
 
 - WCAG 2.2 AA in both themes: 4.5:1 for text, 3:1 for large text and focus.
-- Touch targets of `--target`. A smaller drawing, such as the 36px header circles, extends its hit area with `::before`.
+- Touch targets of `--target`. A smaller drawing, such as the 36px header circles, extends its hit area with `::before`. Known exception: on a phone the language links are 44px high but only 28px wide, so the name is never cut.
 - One `h1`, headings in order, real lists and `dl` for results. Meaning never depends on colour alone.
 - Everything essential works without JavaScript. Controls that need it start `hidden`.
 - No inline styles or handlers: the CSP blocks them.
