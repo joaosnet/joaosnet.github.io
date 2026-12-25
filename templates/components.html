@@ -14,13 +14,23 @@
 {% endmacro %}
 
 {# Featured-stream media: the poster first; the animation only on request (assets/js/animations/media.js). #}
-{% macro stream_media(p, t, m) %}
+{% macro stream_media(p, t, m, first=false) %}
 {# No inline style (strict CSP tests): the frame takes the shape of the image through its width and height, limited in CSS. #}
 <figure class="stream-media" data-tilt>
   <div class="stream-media-frame">
-    <img class="stream-media-image" src="{{ m.src }}"{% if m.animated %} data-anim="{{ p.image }}"{% endif %} alt="{{ p.name }}" loading="lazy" decoding="async" width="{{ m.width }}" height="{{ m.height }}">
+    <img class="stream-media-image" src="{{ m.src }}"{% if m.animated %} data-anim="{{ p.image }}"{% endif %} alt="{{ p.name }}"{% if first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" width="{{ m.width }}" height="{{ m.height }}">
     {% if m.animated %}<button class="media-play" type="button" aria-pressed="false" data-media-toggle data-label-play="{{ t.media_play }}" data-label-stop="{{ t.media_stop }}" hidden><span class="media-play-icon" aria-hidden="true"></span><span class="media-play-text">{{ t.media_play }}</span></button>{% endif %}
   </div>
   <figcaption class="stream-media-caption"><span>{{ p.caption if p.caption is defined and p.caption else p.tags[:3]|join(' · ') }}</span><span aria-hidden="true">{{ p.number }}</span></figcaption>
 </figure>
+{% endmacro %}
+
+{# Evidence strip: up to three public projects with a picture, each with its first published result. #}
+{% macro proof_strip(projects, lang, base, media) %}
+<ul class="proof-strip">
+  {% set items = projects|selectattr('visibility', 'equalto', 'public')|selectattr('id', 'in', media)|list %}
+  {% for p in items[:3] %}{% set m = media[p.id] %}{% set result = p[lang].get('outcomes', [])|first %}
+  <li><a href="{{ base }}projects/{{ p.id }}/"><img src="{{ m.src }}" alt="" loading="lazy" decoding="async" width="{{ m.width }}" height="{{ m.height }}"><span class="proof-text"><span class="proof-name">{{ p.name }}</span>{% if result %}<span class="proof-result"><strong>{{ result.value }}</strong> {{ result.label }}</span>{% endif %}</span></a></li>
+  {% endfor %}
+</ul>
 {% endmacro %}

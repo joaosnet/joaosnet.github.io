@@ -1,6 +1,6 @@
 // Posters first. Project cards and the featured stream paint a light static image; the
 // heavy animation behind data-anim is requested only when the visitor asks for motion:
-// hover or keyboard focus on a card, dwelling on a featured panel, or the play button.
+// hover or keyboard focus on a card, dwelling on a featured panel (home only), or the play button.
 // Touch devices, reduced motion and constrained connections stay on the poster unless
 // the visitor presses play.
 const DWELL_MS = 900;
@@ -75,7 +75,8 @@ export function init({ motion }) {
       if (declined) stop(img);
       else play(img);
     });
-    if (!auto || !("IntersectionObserver" in window)) return;
+    // On a case page the picture is on screen at load, so only the play button starts it.
+    if (!auto || figure.closest(".case-page") || !("IntersectionObserver" in window)) return;
     new IntersectionObserver(
       (entries) => {
         const visible = entries[entries.length - 1].isIntersecting;

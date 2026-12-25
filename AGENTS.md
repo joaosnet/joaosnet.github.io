@@ -16,6 +16,7 @@ When the user types `/graphify`, use the installed graphify skill or instruction
    - Parent agents MUST query the graph first and inject the exact target files, symbols, or wiki article links into the subagent prompt.
 3. **Architecture & Security Governance**:
    - Canonical Architecture & Isolation Reference: `docs/architecture-security-isolation.md`.
+   - Visual changes follow `DESIGN.md` (tokens, components, voice); `tests/test_design_system.py` keeps it equal to the CSS.
    - `main()` in `update_projects.py` acts as the bridge orchestrator between executable build logic and documentation review policies (`docs/preview-review.md`).
    - `private_preview()` strictly requires local `.private-preview/allowlist.json` and `PRIVATE_REPOS_TOKEN`; it fails fast without network access if the token is missing.
    - Configuration tests use synthetic environments (`tests/test_env_variables.py`); never open or commit a developer's `.env`.

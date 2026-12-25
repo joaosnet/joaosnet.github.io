@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'components.html' import visual, stream_media %}
+{% from 'components.html' import visual, stream_media, proof_strip %}
 {% block content %}
 <section class="hero section" id="home" data-section="home">
   <div class="hero-grid container">
@@ -9,13 +9,14 @@
       <p class="hero-intro">{{ profile.intro }}</p>
       <div class="hero-actions">
         <a class="button primary" href="#contact" data-track="hero-contact">{{ t.contact }} <span aria-hidden="true">↗</span></a>
-        {% if site.scheduling %}
-        <a class="button secondary" href="{{ site.scheduling }}" target="_blank" rel="noopener noreferrer" data-track="hero-schedule">{{ t.schedule_cta }} <span aria-hidden="true">↗</span></a>
-        {% endif %}
-        <a class="button secondary" href="#projects" data-track="hero-projects">{{ t.view_projects }} <span aria-hidden="true">↓</span></a>
-        <a class="button outline" href="{{ cv }}" download data-track="cv-download">{{ t.cv }} <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="{{ cv }}" download data-track="cv-download">{{ t.cv }} <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="hero-client"><a href="{{ base }}services/">{{ t.hero_services }} <span aria-hidden="true">→</span></a></p>
+      {# Quieter than the two buttons on purpose: jobs first, services one tap away. #}
+      <div class="hero-paths">
+        <a href="#projects" data-track="hero-projects">{{ t.view_projects }} <span aria-hidden="true">↓</span></a>
+        {% if site.scheduling %}<a href="{{ site.scheduling }}" target="_blank" rel="noopener noreferrer" data-track="hero-schedule">{{ t.schedule_cta }} <span aria-hidden="true">↗</span></a>{% endif %}
+        <p class="hero-client"><a href="{{ base }}services/">{{ t.hero_services }} <span aria-hidden="true">→</span></a></p>
+      </div>
       <div class="hero-links">
         <span>{{ profile.focus }}</span>
         <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" data-track="linkedin">LinkedIn ↗</a>
@@ -40,81 +41,18 @@
       </div>
       <div class="hero-art-caption"><span class="tiny-dot" aria-hidden="true"></span><span>{{ t.signal_label }}</span><span class="art-coordinate" aria-hidden="true">01°27′ S / 48°30′ W</span></div>
     </div>
-    {# Phones only (.hero-proof in portfolio.css): real project pictures right after the hero, long before the projects section. #}
-    {% set proof = projects|selectattr('visibility', 'equalto', 'public')|list %}
+    {# Real project pictures and results in the hero itself, on every screen size. #}
     <div class="hero-proof">
       <p class="hero-proof-label">{{ t.stream_label }}</p>
-      <ul>
-        {% for p in proof if media.get(p.id) %}{% if loop.index <= 3 %}{% set m = media.get(p.id) %}
-        <li><a href="{{ base }}projects/{{ p.id }}/"><img src="{{ m.src }}" alt="" loading="lazy" decoding="async" width="{{ m.width }}" height="{{ m.height }}"><span class="hero-proof-name">{{ p.name }}</span><span class="hero-proof-tags">{{ p.tags[:2]|join(' · ') }}</span></a></li>
-        {% endif %}{% endfor %}
-      </ul>
+      {{ proof_strip(projects, lang, base, media) }}
     </div>
   </div>
-  <div class="container hero-bottom"><p>{{ t.hero_note }}</p><a href="#services" class="scroll-link" aria-label="{{ t.nav_services }}" data-track="hero-scroll">↓</a><span>UFPA / COMPUTING</span></div>
-</section>
-
-<section class="section services-section" id="services" data-section="services">
-  <div class="container">
-    <div class="section-heading" data-reveal>
-      <div><p class="eyebrow"><span class="fig-label" aria-hidden="true">fig. 01 · kernel</span>{{ t.services_kicker }}</p><h2>{{ t.services_title }}</h2></div>
-      <p class="section-intro">{{ t.services_intro }}</p>
-    </div>
-    <div class="services-grid">
-      {% for pkg in services.packages %}
-      <article class="service-card" data-service="{{ pkg.id }}" data-reveal>
-        <div class="service-header">
-          <span class="service-badge" aria-hidden="true">{% if pkg.icon == 'backend' %}{&nbsp;}{% elif pkg.icon == 'automation' %}&gt;_{% else %}∿{% endif %}</span>
-          <h3>{{ pkg[lang].title }}</h3>
-        </div>
-        <p class="service-description">{{ pkg[lang].description }}</p>
-        <details class="disclosure service-details">
-          <summary>{{ t.services_details }}</summary>
-          <ul class="service-deliverables disclosure-body">
-            {% for item in pkg[lang].deliverables %}
-            <li><span class="bullet-check" aria-hidden="true">✓</span> {{ item }}</li>
-            {% endfor %}
-          </ul>
-        </details>
-        <div class="service-footer">
-          <a class="service-proof-link" href="#projects" data-track="service-proof-{{ pkg.id }}">{{ pkg[lang].proof_label }} <span aria-hidden="true">↓</span></a>
-        </div>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="section process-section" id="process" data-section="process">
-  <div class="container">
-    <div class="section-heading" data-reveal><div><p class="eyebrow"><span class="fig-label" aria-hidden="true">fig. 02 · bus</span>{{ t.process_kicker }}</p><h2>{{ t.process_title }}</h2></div><p class="section-intro">{{ t.process_intro }}</p></div>
-    <ol class="cycle-grid" data-reveal>
-      {% for cycle in services.cycles %}
-      <li class="cycle">
-        <details class="cycle-details" data-cycle="{{ cycle.id }}">
-          <summary data-track="process-{{ cycle.id }}">
-            <span class="cycle-index">{{ t.process_cycle }} {{ '%02d' % loop.index }}</span>
-            <span class="cycle-title">{{ cycle[lang].title }}</span>
-            <span class="cycle-summary">{{ cycle[lang].summary }}</span>
-            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
-          </summary>
-          <div class="cycle-body">
-            <p class="cycle-label">{{ t.process_deliverables }}</p>
-            <ul class="cycle-deliverables">
-              {% for item in cycle[lang].deliverables %}<li>{{ item }}</li>{% endfor %}
-            </ul>
-            <p class="cycle-acceptance"><span class="cycle-label">{{ t.process_acceptance }}</span>{{ cycle[lang].acceptance }}</p>
-          </div>
-        </details>
-      </li>
-      {% endfor %}
-    </ol>
-  </div>
+  <div class="container hero-bottom"><p>{{ t.hero_note }}</p><a href="#projects" class="scroll-link" aria-label="{{ t.nav_projects }}" data-track="hero-scroll">↓</a><span>UFPA / COMPUTING</span></div>
 </section>
 
 <section class="section projects-section" id="projects" data-section="projects">
   <div class="container">
-    <div class="section-heading" data-reveal><div><p class="eyebrow"><span class="fig-label" aria-hidden="true">fig. 03 · silicon</span>{{ t.projects_kicker }}</p><h2>{{ t.projects_title }}</h2></div><p class="section-intro">{{ t.projects_intro }}</p></div>
+    <div class="section-heading" data-reveal><div><p class="eyebrow"><span>{{ t.projects_kicker }}</span><span class="fig-label" aria-hidden="true">fig. 01 · silicon</span></p><h2>{{ t.projects_title }}</h2></div><p class="section-intro">{{ t.projects_intro }}</p></div>
     {% set ext_map = {'Rust': 'rs', 'Flutter': 'dart', 'Dart': 'dart', 'Python': 'py', 'JavaScript': 'js', 'Canvas 2D': 'js'} %}
     {% set featured = (projects|selectattr('visibility', 'equalto', 'public')|list)[:4] %}
     <div class="stream" data-stream>
@@ -164,8 +102,66 @@
   </div>
 </section>
 
+<section class="section services-section" id="services" data-section="services">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <div><p class="eyebrow"><span>{{ t.services_kicker }}</span><span class="fig-label" aria-hidden="true">fig. 02 · kernel</span></p><h2>{{ t.services_title }}</h2></div>
+      <p class="section-intro">{{ t.services_intro }}</p>
+    </div>
+    <div class="services-grid">
+      {% for pkg in services.packages %}
+      <article class="service-card" data-service="{{ pkg.id }}" data-reveal>
+        <div class="service-header">
+          <span class="service-badge" aria-hidden="true">{% if pkg.icon == 'backend' %}{&nbsp;}{% elif pkg.icon == 'automation' %}&gt;_{% else %}∿{% endif %}</span>
+          <h3>{{ pkg[lang].title }}</h3>
+        </div>
+        <p class="service-description">{{ pkg[lang].description }}</p>
+        <details class="disclosure service-details">
+          <summary>{{ t.services_details }}</summary>
+          <ul class="service-deliverables disclosure-body">
+            {% for item in pkg[lang].deliverables %}
+            <li><span class="bullet-check" aria-hidden="true">✓</span> {{ item }}</li>
+            {% endfor %}
+          </ul>
+        </details>
+        <div class="service-footer">
+          <a class="service-proof-link" href="#projects" data-track="service-proof-{{ pkg.id }}">{{ pkg[lang].proof_label }} <span aria-hidden="true">↓</span></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section process-section" id="process" data-section="process">
+  <div class="container">
+    <div class="section-heading" data-reveal><div><p class="eyebrow"><span>{{ t.process_kicker }}</span><span class="fig-label" aria-hidden="true">fig. 03 · bus</span></p><h2>{{ t.process_title }}</h2></div><p class="section-intro">{{ t.process_intro }}</p></div>
+    <ol class="cycle-grid" data-reveal>
+      {% for cycle in services.cycles %}
+      <li class="cycle">
+        <details class="cycle-details" data-cycle="{{ cycle.id }}">
+          <summary data-track="process-{{ cycle.id }}">
+            <span class="cycle-index">{{ t.process_cycle }} {{ '%02d' % loop.index }}</span>
+            <span class="cycle-title">{{ cycle[lang].title }}</span>
+            <span class="cycle-summary">{{ cycle[lang].summary }}</span>
+            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
+          </summary>
+          <div class="cycle-body">
+            <p class="cycle-label">{{ t.process_deliverables }}</p>
+            <ul class="cycle-deliverables">
+              {% for item in cycle[lang].deliverables %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+            <p class="cycle-acceptance"><span class="cycle-label">{{ t.process_acceptance }}</span>{{ cycle[lang].acceptance }}</p>
+          </div>
+        </details>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
 <section class="section lab-section" id="published" data-section="lab">
-  <div class="container"><div class="section-heading" data-reveal><div><p class="eyebrow"><span class="fig-label" aria-hidden="true">fig. 04 · compiler</span>{{ t.lab_kicker }}</p><h2>{{ t.lab_title }}</h2></div><p class="section-intro">{{ t.lab_intro }}</p></div>
+  <div class="container"><div class="section-heading" data-reveal><div><p class="eyebrow"><span>{{ t.lab_kicker }}</span><span class="fig-label" aria-hidden="true">fig. 04 · compiler</span></p><h2>{{ t.lab_title }}</h2></div><p class="section-intro">{{ t.lab_intro }}</p></div>
   <div class="lab-panel" data-reveal><div class="lab-info"><p class="experiment-label"><span class="tiny-dot" aria-hidden="true"></span>{{ t.lab_tag }}</p><h3>{{ t.lab_name }}</h3><p>{{ t.lab_description }}</p><div class="lab-controls" hidden><label for="noise">{{ t.noise }}<output id="noise-value" for="noise">0.45</output></label><input id="noise" type="range" min="0" max="1" step="0.05" value="0.45" data-track="lab-noise"><label for="smoothing">{{ t.smoothing }}<output id="smoothing-value" for="smoothing">9</output></label><input id="smoothing" type="range" min="1" max="25" step="2" value="9" data-track="lab-smoothing"><button class="text-button lab-reset" type="button" data-track="lab-reset">↺ {{ t.reset }}</button></div><noscript><p>{{ t.nojs_lab }}</p></noscript><p class="lab-disclaimer">{{ t.lab_note }}</p></div>
   <div class="lab-chart"><div class="chart-header"><span>signal.playground</span><span class="chart-indicator">LOCAL / SYNTHETIC</span></div><div class="chart-legend"><span class="legend-raw">{{ t.raw }}</span><span class="legend-filtered">{{ t.filtered }}</span></div><canvas id="signal-canvas" width="800" height="360" aria-hidden="true"></canvas><div class="chart-summary" aria-live="polite"><span>{{ t.rms }}</span><div><span class="legend-raw">{{ t.raw }}: <output id="raw-rms">—</output></span><span class="legend-filtered">{{ t.filtered }}: <output id="filtered-rms">—</output></span></div></div></div></div>
   <!-- PAGES_START -->

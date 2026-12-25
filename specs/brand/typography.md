@@ -9,7 +9,7 @@
 
 - Use sempre `var(--font-sans)` / `var(--font-mono)`; nunca o genérico `monospace`.
 - A mono é **não crítica**: `optional` evita troca tardia (sem CLS) e não compete com a Outfit pelo LCP. Na primeira visita em rede lenta pode aparecer a mono do sistema — é intencional.
-- Escala Major Third (1.25) em `--step--2 … --step-5`. Os títulos `h1/h2` continuam com `clamp()` fluido; use os steps em componentes novos.
+- Escala Major Third (1.25) em `--step--2 … --step-5`. Os títulos `h1/h2` continuam com `clamp()` fluido; todo o resto usa os steps. Usos e exceções em `DESIGN.md`.
 - Espaçamento em grade 4/8 (`--space-*`).
 - Contraste: texto pequeno em mono usa `--muted` ou `--text`, nunca `--subtle`.
 - Fontes são auto-hospedadas (CSP `font-src 'self'`). Para atualizar: `uv run python scripts/fetch_assets.py jetbrains-mono`.
