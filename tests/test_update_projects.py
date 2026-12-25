@@ -1,4 +1,5 @@
 import hashlib
+from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
@@ -394,3 +395,13 @@ def test_download_project_image_optimizes_heavy_gif(tmp_path, monkeypatch):
     assert rel == "/assets/project-images/owner_repo_heavy.webp"
     assert (dest_dir / "owner_repo_heavy.webp").exists()
     assert (dest_dir / "owner_repo_heavy.webp").read_bytes() == b"RIFFfakeWEBP"
+
+
+def test_daily_routine_publishes_only_after_a_push():
+    workflows = Path(__file__).resolve().parents[1] / ".github" / "workflows"
+    routine = (workflows / "update_projects.yml").read_text(encoding="utf-8")
+    script = [line.strip() for line in routine.split("git add -A\n")[1].splitlines()]
+    # GITHUB_TOKEN pushes start no workflow, so the routine must start the deploy itself.
+    assert script.index("exit 0") < script.index("git push") < script.index("gh workflow run pages.yml --ref main")
+    assert "  actions: write" in routine and "GH_TOKEN: ${{ github.token }}" in routine
+    assert "  workflow_dispatch:\n" in (workflows / "pages.yml").read_text(encoding="utf-8")

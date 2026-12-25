@@ -161,7 +161,7 @@ uv run python update_projects.py public
 uv run python build_site.py
 ```
 
-Las ejecuciones programadas se gestionan mediante el workflow [`.github/workflows/update_projects.yml`](.github/workflows/update_projects.yml).
+Las ejecuciones programadas se gestionan mediante el workflow [`.github/workflows/update_projects.yml`](.github/workflows/update_projects.yml). Cuando una ejecución guarda cambios, también inicia la publicación en Pages.
 
 ---
 

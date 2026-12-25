@@ -161,7 +161,7 @@ uv run python update_projects.py public
 uv run python build_site.py
 ```
 
-Automated daily runs are managed by [`.github/workflows/update_projects.yml`](.github/workflows/update_projects.yml).
+Automated daily runs are managed by [`.github/workflows/update_projects.yml`](.github/workflows/update_projects.yml). When a run commits changes, it also starts the Pages deploy.
 
 ---
 

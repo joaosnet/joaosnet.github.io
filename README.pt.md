@@ -161,7 +161,7 @@ uv run python update_projects.py public
 uv run python build_site.py
 ```
 
-Execuções automáticas diárias são mantidas pelo workflow [`.github/workflows/update_projects.yml`](.github/workflows/update_projects.yml).
+Execuções automáticas diárias são mantidas pelo workflow [`.github/workflows/update_projects.yml`](.github/workflows/update_projects.yml). Quando uma execução grava mudanças, ela também inicia a publicação no Pages.
 
 ---
 
