@@ -4918,6 +4918,16 @@ h2 {
     min-height: 44px;
   }
 }
+@media (max-width: 340px) {
+  /* 44px controls leave less room: tighten the gaps so the name is not cut. */
+  .header-inner,
+  .header-tools {
+    gap: 2px;
+  }
+  .brand-mark {
+    font-size: 1rem;
+  }
+}
 @media print {
   .hero-flow,
   .flow-chain {
