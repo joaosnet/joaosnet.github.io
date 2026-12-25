@@ -1,11 +1,22 @@
-{% extends 'base.html' %}{% block title %}{{ t.rates_link }} | {{ site.name }}{% endblock %}
+{% extends 'base.html' %}{% from 'components.html' import proof_strip %}{% block title %}{{ t.rates_link }} | {{ site.name }}{% endblock %}
 {% block content %}
-<section class="section services-section rates-page" data-section="services">
+<section class="section rates-page" data-section="services">
   <div class="container">
     <a class="back-link" href="{{ base }}" data-track="page">← {{ t.home }}</a>
-    <p class="eyebrow">{{ t.rates_kicker }}</p>
-    <h1>{{ t.models_title }}</h1>
-    <p class="section-intro">{{ t.models_intro }}</p>
+    <div class="rates-head">
+      <div>
+        <p class="eyebrow">{{ t.rates_kicker }}</p>
+        <h1>{{ t.models_title }}</h1>
+        <p class="section-intro">{{ t.models_intro }}</p>
+      </div>
+      {% if site.scheduling %}
+      <div class="rates-talk">
+        <a class="button primary" href="{{ site.scheduling }}" target="_blank" rel="noopener noreferrer" data-track="contact-schedule">{{ t.schedule_cta }} <span aria-hidden="true">↗</span></a>
+        <p class="schedule-note">{{ t.schedule_subtext }}</p>
+        <p class="schedule-note">{{ site.timezone[lang] }}</p>
+      </div>
+      {% endif %}
+    </div>
     <div class="pricing-grid">
       {% for model in services.models %}
       <div class="pricing-card" data-model="{{ model.id }}">
@@ -13,13 +24,27 @@
           <h2>{{ model[lang].title }}</h2>
           <p class="pricing-subtitle">{{ model[lang].subtitle }}</p>
         </div>
-        <div class="pricing-rate">{{ model[lang].price }}</div>
+        <p class="pricing-rate">{{ model[lang].price }}</p>
         <p class="pricing-note">{{ model[lang].note }}</p>
-        <a class="button outline pricing-cta" href="{{ base }}#contact" data-track="pricing-cta-{{ model.id }}">{{ t.contact }} <span aria-hidden="true">→</span></a>
+        <a class="button secondary pricing-cta" href="{{ base }}#contact" data-track="pricing-cta-{{ model.id }}">{{ t.contact }} <span aria-hidden="true">→</span></a>
       </div>
       {% endfor %}
     </div>
     <p class="rates-note">{{ t.rates_note }}</p>
+
+    <section class="rates-block">
+      <h2>{{ t.process_title }}</h2>
+      <ol class="rates-steps">
+        {% for cycle in services.cycles %}
+        <li><span class="case-number" aria-hidden="true">{{ '%02d' % loop.index }}</span><h3>{{ cycle[lang].title }}</h3><p>{{ cycle[lang].summary }}</p></li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <section class="rates-block">
+      <h2>{{ t.stream_label }}</h2>
+      {{ proof_strip(projects, lang, base, media) }}
+    </section>
   </div>
 </section>
 {% endblock %}

@@ -56,9 +56,9 @@
       <a class="brand" href="{{ base }}" data-track="brand"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>{{ site.name }}<span class="brand-dot">.</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="{{ t.menu }}" title="{{ t.menu }}" data-track="menu" hidden><span class="menu-text">{{ t.menu }}</span><span class="menu-icon" aria-hidden="true">☰</span></button>
       <nav id="main-nav" aria-label="{{ t.menu }}">
+        <a href="{{ base }}#projects" data-track="nav-projects">{{ t.nav_projects }}</a>
         <a href="{{ base }}#services" data-track="nav-services">{{ t.nav_services }}</a>
         <a href="{{ base }}#process" data-track="nav-process">{{ t.nav_process }}</a>
-        <a href="{{ base }}#projects" data-track="nav-projects">{{ t.nav_projects }}</a>
         <a href="{{ base }}#published" data-track="nav-lab">{{ t.nav_lab }}<span class="nav-dot" aria-hidden="true"></span></a>
         <a href="{{ base }}#education" data-track="nav-about">{{ t.nav_about }}</a>
         <a href="{{ base }}#contact" data-track="nav-contact">{{ t.nav_contact }}</a>
@@ -66,14 +66,14 @@
       <div class="header-tools">
         <div class="lang-switch-group" role="group" aria-label="{{ 'Alternar idioma' if lang == 'pt' else ('Cambiar idioma' if lang == 'es' else 'Switch language') }}">
           {% if lang == 'pt' %}
-          <a class="language-switch" href="{{ alternates.en }}" hreflang="en" lang="en" aria-label="Read in English" data-track="language">EN <span aria-hidden="true">↗</span></a>
-          <a class="language-switch-alt" href="{{ alternates.es }}" hreflang="es" lang="es" aria-label="Leer en español" data-track="language-secondary">ES <span aria-hidden="true">↗</span></a>
+          <a class="language-switch" href="{{ alternates.en }}" hreflang="en" lang="en" aria-label="EN: Read in English" data-track="language">EN <span aria-hidden="true">↗</span></a>
+          <a class="language-switch-alt" href="{{ alternates.es }}" hreflang="es" lang="es" aria-label="ES: Leer en español" data-track="language-secondary">ES <span aria-hidden="true">↗</span></a>
           {% elif lang == 'en' %}
-          <a class="language-switch" href="{{ alternates.pt }}" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português" data-track="language">PT <span aria-hidden="true">↗</span></a>
-          <a class="language-switch-alt" href="{{ alternates.es }}" hreflang="es" lang="es" aria-label="Leer en español" data-track="language-secondary">ES <span aria-hidden="true">↗</span></a>
+          <a class="language-switch" href="{{ alternates.pt }}" hreflang="pt-BR" lang="pt-BR" aria-label="PT: Ler em português" data-track="language">PT <span aria-hidden="true">↗</span></a>
+          <a class="language-switch-alt" href="{{ alternates.es }}" hreflang="es" lang="es" aria-label="ES: Leer en español" data-track="language-secondary">ES <span aria-hidden="true">↗</span></a>
           {% else %}
-          <a class="language-switch" href="{{ alternates.pt }}" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português" data-track="language">PT <span aria-hidden="true">↗</span></a>
-          <a class="language-switch-alt" href="{{ alternates.en }}" hreflang="en" lang="en" aria-label="Read in English" data-track="language-secondary">EN <span aria-hidden="true">↗</span></a>
+          <a class="language-switch" href="{{ alternates.pt }}" hreflang="pt-BR" lang="pt-BR" aria-label="PT: Ler em português" data-track="language">PT <span aria-hidden="true">↗</span></a>
+          <a class="language-switch-alt" href="{{ alternates.en }}" hreflang="en" lang="en" aria-label="EN: Read in English" data-track="language-secondary">EN <span aria-hidden="true">↗</span></a>
           {% endif %}
         </div>
         <button class="theme-toggle" type="button" aria-label="{{ t.theme }}" title="{{ t.theme }}" data-track="theme" hidden><span aria-hidden="true">◐</span></button>

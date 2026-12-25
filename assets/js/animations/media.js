@@ -1,17 +1,12 @@
-// Posters first. Project cards and the featured stream paint a light static image; the
-// heavy animation behind data-anim is requested only when the visitor asks for motion:
-// hover or keyboard focus on a card, dwelling on a featured panel, or the play button.
-// Touch devices, reduced motion and constrained connections stay on the poster unless
-// the visitor presses play.
-const DWELL_MS = 900;
-
-export function init({ motion }) {
+// Posters first. Every project picture paints a light static image; the heavy animation behind
+// data-anim is requested only by its play button, on every device. Scrolling, hovering and
+// moving the keyboard focus are not requests. Project cards have no play button, so they stay
+// on the poster; the animation plays in the featured stream and on the project page.
+export function init() {
   const images = [...document.querySelectorAll("img[data-anim]")];
   if (!images.length) return;
-  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const auto = motion === "full" && fine;
 
-  const holder = (img) => img.closest(".stream-media-frame, .project-visual");
+  const holder = (img) => img.closest(".stream-media-frame");
   // Every state change is announced on the image, so a play button never disagrees with it.
   const changed = (img) => img.dispatchEvent(new Event("portfolio:media"));
   const stop = (img) => {
@@ -39,30 +34,11 @@ export function init({ motion }) {
     loader.src = img.dataset.anim;
   };
 
-  // Cards: motion follows the pointer or the keyboard focus.
-  if (auto) {
-    document.querySelectorAll(".project-card").forEach((card) => {
-      const img = card.querySelector("img[data-anim]");
-      if (!img) return;
-      card.addEventListener("pointerenter", () => play(img));
-      card.addEventListener("pointerleave", () => {
-        if (!card.contains(document.activeElement)) stop(img);
-      });
-      card.addEventListener("focusin", () => play(img));
-      card.addEventListener("focusout", (event) => {
-        if (!card.contains(event.relatedTarget) && !card.matches(":hover")) stop(img);
-      });
-    });
-  }
-
-  // Featured stream: a real play button everywhere, plus autoplay after a short dwell.
   document.querySelectorAll(".stream-media").forEach((figure) => {
     const img = figure.querySelector("img[data-anim]");
     const button = figure.querySelector("[data-media-toggle]");
     if (!img || !button) return;
     const label = button.querySelector(".media-play-text");
-    let timer = 0;
-    let declined = false;
     const sync = () => {
       const playing = Boolean(img.dataset.playing);
       button.setAttribute("aria-pressed", String(playing));
@@ -71,23 +47,8 @@ export function init({ motion }) {
     img.addEventListener("portfolio:media", sync);
     button.hidden = false;
     button.addEventListener("click", () => {
-      declined = Boolean(img.dataset.playing);
-      if (declined) stop(img);
+      if (img.dataset.playing) stop(img);
       else play(img);
     });
-    if (!auto || !("IntersectionObserver" in window)) return;
-    new IntersectionObserver(
-      (entries) => {
-        const visible = entries[entries.length - 1].isIntersecting;
-        clearTimeout(timer);
-        if (!visible) {
-          declined = false;
-          stop(img);
-        } else if (!declined) {
-          timer = setTimeout(() => play(img), DWELL_MS);
-        }
-      },
-      { threshold: 0.6 },
-    ).observe(figure);
   });
 }
