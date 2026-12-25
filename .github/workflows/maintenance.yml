@@ -38,7 +38,8 @@ jobs:
 
       - name: Audit security vulnerabilities
         run: |
-          uv run pip-audit --local
+          # CVE-2026-137940: Pillow ImageMath, unused here; no fixed release yet. Remove with Pillow 13.1.0.
+          uv run pip-audit --local --ignore-vuln CVE-2026-137940
           npm audit --audit-level=moderate
 
       - name: Run test suite

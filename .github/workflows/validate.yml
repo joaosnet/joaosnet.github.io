@@ -66,7 +66,8 @@ jobs:
       - run: uv sync --frozen --extra dev
       - run: uv run ruff check build_site.py update_projects.py scripts/build_cv.py scripts/preview.py scripts/fetch_assets.py scripts/portfolio_agent.py scripts/project_media.py tests
       - run: uv run pytest tests -q -p no:cacheprovider
-      - run: uv run pip-audit --local
+      # CVE-2026-137940: Pillow ImageMath, unused here; no fixed release yet. Remove with Pillow 13.1.0.
+      - run: uv run pip-audit --local --ignore-vuln CVE-2026-137940
 
   validate-node:
     needs: changes
