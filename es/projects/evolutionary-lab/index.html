@@ -56,9 +56,9 @@
       <a class="brand" href="/es/" data-track="brand"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>João Natividade<span class="brand-dot">.</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menú" title="Menú" data-track="menu" hidden><span class="menu-text">Menú</span><span class="menu-icon" aria-hidden="true">☰</span></button>
       <nav id="main-nav" aria-label="Menú">
+        <a href="/es/#projects" data-track="nav-projects">Proyectos</a>
         <a href="/es/#services" data-track="nav-services">Cómo trabajo</a>
         <a href="/es/#process" data-track="nav-process">Proceso</a>
-        <a href="/es/#projects" data-track="nav-projects">Proyectos</a>
         <a href="/es/#published" data-track="nav-lab">Laboratorio<span class="nav-dot" aria-hidden="true"></span></a>
         <a href="/es/#education" data-track="nav-about">Sobre mí</a>
         <a href="/es/#contact" data-track="nav-contact">Contacto</a>
@@ -66,8 +66,8 @@
       <div class="header-tools">
         <div class="lang-switch-group" role="group" aria-label="Cambiar idioma">
           
-          <a class="language-switch" href="/projects/evolutionary-lab/" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português" data-track="language">PT <span aria-hidden="true">↗</span></a>
-          <a class="language-switch-alt" href="/en/projects/evolutionary-lab/" hreflang="en" lang="en" aria-label="Read in English" data-track="language-secondary">EN <span aria-hidden="true">↗</span></a>
+          <a class="language-switch" href="/projects/evolutionary-lab/" hreflang="pt-BR" lang="pt-BR" aria-label="PT: Ler em português" data-track="language">PT <span aria-hidden="true">↗</span></a>
+          <a class="language-switch-alt" href="/en/projects/evolutionary-lab/" hreflang="en" lang="en" aria-label="EN: Read in English" data-track="language-secondary">EN <span aria-hidden="true">↗</span></a>
           
         </div>
         <button class="theme-toggle" type="button" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema claro/oscuro" data-track="theme" hidden><span aria-hidden="true">◐</span></button>
@@ -111,38 +111,37 @@
   </header>
   <main id="main-content" tabindex="-1">
 <article class="case-page container" data-section="case" data-project="evolutionary-lab"><a class="back-link" href="/es/#projects" data-track="case-back">← Volver a los proyectos</a><div class="case-hero"><div><p class="eyebrow">Algoritmos · Visualización</p><p class="case-name">Evolutionary Lab</p><h1>Algoritmos que usted puede observar.</h1><p class="case-summary">Laboratorio en el navegador para comparar algoritmos genéticos, optimización por enjambre de partículas y evolución diferencial en funciones de prueba.</p><p class="case-status"><span class="tiny-dot" aria-hidden="true"></span>Demostración interactiva pública</p><ul class="tags"><li>JavaScript</li><li>Plotly</li><li>AG</li><li>PSO</li><li>ED</li></ul><div class="case-actions"><a class="button primary" href="https://github.com/joaosnet/evolutionary-optimization-viz-ag-pso" target="_blank" rel="noopener noreferrer" data-track="case-code">Código en GitHub ↗</a><a class="button secondary" href="https://joaosnet.github.io/evolutionary-optimization-viz-ag-pso/" target="_blank" rel="noopener noreferrer" data-track="case-demo">Abrir demostración ↗</a></div></div>
-<div class="project-visual visual-optimization" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/joaosnet_evolutionary-optimization-viz-ag-pso_demo.webp?v=87459248" alt="" loading="lazy" decoding="async" width="600" height="338">
-  <span class="visual-index">04 / Evolutionary Lab</span>
-  <div class="contour-map"><div class="contour c1"></div><div class="contour c2"></div><div class="contour c3"></div><div class="contour c4"></div><div class="contour c5"></div><span class="point p1"></span><span class="point p2"></span><span class="point p3"></span><span class="point p4"></span><span class="point p5"></span><span class="point p6"></span></div>
-  
-  <span class="visual-caption">AG / PSO / ED → f(x, y)</span>
-</div>
+
+
+<figure class="stream-media" data-tilt>
+  <div class="stream-media-frame">
+    <img class="stream-media-image" src="/assets/project-images/posters/joaosnet_evolutionary-optimization-viz-ag-pso_demo.25e7860efe.webp" data-anim="/assets/project-images/joaosnet_evolutionary-optimization-viz-ag-pso_demo.webp?v=87459248" alt="Evolutionary Lab" fetchpriority="high" decoding="async" width="800" height="449">
+    <button class="media-play" type="button" aria-pressed="false" data-media-toggle data-label-play="Reproducir demostración" data-label-stop="Detener demostración" hidden><span class="media-play-icon" aria-hidden="true"></span><span class="media-play-text">Reproducir demostración</span></button>
+  </div>
+  <figcaption class="stream-media-caption"><span>AG / PSO / ED → f(x, y)</span><span aria-hidden="true">04</span></figcaption>
+</figure>
 </div>
 
-<section class="case-outcomes">
+<section class="case-outcomes" aria-label="Resultados cuantificables">
   <p class="eyebrow">Resultados cuantificables</p>
-  <div class="outcomes-grid">
+  <dl class="outcomes-grid">
     
-    <div class="outcome-card">
-      <span class="outcome-value">3 Algoritmos</span>
-      <span class="outcome-label">Comparación directa de convergencia entre AG, PSO y ED</span>
-    </div>
+    <div class="outcome-card"><dt class="outcome-value">3 Algoritmos</dt><dd class="outcome-label">Comparación directa de convergencia entre AG, PSO y ED</dd></div>
     
-    <div class="outcome-card">
-      <span class="outcome-value">Superficies 3D</span>
-      <span class="outcome-label">Visualización tridimensional de funciones de prueba con Plotly</span>
-    </div>
+    <div class="outcome-card"><dt class="outcome-value">Superficies 3D</dt><dd class="outcome-label">Visualización tridimensional de funciones de prueba con Plotly</dd></div>
     
-    <div class="outcome-card">
-      <span class="outcome-value">Cero backend</span>
-      <span class="outcome-label">Optimización estocástica ejecutada completamente en el cliente vía JavaScript</span>
-    </div>
+    <div class="outcome-card"><dt class="outcome-value">Cero backend</dt><dd class="outcome-label">Optimización estocástica ejecutada completamente en el cliente vía JavaScript</dd></div>
     
-  </div>
+  </dl>
 </section>
 
-<div class="case-details"><section><p class="eyebrow">01 / El problema</p><h2>El problema</h2><p>Hacer más comprensible la búsqueda de soluciones de optimización observando poblaciones y comparando su convergencia visualmente.</p></section><section><p class="eyebrow">02 / Contexto y participación</p><h2>Contexto y participación</h2><p>Proyecto publicado en mi GitHub. Código fuente e historial abiertos permiten inspeccionar la implementación; las características están documentadas en su README.</p></section></div><section class="case-decisions"><p class="eyebrow">03 / Decisiones de ingeniería</p><h2>Decisiones de ingeniería</h2><div class="decision-grid"><article><span class="decision-number">01</span><h3>Completamente en el navegador</h3><p>JavaScript ejecuta los algoritmos sin un backend, facilitando el acceso y la experimentación inmediata.</p></article><article><span class="decision-number">02</span><h3>Comparación visual</h3><p>Plotly muestra superficies 3D, poblaciones y curvas de convergencia para AG, PSO y ED.</p></article><article><span class="decision-number">03</span><h3>Parámetros ajustables</h3><p>Los controles permiten ajustar hiperparámetros y experimentar con funciones con interfaz en portugués e inglés.</p></article></div></section><section class="case-limits"><h2>Límites del proyecto</h2><p>Herramienta de exploración didáctica. Los resultados dependen de la función, parámetros y aleatoriedad; una ejecución aislada no demuestra la superioridad de un algoritmo.</p></section><section class="case-evidence"><h2>Explore las evidencias</h2><p>La demostración y el código público permiten reproducir experimentos. El README documenta los operadores de cada algoritmo y las opciones de la interfaz.</p><div class="case-actions"><a class="text-link" href="https://github.com/joaosnet/evolutionary-optimization-viz-ag-pso#readme" target="_blank" rel="noopener noreferrer" data-track="case-readme">README ↗</a><a class="text-link" href="https://github.com/joaosnet/evolutionary-optimization-viz-ag-pso/commits" target="_blank" rel="noopener noreferrer" data-track="case-history">Historial de contribuciones ↗</a></div></section><div class="case-takeaway"><p>Conectar fundamentos matemáticos con una interfaz interactiva que invita a la experimentación.</p><a class="button primary" href="/es/?project=evolutionary-lab#contact" data-track="case-contact">Conversar sobre este proyecto ↗</a></div></article>
+
+<section class="case-row"><div class="case-row-head"><span class="case-number" aria-hidden="true">01</span><h2>El problema</h2></div><p class="case-lead">Hacer más comprensible la búsqueda de soluciones de optimización observando poblaciones y comparando su convergencia visualmente.</p></section>
+<section class="case-row"><div class="case-row-head"><span class="case-number" aria-hidden="true">02</span><h2>Contexto y participación</h2></div><p>Proyecto publicado en mi GitHub. Código fuente e historial abiertos permiten inspeccionar la implementación; las características están documentadas en su README.</p></section>
+<section class="case-row"><div class="case-row-head"><span class="case-number" aria-hidden="true">03</span><h2>Decisiones de ingeniería</h2></div><div class="decision-grid"><article><h3>Completamente en el navegador</h3><p>JavaScript ejecuta los algoritmos sin un backend, facilitando el acceso y la experimentación inmediata.</p></article><article><h3>Comparación visual</h3><p>Plotly muestra superficies 3D, poblaciones y curvas de convergencia para AG, PSO y ED.</p></article><article><h3>Parámetros ajustables</h3><p>Los controles permiten ajustar hiperparámetros y experimentar con funciones con interfaz en portugués e inglés.</p></article></div></section>
+<section class="case-row case-limits"><div class="case-row-head"><span class="case-number" aria-hidden="true">04</span><h2>Límites del proyecto</h2></div><p>Herramienta de exploración didáctica. Los resultados dependen de la función, parámetros y aleatoriedad; una ejecución aislada no demuestra la superioridad de un algoritmo.</p></section>
+<section class="case-row case-evidence"><div class="case-row-head"><span class="case-number" aria-hidden="true">05</span><h2>Explore las evidencias</h2></div><div><p>La demostración y el código público permiten reproducir experimentos. El README documenta los operadores de cada algoritmo y las opciones de la interfaz.</p><div class="case-actions"><a class="text-link" href="https://github.com/joaosnet/evolutionary-optimization-viz-ag-pso#readme" target="_blank" rel="noopener noreferrer" data-track="case-readme">README ↗</a><a class="text-link" href="https://github.com/joaosnet/evolutionary-optimization-viz-ag-pso/commits" target="_blank" rel="noopener noreferrer" data-track="case-history">Historial de contribuciones ↗</a></div></div></section>
+<div class="case-takeaway"><p>Conectar fundamentos matemáticos con una interfaz interactiva que invita a la experimentación.</p><a class="button primary" href="/es/?project=evolutionary-lab#contact" data-track="case-contact">Conversar sobre este proyecto ↗</a></div></article>
 </main>
   <footer class="site-footer" data-section="footer">
     <div class="container language-panel notranslate" translate="no">

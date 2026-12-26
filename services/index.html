@@ -56,9 +56,9 @@
       <a class="brand" href="/" data-track="brand"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>João Natividade<span class="brand-dot">.</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu" title="Menu" data-track="menu" hidden><span class="menu-text">Menu</span><span class="menu-icon" aria-hidden="true">☰</span></button>
       <nav id="main-nav" aria-label="Menu">
+        <a href="/#projects" data-track="nav-projects">Projetos</a>
         <a href="/#services" data-track="nav-services">Atuação</a>
         <a href="/#process" data-track="nav-process">Processo</a>
-        <a href="/#projects" data-track="nav-projects">Projetos</a>
         <a href="/#published" data-track="nav-lab">Laboratório<span class="nav-dot" aria-hidden="true"></span></a>
         <a href="/#education" data-track="nav-about">Sobre</a>
         <a href="/#contact" data-track="nav-contact">Contato</a>
@@ -66,8 +66,8 @@
       <div class="header-tools">
         <div class="lang-switch-group" role="group" aria-label="Alternar idioma">
           
-          <a class="language-switch" href="/en/services/" hreflang="en" lang="en" aria-label="Read in English" data-track="language">EN <span aria-hidden="true">↗</span></a>
-          <a class="language-switch-alt" href="/es/services/" hreflang="es" lang="es" aria-label="Leer en español" data-track="language-secondary">ES <span aria-hidden="true">↗</span></a>
+          <a class="language-switch" href="/en/services/" hreflang="en" lang="en" aria-label="EN: Read in English" data-track="language">EN <span aria-hidden="true">↗</span></a>
+          <a class="language-switch-alt" href="/es/services/" hreflang="es" lang="es" aria-label="ES: Leer en español" data-track="language-secondary">ES <span aria-hidden="true">↗</span></a>
           
         </div>
         <button class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro" data-track="theme" hidden><span aria-hidden="true">◐</span></button>
@@ -110,12 +110,23 @@
     </div>
   </header>
   <main id="main-content" tabindex="-1">
-<section class="section services-section rates-page" data-section="services">
+<section class="section rates-page" data-section="services">
   <div class="container">
     <a class="back-link" href="/" data-track="page">← Voltar ao início</a>
-    <p class="eyebrow">TRABALHO SOB DEMANDA</p>
-    <h1>Modelos de contratação &amp; valores de referência</h1>
-    <p class="section-intro">Valores de referência para trabalho sob demanda, com custos previsíveis e entregáveis claros.</p>
+    <div class="rates-head">
+      <div>
+        <p class="eyebrow">TRABALHO SOB DEMANDA</p>
+        <h1>Modelos de contratação &amp; valores de referência</h1>
+        <p class="section-intro">Valores de referência para trabalho sob demanda, com custos previsíveis e entregáveis claros.</p>
+      </div>
+      
+      <div class="rates-talk">
+        <a class="button primary" href="https://cal.com/joao-neto-xqw0df/15min" target="_blank" rel="noopener noreferrer" data-track="contact-schedule">Agendar conversa de 15 min <span aria-hidden="true">↗</span></a>
+        <p class="schedule-note">Alinhamento técnico rápido via Cal.com</p>
+        <p class="schedule-note">Fuso UTC-3 (Belém/PA) · Sobreposição com horário comercial dos EUA (EST) e Europa (CET) · Inglês avançado</p>
+      </div>
+      
+    </div>
     <div class="pricing-grid">
       
       <div class="pricing-card" data-model="fixed">
@@ -123,9 +134,9 @@
           <h2>Projeto Fechado</h2>
           <p class="pricing-subtitle">Escopo e entregáveis pré-definidos</p>
         </div>
-        <div class="pricing-rate">A partir de R$ 3.500</div>
+        <p class="pricing-rate">A partir de R$ 3.500</p>
         <p class="pricing-note">Ideal para MVPs, APIs completas, servidores MCP ou automações com escopo delimitado e prazo fixo.</p>
-        <a class="button outline pricing-cta" href="/#contact" data-track="pricing-cta-fixed">Vamos conversar <span aria-hidden="true">→</span></a>
+        <a class="button secondary pricing-cta" href="/#contact" data-track="pricing-cta-fixed">Vamos conversar <span aria-hidden="true">→</span></a>
       </div>
       
       <div class="pricing-card" data-model="hourly">
@@ -133,9 +144,9 @@
           <h2>Hora Técnica / Consultoria</h2>
           <p class="pricing-subtitle">Sob demanda e flexível</p>
         </div>
-        <div class="pricing-rate">R$ 120 / hora</div>
+        <p class="pricing-rate">R$ 120 / hora</p>
         <p class="pricing-note">Diagnóstico de bugs, otimização de performance, consultoria de arquitetura ou saneamento de infraestrutura.</p>
-        <a class="button outline pricing-cta" href="/#contact" data-track="pricing-cta-hourly">Vamos conversar <span aria-hidden="true">→</span></a>
+        <a class="button secondary pricing-cta" href="/#contact" data-track="pricing-cta-hourly">Vamos conversar <span aria-hidden="true">→</span></a>
       </div>
       
       <div class="pricing-card" data-model="retainer">
@@ -143,13 +154,44 @@
           <h2>Contrato Mensal / Remoto</h2>
           <p class="pricing-subtitle">Dedicação contínua para sua equipe</p>
         </div>
-        <div class="pricing-rate">A partir de R$ 10.000 / mês</div>
+        <p class="pricing-rate">A partir de R$ 10.000 / mês</p>
         <p class="pricing-note">Atuação dedicada em engenharia backend, automações e sistemas com integração direta ao seu time (Full-time / Contract).</p>
-        <a class="button outline pricing-cta" href="/#contact" data-track="pricing-cta-retainer">Vamos conversar <span aria-hidden="true">→</span></a>
+        <a class="button secondary pricing-cta" href="/#contact" data-track="pricing-cta-retainer">Vamos conversar <span aria-hidden="true">→</span></a>
       </div>
       
     </div>
     <p class="rates-note">Minha prioridade é uma posição em um time. Projetos sob demanda continuam possíveis quando o escopo cabe.</p>
+
+    <section class="rates-block">
+      <h2>Construído em ciclos curtos e verificáveis.</h2>
+      <ol class="rates-steps">
+        
+        <li><span class="case-number" aria-hidden="true">01</span><h3>Especificação e modelagem</h3><p>Transformar o problema em escopo escrito, com limites e riscos explícitos.</p></li>
+        
+        <li><span class="case-number" aria-hidden="true">02</span><h3>Arquitetura de baixo nível</h3><p>Definir dados, interfaces e falhas antes de escrever a lógica de negócio.</p></li>
+        
+        <li><span class="case-number" aria-hidden="true">03</span><h3>Prototipagem incremental</h3><p>Entregas pequenas e funcionando, num ambiente que o time consegue abrir.</p></li>
+        
+        <li><span class="case-number" aria-hidden="true">04</span><h3>Auditoria e entrega</h3><p>Revisar segurança, desempenho e acessibilidade e passar o sistema adiante.</p></li>
+        
+      </ol>
+    </section>
+
+    <section class="rates-block">
+      <h2>Projetos em destaque</h2>
+      
+<ul class="proof-strip">
+  
+  
+  <li><a href="/projects/aethersense/"><img src="/assets/project-images/posters/joaosnet_aethersense_aethersense_showcase.0e254411f3.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"><span class="proof-text"><span class="proof-name">AetherSense</span><span class="proof-result"><strong>0,68 m</strong> Acurácia de localização validada em fusão multi-nó C5+WROOM</span></span></a></li>
+  
+  <li><a href="/projects/dmovel/"><img src="/assets/project-images/posters/LAPSHub_dmovel_web_app_banner.bc22939403.webp" alt="" loading="lazy" decoding="async" width="1040" height="580"><span class="proof-text"><span class="proof-name">DMóvel</span><span class="proof-result"><strong>10,0</strong> Avaliação oficial da supervisão com conceito Excelente em todos os quesitos</span></span></a></li>
+  
+  <li><a href="/projects/varedura/"><img src="/assets/project-images/posters/joaosnet_Varedura_demo.2f8ab5014e.webp" alt="" loading="lazy" decoding="async" width="1040" height="558"><span class="proof-text"><span class="proof-name">Varedura</span><span class="proof-result"><strong>100% Async</strong> Arquitetura concorrente de alta vazão para checagens de rede</span></span></a></li>
+  
+</ul>
+
+    </section>
   </div>
 </section>
 </main>

@@ -56,9 +56,9 @@
       <a class="brand" href="/" data-track="brand"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>João Natividade<span class="brand-dot">.</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu" title="Menu" data-track="menu" hidden><span class="menu-text">Menu</span><span class="menu-icon" aria-hidden="true">☰</span></button>
       <nav id="main-nav" aria-label="Menu">
+        <a href="/#projects" data-track="nav-projects">Projetos</a>
         <a href="/#services" data-track="nav-services">Atuação</a>
         <a href="/#process" data-track="nav-process">Processo</a>
-        <a href="/#projects" data-track="nav-projects">Projetos</a>
         <a href="/#published" data-track="nav-lab">Laboratório<span class="nav-dot" aria-hidden="true"></span></a>
         <a href="/#education" data-track="nav-about">Sobre</a>
         <a href="/#contact" data-track="nav-contact">Contato</a>
@@ -66,8 +66,8 @@
       <div class="header-tools">
         <div class="lang-switch-group" role="group" aria-label="Alternar idioma">
           
-          <a class="language-switch" href="/en/projects/interactive-signals/" hreflang="en" lang="en" aria-label="Read in English" data-track="language">EN <span aria-hidden="true">↗</span></a>
-          <a class="language-switch-alt" href="/es/projects/interactive-signals/" hreflang="es" lang="es" aria-label="Leer en español" data-track="language-secondary">ES <span aria-hidden="true">↗</span></a>
+          <a class="language-switch" href="/en/projects/interactive-signals/" hreflang="en" lang="en" aria-label="EN: Read in English" data-track="language">EN <span aria-hidden="true">↗</span></a>
+          <a class="language-switch-alt" href="/es/projects/interactive-signals/" hreflang="es" lang="es" aria-label="ES: Leer en español" data-track="language-secondary">ES <span aria-hidden="true">↗</span></a>
           
         </div>
         <button class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro" data-track="theme" hidden><span aria-hidden="true">◐</span></button>
@@ -111,6 +111,7 @@
   </header>
   <main id="main-content" tabindex="-1">
 <article class="case-page container" data-section="case" data-project="interactive-signals"><a class="back-link" href="/#projects" data-track="case-back">← Voltar aos projetos</a><div class="case-hero"><div><p class="eyebrow">Processamento de Sinais · Web</p><p class="case-name">Interactive Signals &amp; Systems</p><h1>Convolução contínua e séries de Fourier em 3D no navegador.</h1><p class="case-summary">Laboratório interativo para estudar convolução e Fourier em 3D a 120 FPS. Usa Canvas 2D nativo e projeção de câmera com Three.js, sem bibliotecas prontas de gráficos.</p><p class="case-status"><span class="tiny-dot" aria-hidden="true"></span>Aplicação web pública</p><ul class="tags"><li>Canvas 2D</li><li>Three.js</li><li>JavaScript</li><li>Processamento de Sinais</li><li>120 FPS</li></ul><div class="case-actions"><a class="button primary" href="https://github.com/joaosnet/interactive-signals-and-systems" target="_blank" rel="noopener noreferrer" data-track="case-code">Código no GitHub ↗</a><a class="button secondary" href="https://joaosnet.github.io/interactive-signals-and-systems/" target="_blank" rel="noopener noreferrer" data-track="case-demo">Abrir demonstração ↗</a></div></div>
+
 <div class="project-visual visual-signal" aria-hidden="true">
   <img class="project-card-image" src="/assets/project-images/joaosnet_interactive-signals-and-systems_og-banner.svg?v=a87a8448" alt="" loading="lazy" decoding="async" width="600" height="338">
   <span class="visual-index">05 / Interactive Signals &amp; Systems</span>
@@ -121,29 +122,26 @@
 </div>
 </div>
 
-<section class="case-outcomes">
+<section class="case-outcomes" aria-label="Resultados mensuráveis">
   <p class="eyebrow">Resultados mensuráveis</p>
-  <div class="outcomes-grid">
+  <dl class="outcomes-grid">
     
-    <div class="outcome-card">
-      <span class="outcome-value">120 FPS</span>
-      <span class="outcome-label">Renderização contínua em Canvas 2D sem bibliotecas pesadas de terceiros</span>
-    </div>
+    <div class="outcome-card"><dt class="outcome-value">120 FPS</dt><dd class="outcome-label">Renderização contínua em Canvas 2D sem bibliotecas pesadas de terceiros</dd></div>
     
-    <div class="outcome-card">
-      <span class="outcome-value">3D Realtime</span>
-      <span class="outcome-label">Projeção geométrica de câmera com Three.js em tempo real</span>
-    </div>
+    <div class="outcome-card"><dt class="outcome-value">3D Realtime</dt><dd class="outcome-label">Projeção geométrica de câmera com Three.js em tempo real</dd></div>
     
-    <div class="outcome-card">
-      <span class="outcome-value">100% Web</span>
-      <span class="outcome-label">Simulação didática de convolução e Fourier acessível em qualquer dispositivo</span>
-    </div>
+    <div class="outcome-card"><dt class="outcome-value">100% Web</dt><dd class="outcome-label">Simulação didática de convolução e Fourier acessível em qualquer dispositivo</dd></div>
     
-  </div>
+  </dl>
 </section>
 
-<div class="case-details"><section><p class="eyebrow">01 / O problema</p><h2>O problema</h2><p>Explicar visualmente o cálculo da integral de convolução e a decomposição de Fourier sem depender de software proprietário ou instalações locais.</p></section><section><p class="eyebrow">02 / Contexto &amp; participação</p><h2>Contexto &amp; participação</h2><p>Autor do projeto. Desenvolvido para rodar direto no GitHub Pages sem dependências de servidor.</p></section></div><section class="case-decisions"><p class="eyebrow">03 / Escolhas de engenharia</p><h2>Escolhas de engenharia</h2><div class="decision-grid"><article><span class="decision-number">01</span><h3>Canvas 2D com projeção 3D</h3><p>Pipeline próprio a 120 FPS usando projeção geométrica da câmera do Three.js direto no Canvas 2D, evitando o peso de frameworks de plotagem.</p></article><article><span class="decision-number">02</span><h3>Cálculo de suporte e regimes</h3><p>Algoritmo que calcula o intervalo de suporte dos sinais e deduz os limites exatos de integração em cada etapa.</p></article><article><span class="decision-number">03</span><h3>Casos clássicos de livros-texto</h3><p>Exemplos analíticos baseados nas referências de Oppenheim e Lathi, com visualização passo a passo.</p></article></div></section><section class="case-limits"><h2>Limites do projeto</h2><p>O processamento roda no navegador do cliente; taxas de 120 FPS exigem suporte de aceleração de hardware do dispositivo.</p></section><section class="case-evidence"><h2>Explore as evidências</h2><p>Código aberto e demonstração funcional no GitHub Pages com suporte aos idiomas português e inglês.</p><div class="case-actions"><a class="text-link" href="https://github.com/joaosnet/interactive-signals-and-systems#readme" target="_blank" rel="noopener noreferrer" data-track="case-readme">README ↗</a><a class="text-link" href="https://github.com/joaosnet/interactive-signals-and-systems/commits" target="_blank" rel="noopener noreferrer" data-track="case-history">Histórico de contribuições ↗</a></div></section><div class="case-takeaway"><p>Construção de interface matemática rápida direto nas APIs nativas do navegador.</p><a class="button primary" href="/?project=interactive-signals#contact" data-track="case-contact">Conversar sobre este projeto ↗</a></div></article>
+
+<section class="case-row"><div class="case-row-head"><span class="case-number" aria-hidden="true">01</span><h2>O problema</h2></div><p class="case-lead">Explicar visualmente o cálculo da integral de convolução e a decomposição de Fourier sem depender de software proprietário ou instalações locais.</p></section>
+<section class="case-row"><div class="case-row-head"><span class="case-number" aria-hidden="true">02</span><h2>Contexto &amp; participação</h2></div><p>Autor do projeto. Desenvolvido para rodar direto no GitHub Pages sem dependências de servidor.</p></section>
+<section class="case-row"><div class="case-row-head"><span class="case-number" aria-hidden="true">03</span><h2>Escolhas de engenharia</h2></div><div class="decision-grid"><article><h3>Canvas 2D com projeção 3D</h3><p>Pipeline próprio a 120 FPS usando projeção geométrica da câmera do Three.js direto no Canvas 2D, evitando o peso de frameworks de plotagem.</p></article><article><h3>Cálculo de suporte e regimes</h3><p>Algoritmo que calcula o intervalo de suporte dos sinais e deduz os limites exatos de integração em cada etapa.</p></article><article><h3>Casos clássicos de livros-texto</h3><p>Exemplos analíticos baseados nas referências de Oppenheim e Lathi, com visualização passo a passo.</p></article></div></section>
+<section class="case-row case-limits"><div class="case-row-head"><span class="case-number" aria-hidden="true">04</span><h2>Limites do projeto</h2></div><p>O processamento roda no navegador do cliente; taxas de 120 FPS exigem suporte de aceleração de hardware do dispositivo.</p></section>
+<section class="case-row case-evidence"><div class="case-row-head"><span class="case-number" aria-hidden="true">05</span><h2>Explore as evidências</h2></div><div><p>Código aberto e demonstração funcional no GitHub Pages com suporte aos idiomas português e inglês.</p><div class="case-actions"><a class="text-link" href="https://github.com/joaosnet/interactive-signals-and-systems#readme" target="_blank" rel="noopener noreferrer" data-track="case-readme">README ↗</a><a class="text-link" href="https://github.com/joaosnet/interactive-signals-and-systems/commits" target="_blank" rel="noopener noreferrer" data-track="case-history">Histórico de contribuições ↗</a></div></div></section>
+<div class="case-takeaway"><p>Construção de interface matemática rápida direto nas APIs nativas do navegador.</p><a class="button primary" href="/?project=interactive-signals#contact" data-track="case-contact">Conversar sobre este projeto ↗</a></div></article>
 </main>
   <footer class="site-footer" data-section="footer">
     <div class="container language-panel notranslate" translate="no">

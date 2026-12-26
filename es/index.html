@@ -56,9 +56,9 @@
       <a class="brand" href="/es/" data-track="brand"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>João Natividade<span class="brand-dot">.</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menú" title="Menú" data-track="menu" hidden><span class="menu-text">Menú</span><span class="menu-icon" aria-hidden="true">☰</span></button>
       <nav id="main-nav" aria-label="Menú">
+        <a href="/es/#projects" data-track="nav-projects">Proyectos</a>
         <a href="/es/#services" data-track="nav-services">Cómo trabajo</a>
         <a href="/es/#process" data-track="nav-process">Proceso</a>
-        <a href="/es/#projects" data-track="nav-projects">Proyectos</a>
         <a href="/es/#published" data-track="nav-lab">Laboratorio<span class="nav-dot" aria-hidden="true"></span></a>
         <a href="/es/#education" data-track="nav-about">Sobre mí</a>
         <a href="/es/#contact" data-track="nav-contact">Contacto</a>
@@ -66,8 +66,8 @@
       <div class="header-tools">
         <div class="lang-switch-group" role="group" aria-label="Cambiar idioma">
           
-          <a class="language-switch" href="/" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português" data-track="language">PT <span aria-hidden="true">↗</span></a>
-          <a class="language-switch-alt" href="/en/" hreflang="en" lang="en" aria-label="Read in English" data-track="language-secondary">EN <span aria-hidden="true">↗</span></a>
+          <a class="language-switch" href="/" hreflang="pt-BR" lang="pt-BR" aria-label="PT: Ler em português" data-track="language">PT <span aria-hidden="true">↗</span></a>
+          <a class="language-switch-alt" href="/en/" hreflang="en" lang="en" aria-label="EN: Read in English" data-track="language-secondary">EN <span aria-hidden="true">↗</span></a>
           
         </div>
         <button class="theme-toggle" type="button" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema claro/oscuro" data-track="theme" hidden><span aria-hidden="true">◐</span></button>
@@ -118,13 +118,14 @@
       <p class="hero-intro">Soy João Natividade, ingeniero de soluciones de IA y estudiante de último año de Ingeniería de Computación en la UFPA. Entiendo el problema con quienes usan el sistema, construyo la solución con la tecnología que el problema pide (Python, PHP, Rust o Dart) y la pongo en producción: APIs, integraciones de IA vía MCP y nube AWS.</p>
       <div class="hero-actions">
         <a class="button primary" href="#contact" data-track="hero-contact">Hablemos <span aria-hidden="true">↗</span></a>
-        
-        <a class="button secondary" href="https://cal.com/joao-neto-xqw0df/15min" target="_blank" rel="noopener noreferrer" data-track="hero-schedule">Agendar llamada de 15 min <span aria-hidden="true">↗</span></a>
-        
-        <a class="button secondary" href="#projects" data-track="hero-projects">Explorar proyectos <span aria-hidden="true">↓</span></a>
-        <a class="button outline" href="/docs/cv-joao-natividade-es.pdf" download data-track="cv-download">Descargar currículum <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="/docs/cv-joao-natividade-es.pdf" download data-track="cv-download">Descargar currículum <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="hero-client"><a href="/es/services/">¿Tiene un proyecto? Vea servicios y tarifas <span aria-hidden="true">→</span></a></p>
+      
+      <div class="hero-paths">
+        <a href="#projects" data-track="hero-projects">Explorar proyectos <span aria-hidden="true">↓</span></a>
+        <a href="https://cal.com/joao-neto-xqw0df/15min" target="_blank" rel="noopener noreferrer" data-track="hero-schedule">Agendar llamada de 15 min <span aria-hidden="true">↗</span></a>
+        <p class="hero-client"><a href="/es/services/">¿Tiene un proyecto? Vea servicios y tarifas <span aria-hidden="true">→</span></a></p>
+      </div>
       <div class="hero-links">
         <span>Implementación · Integraciones de IA (MCP) · Nube AWS</span>
         <a href="https://www.linkedin.com/in/joaonativi/" target="_blank" rel="noopener noreferrer" data-track="linkedin">LinkedIn ↗</a>
@@ -150,188 +151,28 @@
       <div class="hero-art-caption"><span class="tiny-dot" aria-hidden="true"></span><span>DISPOSITIVOS → DATOS → EXPERIENCIAS</span><span class="art-coordinate" aria-hidden="true">01°27′ S / 48°30′ W</span></div>
     </div>
     
-    
     <div class="hero-proof">
       <p class="hero-proof-label">Proyectos destacados</p>
-      <ul>
-        
-        <li><a href="/es/projects/aethersense/"><img src="/assets/project-images/posters/joaosnet_aethersense_aethersense_showcase.0e254411f3.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"><span class="hero-proof-name">AetherSense</span><span class="hero-proof-tags">Rust · ESP32</span></a></li>
-        
-        <li><a href="/es/projects/dmovel/"><img src="/assets/project-images/posters/LAPSHub_dmovel_web_app_banner.bc22939403.webp" alt="" loading="lazy" decoding="async" width="1040" height="580"><span class="hero-proof-name">DMóvel</span><span class="hero-proof-tags">Flutter · Dart</span></a></li>
-        
-        <li><a href="/es/projects/varedura/"><img src="/assets/project-images/posters/joaosnet_Varedura_demo.2f8ab5014e.webp" alt="" loading="lazy" decoding="async" width="1040" height="558"><span class="hero-proof-name">Varedura</span><span class="hero-proof-tags">Python · AsyncIO</span></a></li>
-        
-      </ul>
-    </div>
-  </div>
-  <div class="container hero-bottom"><p>Ingeniería cerca de quienes la usan. Código abierto.</p><a href="#services" class="scroll-link" aria-label="Cómo trabajo" data-track="hero-scroll">↓</a><span>UFPA / COMPUTING</span></div>
-</section>
+      
+<ul class="proof-strip">
+  
+  
+  <li><a href="/es/projects/aethersense/"><img src="/assets/project-images/posters/joaosnet_aethersense_aethersense_showcase.0e254411f3.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"><span class="proof-text"><span class="proof-name">AetherSense</span><span class="proof-result"><strong>0,68 m</strong> Precisión de localización validada en fusión multi-nodo C5+WROOM</span></span></a></li>
+  
+  <li><a href="/es/projects/dmovel/"><img src="/assets/project-images/posters/LAPSHub_dmovel_web_app_banner.bc22939403.webp" alt="" loading="lazy" decoding="async" width="1040" height="580"><span class="proof-text"><span class="proof-name">DMóvel</span><span class="proof-result"><strong>10,0</strong> Evaluación oficial de supervisión con calificación Excelente en todos los criterios</span></span></a></li>
+  
+  <li><a href="/es/projects/varedura/"><img src="/assets/project-images/posters/joaosnet_Varedura_demo.2f8ab5014e.webp" alt="" loading="lazy" decoding="async" width="1040" height="558"><span class="proof-text"><span class="proof-name">Varedura</span><span class="proof-result"><strong>100% Async</strong> Motor asíncrono de alto rendimiento para escaneo de redes</span></span></a></li>
+  
+</ul>
 
-<section class="section services-section" id="services" data-section="services">
-  <div class="container">
-    <div class="section-heading" data-reveal>
-      <div><p class="eyebrow"><span class="fig-label" aria-hidden="true">fig. 01 · kernel</span>01 / CÓMO TRABAJO</p><h2>Del diagnóstico a producción, cerca de quienes lo usan.</h2></div>
-      <p class="section-intro">Tres áreas en las que ya he entregado. Abra una tarjeta para ver qué sale de cada una.</p>
-    </div>
-    <div class="services-grid">
-      
-      <article class="service-card" data-service="apis" data-reveal>
-        <div class="service-header">
-          <span class="service-badge" aria-hidden="true">{&nbsp;}</span>
-          <h3>Integración e implementación en producción</h3>
-        </div>
-        <p class="service-description">Llevo APIs y servicios del prototipo al entorno real: backend asíncrono en Python (FastAPI), nube AWS y base de datos relacional.</p>
-        <details class="disclosure service-details">
-          <summary>Ver qué entrego</summary>
-          <ul class="service-deliverables disclosure-body">
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> APIs documentadas (OpenAPI) listas para integrarse con otros sistemas</li>
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Contenerización Docker y pipeline de despliegue en la nube</li>
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Diagnóstico de fallos en producción: rendimiento y memory leaks</li>
-            
-          </ul>
-        </details>
-        <div class="service-footer">
-          <a class="service-proof-link" href="#projects" data-track="service-proof-apis">Ver proyectos relacionados <span aria-hidden="true">↓</span></a>
-        </div>
-      </article>
-      
-      <article class="service-card" data-service="automation" data-reveal>
-        <div class="service-header">
-          <span class="service-badge" aria-hidden="true">&gt;_</span>
-          <h3>Automatización con IA y servidores MCP</h3>
-        </div>
-        <p class="service-description">Conecto asistentes de IA con sistemas y datos reales mediante Model Context Protocol (MCP), con herramientas de línea de comandos reproducibles.</p>
-        <details class="disclosure service-details">
-          <summary>Ver qué entrego</summary>
-          <ul class="service-deliverables disclosure-body">
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Servidores MCP a medida para Claude, Gemini e IDEs</li>
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Herramientas CLI asíncronas y reproducibles en Python</li>
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Automatización de escaneo y auditoría de superficie de ataque</li>
-            
-          </ul>
-        </details>
-        <div class="service-footer">
-          <a class="service-proof-link" href="#projects" data-track="service-proof-automation">Ver automatizaciones <span aria-hidden="true">↓</span></a>
-        </div>
-      </article>
-      
-      <article class="service-card" data-service="iot" data-reveal>
-        <div class="service-header">
-          <span class="service-badge" aria-hidden="true">∿</span>
-          <h3>Datos, telemetría y diagnóstico</h3>
-        </div>
-        <p class="service-description">Convierto señales de dispositivos y datos del sistema en paneles que alguien puede leer para decidir.</p>
-        <details class="disclosure service-details">
-          <summary>Ver qué entrego</summary>
-          <ul class="service-deliverables disclosure-body">
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Paneles analíticos en Dash (Python)</li>
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Telemetría en tiempo real de dispositivos ESP32 (Wi-Fi/MQTT)</li>
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Procesamiento de señales e inferencia neuronal embebida (ONNX)</li>
-            
-          </ul>
-        </details>
-        <div class="service-footer">
-          <a class="service-proof-link" href="#projects" data-track="service-proof-iot">Ver sistemas <span aria-hidden="true">↓</span></a>
-        </div>
-      </article>
-      
     </div>
   </div>
-</section>
-
-<section class="section process-section" id="process" data-section="process">
-  <div class="container">
-    <div class="section-heading" data-reveal><div><p class="eyebrow"><span class="fig-label" aria-hidden="true">fig. 02 · bus</span>Método</p><h2>Construido en ciclos cortos y verificables.</h2></div><p class="section-intro">Cada ciclo termina con algo que se puede abrir, probar y aprobar antes de que empiece el siguiente.</p></div>
-    <ol class="cycle-grid" data-reveal>
-      
-      <li class="cycle">
-        <details class="cycle-details" data-cycle="spec">
-          <summary data-track="process-spec">
-            <span class="cycle-index">Ciclo 01</span>
-            <span class="cycle-title">Especificación y modelado</span>
-            <span class="cycle-summary">Convertir el problema en un alcance escrito, con límites y riesgos explícitos.</span>
-            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
-          </summary>
-          <div class="cycle-body">
-            <p class="cycle-label">Entregables</p>
-            <ul class="cycle-deliverables">
-              <li>Alcance con criterios de aceptación por funcionalidad</li><li>Diagrama de arquitectura y contratos de API (OpenAPI)</li><li>Lista de riesgos, dependencias y lo que queda fuera</li>
-            </ul>
-            <p class="cycle-acceptance"><span class="cycle-label">Criterio de aceptación</span>El alcance escrito lo aprueba quien lo pidió antes de cualquier línea de código.</p>
-          </div>
-        </details>
-      </li>
-      
-      <li class="cycle">
-        <details class="cycle-details" data-cycle="design">
-          <summary data-track="process-design">
-            <span class="cycle-index">Ciclo 02</span>
-            <span class="cycle-title">Arquitectura de bajo nivel</span>
-            <span class="cycle-summary">Definir datos, interfaces y fallos antes de escribir la lógica de negocio.</span>
-            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
-          </summary>
-          <div class="cycle-body">
-            <p class="cycle-label">Entregables</p>
-            <ul class="cycle-deliverables">
-              <li>Esquema de datos y plan de migraciones</li><li>Interfaces entre dispositivo, backend e interfaz</li><li>Plan de logs, métricas y alertas</li>
-            </ul>
-            <p class="cycle-acceptance"><span class="cycle-label">Criterio de aceptación</span>Cada interfaz tiene casos de fallo documentados y revisados.</p>
-          </div>
-        </details>
-      </li>
-      
-      <li class="cycle">
-        <details class="cycle-details" data-cycle="build">
-          <summary data-track="process-build">
-            <span class="cycle-index">Ciclo 03</span>
-            <span class="cycle-title">Prototipado incremental</span>
-            <span class="cycle-summary">Entregas pequeñas y funcionando, en un entorno que el equipo puede abrir.</span>
-            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
-          </summary>
-          <div class="cycle-body">
-            <p class="cycle-label">Entregables</p>
-            <ul class="cycle-deliverables">
-              <li>Entregas semanales en entorno de pruebas</li><li>Entorno reproducible con Docker Compose</li><li>Integración continua con pruebas automatizadas</li>
-            </ul>
-            <p class="cycle-acceptance"><span class="cycle-label">Criterio de aceptación</span>Cada entrega pasa el CI y funciona en el entorno de pruebas.</p>
-          </div>
-        </details>
-      </li>
-      
-      <li class="cycle">
-        <details class="cycle-details" data-cycle="audit">
-          <summary data-track="process-audit">
-            <span class="cycle-index">Ciclo 04</span>
-            <span class="cycle-title">Auditoría y entrega</span>
-            <span class="cycle-summary">Revisar seguridad, rendimiento y accesibilidad, y transferir el sistema.</span>
-            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
-          </summary>
-          <div class="cycle-body">
-            <p class="cycle-label">Entregables</p>
-            <ul class="cycle-deliverables">
-              <li>Auditoría de dependencias, secretos y permisos</li><li>Medición de rendimiento y accesibilidad con informe</li><li>Documentación de operación y sesión de traspaso</li>
-            </ul>
-            <p class="cycle-acceptance"><span class="cycle-label">Criterio de aceptación</span>Checklist de aceptación final firmado con el informe adjunto.</p>
-          </div>
-        </details>
-      </li>
-      
-    </ol>
-  </div>
+  <div class="container hero-bottom"><p>Ingeniería cerca de quienes la usan. Código abierto.</p><a href="#projects" class="scroll-link" aria-label="Proyectos" data-track="hero-scroll">↓</a><span>UFPA / COMPUTING</span></div>
 </section>
 
 <section class="section projects-section" id="projects" data-section="projects">
   <div class="container">
-    <div class="section-heading" data-reveal><div><p class="eyebrow"><span class="fig-label" aria-hidden="true">fig. 03 · silicon</span>02 / TRABAJOS SELECCIONADOS</p><h2>Ideas en funcionamiento.</h2></div><p class="section-intro">Proyectos de código abierto con métricas auditables y enfoque en producción. Explore el contexto, las decisiones de arquitectura y los resultados medidos.</p></div>
+    <div class="section-heading" data-reveal><div><p class="eyebrow"><span>01 / TRABAJOS SELECCIONADOS</span><span class="fig-label" aria-hidden="true">fig. 01 · silicon</span></p><h2>Ideas en funcionamiento.</h2></div><p class="section-intro">Proyectos de código abierto con métricas auditables y enfoque en producción. Explore el contexto, las decisiones de arquitectura y los resultados medidos.</p></div>
     
     
     <div class="stream" data-stream>
@@ -483,7 +324,7 @@
     <div class="project-grid"><article class="project-card" data-skills="backend devices data" data-project="aethersense">
       <a class="visual-link" href="/es/projects/aethersense/" tabindex="-1" aria-hidden="true" data-track="project-visual">
 <div class="project-visual visual-signal" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_aethersense_aethersense_showcase.0e254411f3.webp" data-anim="/assets/project-images/joaosnet_aethersense_aethersense_showcase.gif?v=d4f5525e" alt="" loading="lazy" decoding="async" width="1024" height="640">
+  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_aethersense_aethersense_showcase.0e254411f3.webp" alt="" loading="lazy" decoding="async" width="1024" height="640">
   
   <span class="visual-index">01 / AetherSense</span>
   <div class="signal-orbits"><span></span><span></span><span></span><div class="signal-core">a<span>~</span></div></div>
@@ -509,7 +350,7 @@
     </article><article class="project-card" data-skills="backend devices" data-project="varedura">
       <a class="visual-link" href="/es/projects/varedura/" tabindex="-1" aria-hidden="true" data-track="project-visual">
 <div class="project-visual visual-code" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_Varedura_demo.2f8ab5014e.webp" data-anim="/assets/project-images/joaosnet_Varedura_demo.gif?v=26175e13" alt="" loading="lazy" decoding="async" width="1040" height="558">
+  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_Varedura_demo.2f8ab5014e.webp" alt="" loading="lazy" decoding="async" width="1040" height="558">
   
   <span class="visual-index">03 / Varedura</span>
   <div class="device-window code-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><div class="device-lines code-lines"><i></i><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i></div></div></div>
@@ -522,7 +363,7 @@
     </article><article class="project-card" data-skills="data interfaces" data-project="evolutionary-lab">
       <a class="visual-link" href="/es/projects/evolutionary-lab/" tabindex="-1" aria-hidden="true" data-track="project-visual">
 <div class="project-visual visual-optimization" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_evolutionary-optimization-viz-ag-pso_demo.25e7860efe.webp" data-anim="/assets/project-images/joaosnet_evolutionary-optimization-viz-ag-pso_demo.webp?v=87459248" alt="" loading="lazy" decoding="async" width="800" height="449">
+  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_evolutionary-optimization-viz-ag-pso_demo.25e7860efe.webp" alt="" loading="lazy" decoding="async" width="800" height="449">
   
   <span class="visual-index">04 / Evolutionary Lab</span>
   <div class="contour-map"><div class="contour c1"></div><div class="contour c2"></div><div class="contour c3"></div><div class="contour c4"></div><div class="contour c5"></div><span class="point p1"></span><span class="point p2"></span><span class="point p3"></span><span class="point p4"></span><span class="point p5"></span><span class="point p6"></span></div>
@@ -546,7 +387,7 @@
     </article><article class="project-card" data-skills="data interfaces" data-project="cartilha-dash">
       <a class="visual-link" href="https://github.com/joaosnet/cartilha_dash" tabindex="-1" aria-hidden="true" data-track="project-visual" target="_blank" rel="noopener noreferrer">
 <div class="project-visual visual-code" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_cartilha_dash_demo.0069a3e3f0.webp" data-anim="/assets/project-images/joaosnet_cartilha_dash_demo.webp?v=9802db8b" alt="" loading="lazy" decoding="async" width="800" height="395">
+  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_cartilha_dash_demo.0069a3e3f0.webp" alt="" loading="lazy" decoding="async" width="800" height="395">
   
   <span class="visual-index">06 / Cartilha Dash</span>
   <div class="device-window code-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><div class="device-lines code-lines"><i></i><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i></div></div></div>
@@ -572,7 +413,7 @@
     </article><article class="project-card" data-skills="backend" data-project="sigaa-mcp">
       <a class="visual-link" href="https://github.com/joaosnet/sigaa-ufpa-mcp" tabindex="-1" aria-hidden="true" data-track="project-visual" target="_blank" rel="noopener noreferrer">
 <div class="project-visual visual-code" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_sigaa-ufpa-mcp_demo.cbd4e81c7d.webp" data-anim="/assets/project-images/joaosnet_sigaa-ufpa-mcp_demo.gif?v=10d8511a" alt="" loading="lazy" decoding="async" width="1040" height="532">
+  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_sigaa-ufpa-mcp_demo.cbd4e81c7d.webp" alt="" loading="lazy" decoding="async" width="1040" height="532">
   
   <span class="visual-index">08 / SIGAA UFPA MCP</span>
   <div class="device-window code-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><div class="device-lines code-lines"><i></i><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i></div></div></div>
@@ -585,7 +426,7 @@
     </article><article class="project-card" data-skills="backend" data-project="klique-api">
       <a class="visual-link" href="https://github.com/joaosnet/klique-api" tabindex="-1" aria-hidden="true" data-track="project-visual" target="_blank" rel="noopener noreferrer">
 <div class="project-visual visual-code" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_klique-api_demo.d04441cf38.webp" data-anim="/assets/project-images/joaosnet_klique-api_demo.gif?v=656d89e9" alt="" loading="lazy" decoding="async" width="380" height="730">
+  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_klique-api_demo.d04441cf38.webp" alt="" loading="lazy" decoding="async" width="380" height="730">
   
   <span class="visual-index">09 / Klique API</span>
   <div class="device-window code-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><div class="device-lines code-lines"><i></i><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i></div></div></div>
@@ -598,7 +439,7 @@
     </article><article class="project-card" data-skills="data" data-project="federated-learning">
       <a class="visual-link" href="https://github.com/ealexbarros/fl_projects" tabindex="-1" aria-hidden="true" data-track="project-visual" target="_blank" rel="noopener noreferrer">
 <div class="project-visual visual-code" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/posters/ealexbarros_fl_projects_demo.f3b1922bf3.webp" data-anim="/assets/project-images/ealexbarros_fl_projects_demo.gif?v=313bfb38" alt="" loading="lazy" decoding="async" width="1040" height="557">
+  <img class="project-card-image" src="/assets/project-images/posters/ealexbarros_fl_projects_demo.f3b1922bf3.webp" alt="" loading="lazy" decoding="async" width="1040" height="557">
   
   <span class="visual-index">10 / Federated Learning</span>
   <div class="device-window code-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><div class="device-lines code-lines"><i></i><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i></div></div></div>
@@ -614,8 +455,170 @@
   </div>
 </section>
 
+<section class="section services-section" id="services" data-section="services">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <div><p class="eyebrow"><span>02 / CÓMO TRABAJO</span><span class="fig-label" aria-hidden="true">fig. 02 · kernel</span></p><h2>Del diagnóstico a producción, cerca de quienes lo usan.</h2></div>
+      <p class="section-intro">Tres áreas en las que ya he entregado. Abra una tarjeta para ver qué sale de cada una.</p>
+    </div>
+    <div class="services-grid">
+      
+      <article class="service-card" data-service="apis" data-reveal>
+        <div class="service-header">
+          <span class="service-badge" aria-hidden="true">{&nbsp;}</span>
+          <h3>Integración e implementación en producción</h3>
+        </div>
+        <p class="service-description">Llevo APIs y servicios del prototipo al entorno real: backend asíncrono en Python (FastAPI), nube AWS y base de datos relacional.</p>
+        <details class="disclosure service-details">
+          <summary>Ver qué entrego</summary>
+          <ul class="service-deliverables disclosure-body">
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> APIs documentadas (OpenAPI) listas para integrarse con otros sistemas</li>
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Contenerización Docker y pipeline de despliegue en la nube</li>
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Diagnóstico de fallos en producción: rendimiento y memory leaks</li>
+            
+          </ul>
+        </details>
+        <div class="service-footer">
+          <a class="service-proof-link" href="#projects" data-track="service-proof-apis">Ver proyectos relacionados <span aria-hidden="true">↓</span></a>
+        </div>
+      </article>
+      
+      <article class="service-card" data-service="automation" data-reveal>
+        <div class="service-header">
+          <span class="service-badge" aria-hidden="true">&gt;_</span>
+          <h3>Automatización con IA y servidores MCP</h3>
+        </div>
+        <p class="service-description">Conecto asistentes de IA con sistemas y datos reales mediante Model Context Protocol (MCP), con herramientas de línea de comandos reproducibles.</p>
+        <details class="disclosure service-details">
+          <summary>Ver qué entrego</summary>
+          <ul class="service-deliverables disclosure-body">
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Servidores MCP a medida para Claude, Gemini e IDEs</li>
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Herramientas CLI asíncronas y reproducibles en Python</li>
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Automatización de escaneo y auditoría de superficie de ataque</li>
+            
+          </ul>
+        </details>
+        <div class="service-footer">
+          <a class="service-proof-link" href="#projects" data-track="service-proof-automation">Ver automatizaciones <span aria-hidden="true">↓</span></a>
+        </div>
+      </article>
+      
+      <article class="service-card" data-service="iot" data-reveal>
+        <div class="service-header">
+          <span class="service-badge" aria-hidden="true">∿</span>
+          <h3>Datos, telemetría y diagnóstico</h3>
+        </div>
+        <p class="service-description">Convierto señales de dispositivos y datos del sistema en paneles que alguien puede leer para decidir.</p>
+        <details class="disclosure service-details">
+          <summary>Ver qué entrego</summary>
+          <ul class="service-deliverables disclosure-body">
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Paneles analíticos en Dash (Python)</li>
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Telemetría en tiempo real de dispositivos ESP32 (Wi-Fi/MQTT)</li>
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Procesamiento de señales e inferencia neuronal embebida (ONNX)</li>
+            
+          </ul>
+        </details>
+        <div class="service-footer">
+          <a class="service-proof-link" href="#projects" data-track="service-proof-iot">Ver sistemas <span aria-hidden="true">↓</span></a>
+        </div>
+      </article>
+      
+    </div>
+  </div>
+</section>
+
+<section class="section process-section" id="process" data-section="process">
+  <div class="container">
+    <div class="section-heading" data-reveal><div><p class="eyebrow"><span>Método</span><span class="fig-label" aria-hidden="true">fig. 03 · bus</span></p><h2>Construido en ciclos cortos y verificables.</h2></div><p class="section-intro">Cada ciclo termina con algo que se puede abrir, probar y aprobar antes de que empiece el siguiente.</p></div>
+    <ol class="cycle-grid" data-reveal>
+      
+      <li class="cycle">
+        <details class="cycle-details" data-cycle="spec">
+          <summary data-track="process-spec">
+            <span class="cycle-index">Ciclo 01</span>
+            <span class="cycle-title">Especificación y modelado</span>
+            <span class="cycle-summary">Convertir el problema en un alcance escrito, con límites y riesgos explícitos.</span>
+            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
+          </summary>
+          <div class="cycle-body">
+            <p class="cycle-label">Entregables</p>
+            <ul class="cycle-deliverables">
+              <li>Alcance con criterios de aceptación por funcionalidad</li><li>Diagrama de arquitectura y contratos de API (OpenAPI)</li><li>Lista de riesgos, dependencias y lo que queda fuera</li>
+            </ul>
+            <p class="cycle-acceptance"><span class="cycle-label">Criterio de aceptación</span>El alcance escrito lo aprueba quien lo pidió antes de cualquier línea de código.</p>
+          </div>
+        </details>
+      </li>
+      
+      <li class="cycle">
+        <details class="cycle-details" data-cycle="design">
+          <summary data-track="process-design">
+            <span class="cycle-index">Ciclo 02</span>
+            <span class="cycle-title">Arquitectura de bajo nivel</span>
+            <span class="cycle-summary">Definir datos, interfaces y fallos antes de escribir la lógica de negocio.</span>
+            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
+          </summary>
+          <div class="cycle-body">
+            <p class="cycle-label">Entregables</p>
+            <ul class="cycle-deliverables">
+              <li>Esquema de datos y plan de migraciones</li><li>Interfaces entre dispositivo, backend e interfaz</li><li>Plan de logs, métricas y alertas</li>
+            </ul>
+            <p class="cycle-acceptance"><span class="cycle-label">Criterio de aceptación</span>Cada interfaz tiene casos de fallo documentados y revisados.</p>
+          </div>
+        </details>
+      </li>
+      
+      <li class="cycle">
+        <details class="cycle-details" data-cycle="build">
+          <summary data-track="process-build">
+            <span class="cycle-index">Ciclo 03</span>
+            <span class="cycle-title">Prototipado incremental</span>
+            <span class="cycle-summary">Entregas pequeñas y funcionando, en un entorno que el equipo puede abrir.</span>
+            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
+          </summary>
+          <div class="cycle-body">
+            <p class="cycle-label">Entregables</p>
+            <ul class="cycle-deliverables">
+              <li>Entregas semanales en entorno de pruebas</li><li>Entorno reproducible con Docker Compose</li><li>Integración continua con pruebas automatizadas</li>
+            </ul>
+            <p class="cycle-acceptance"><span class="cycle-label">Criterio de aceptación</span>Cada entrega pasa el CI y funciona en el entorno de pruebas.</p>
+          </div>
+        </details>
+      </li>
+      
+      <li class="cycle">
+        <details class="cycle-details" data-cycle="audit">
+          <summary data-track="process-audit">
+            <span class="cycle-index">Ciclo 04</span>
+            <span class="cycle-title">Auditoría y entrega</span>
+            <span class="cycle-summary">Revisar seguridad, rendimiento y accesibilidad, y transferir el sistema.</span>
+            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
+          </summary>
+          <div class="cycle-body">
+            <p class="cycle-label">Entregables</p>
+            <ul class="cycle-deliverables">
+              <li>Auditoría de dependencias, secretos y permisos</li><li>Medición de rendimiento y accesibilidad con informe</li><li>Documentación de operación y sesión de traspaso</li>
+            </ul>
+            <p class="cycle-acceptance"><span class="cycle-label">Criterio de aceptación</span>Checklist de aceptación final firmado con el informe adjunto.</p>
+          </div>
+        </details>
+      </li>
+      
+    </ol>
+  </div>
+</section>
+
 <section class="section lab-section" id="published" data-section="lab">
-  <div class="container"><div class="section-heading" data-reveal><div><p class="eyebrow"><span class="fig-label" aria-hidden="true">fig. 04 · compiler</span>03 / PLAYGROUND</p><h2>Menos presentación. Más experimentación.</h2></div><p class="section-intro">Mueva los controles. Observe el resultado. Así es como me gusta aprender y construir.</p></div>
+  <div class="container"><div class="section-heading" data-reveal><div><p class="eyebrow"><span>03 / PLAYGROUND</span><span class="fig-label" aria-hidden="true">fig. 04 · compiler</span></p><h2>Menos presentación. Más experimentación.</h2></div><p class="section-intro">Mueva los controles. Observe el resultado. Así es como me gusta aprender y construir.</p></div>
   <div class="lab-panel" data-reveal><div class="lab-info"><p class="experiment-label"><span class="tiny-dot" aria-hidden="true"></span>EXPERIMENTO 001</p><h3>Del ruido a la señal</h3><p>Un pequeño experimento de procesamiento: ajuste el ruido y observe cómo una media móvil suaviza una señal sintética.</p><div class="lab-controls" hidden><label for="noise">Ruido<output id="noise-value" for="noise">0.45</output></label><input id="noise" type="range" min="0" max="1" step="0.05" value="0.45" data-track="lab-noise"><label for="smoothing">Ventana del filtro<output id="smoothing-value" for="smoothing">9</output></label><input id="smoothing" type="range" min="1" max="25" step="2" value="9" data-track="lab-smoothing"><button class="text-button lab-reset" type="button" data-track="lab-reset">↺ Restaurar</button></div><noscript><p>Active JavaScript para ajustar este experimento. Los proyectos, currículum y contacto siguen disponibles.</p></noscript><p class="lab-disclaimer">Simulación didáctica local. No utiliza sensores ni representa mediciones de AetherSense.</p></div>
   <div class="lab-chart"><div class="chart-header"><span>signal.playground</span><span class="chart-indicator">LOCAL / SYNTHETIC</span></div><div class="chart-legend"><span class="legend-raw">Señal con ruido</span><span class="legend-filtered">Media móvil</span></div><canvas id="signal-canvas" width="800" height="360" aria-hidden="true"></canvas><div class="chart-summary" aria-live="polite"><span>Error RMS respecto a la señal original</span><div><span class="legend-raw">Señal con ruido: <output id="raw-rms">—</output></span><span class="legend-filtered">Media móvil: <output id="filtered-rms">—</output></span></div></div></div></div>
   <!-- PAGES_START -->

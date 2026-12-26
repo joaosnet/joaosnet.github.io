@@ -56,9 +56,9 @@
       <a class="brand" href="/en/" data-track="brand"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>João Natividade<span class="brand-dot">.</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu" title="Menu" data-track="menu" hidden><span class="menu-text">Menu</span><span class="menu-icon" aria-hidden="true">☰</span></button>
       <nav id="main-nav" aria-label="Menu">
+        <a href="/en/#projects" data-track="nav-projects">Projects</a>
         <a href="/en/#services" data-track="nav-services">How I work</a>
         <a href="/en/#process" data-track="nav-process">Process</a>
-        <a href="/en/#projects" data-track="nav-projects">Projects</a>
         <a href="/en/#published" data-track="nav-lab">Lab<span class="nav-dot" aria-hidden="true"></span></a>
         <a href="/en/#education" data-track="nav-about">About</a>
         <a href="/en/#contact" data-track="nav-contact">Contact</a>
@@ -66,8 +66,8 @@
       <div class="header-tools">
         <div class="lang-switch-group" role="group" aria-label="Switch language">
           
-          <a class="language-switch" href="/services/" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português" data-track="language">PT <span aria-hidden="true">↗</span></a>
-          <a class="language-switch-alt" href="/es/services/" hreflang="es" lang="es" aria-label="Leer en español" data-track="language-secondary">ES <span aria-hidden="true">↗</span></a>
+          <a class="language-switch" href="/services/" hreflang="pt-BR" lang="pt-BR" aria-label="PT: Ler em português" data-track="language">PT <span aria-hidden="true">↗</span></a>
+          <a class="language-switch-alt" href="/es/services/" hreflang="es" lang="es" aria-label="ES: Leer en español" data-track="language-secondary">ES <span aria-hidden="true">↗</span></a>
           
         </div>
         <button class="theme-toggle" type="button" aria-label="Switch light/dark theme" title="Switch light/dark theme" data-track="theme" hidden><span aria-hidden="true">◐</span></button>
@@ -110,12 +110,23 @@
     </div>
   </header>
   <main id="main-content" tabindex="-1">
-<section class="section services-section rates-page" data-section="services">
+<section class="section rates-page" data-section="services">
   <div class="container">
     <a class="back-link" href="/en/" data-track="page">← Back to home</a>
-    <p class="eyebrow">CONTRACT WORK</p>
-    <h1>Engagement models &amp; reference pricing</h1>
-    <p class="section-intro">Reference rates for contract work, with predictable costs and clear deliverables.</p>
+    <div class="rates-head">
+      <div>
+        <p class="eyebrow">CONTRACT WORK</p>
+        <h1>Engagement models &amp; reference pricing</h1>
+        <p class="section-intro">Reference rates for contract work, with predictable costs and clear deliverables.</p>
+      </div>
+      
+      <div class="rates-talk">
+        <a class="button primary" href="https://cal.com/joao-neto-xqw0df/15min" target="_blank" rel="noopener noreferrer" data-track="contact-schedule">Schedule a 15-min chat <span aria-hidden="true">↗</span></a>
+        <p class="schedule-note">Quick technical scoping via Cal.com</p>
+        <p class="schedule-note">UTC-3 (Belém, Brazil) · Full overlap with US business hours (EST) and partial with Europe (CET) · Advanced English</p>
+      </div>
+      
+    </div>
     <div class="pricing-grid">
       
       <div class="pricing-card" data-model="fixed">
@@ -123,9 +134,9 @@
           <h2>Fixed-Scope Project</h2>
           <p class="pricing-subtitle">Defined milestones and deliverables</p>
         </div>
-        <div class="pricing-rate">Starting at $800 USD</div>
+        <p class="pricing-rate">Starting at $800 USD</p>
         <p class="pricing-note">Best for MVPs, complete APIs, custom MCP servers, or bounded automation pipelines with guaranteed deadlines.</p>
-        <a class="button outline pricing-cta" href="/en/#contact" data-track="pricing-cta-fixed">Let&#39;s talk <span aria-hidden="true">→</span></a>
+        <a class="button secondary pricing-cta" href="/en/#contact" data-track="pricing-cta-fixed">Let&#39;s talk <span aria-hidden="true">→</span></a>
       </div>
       
       <div class="pricing-card" data-model="hourly">
@@ -133,9 +144,9 @@
           <h2>Hourly Consulting</h2>
           <p class="pricing-subtitle">On-demand and flexible</p>
         </div>
-        <div class="pricing-rate">$25 USD / hour</div>
+        <p class="pricing-rate">$25 USD / hour</p>
         <p class="pricing-note">Bug diagnosis, performance tuning, architecture review, or cloud infrastructure troubleshooting.</p>
-        <a class="button outline pricing-cta" href="/en/#contact" data-track="pricing-cta-hourly">Let&#39;s talk <span aria-hidden="true">→</span></a>
+        <a class="button secondary pricing-cta" href="/en/#contact" data-track="pricing-cta-hourly">Let&#39;s talk <span aria-hidden="true">→</span></a>
       </div>
       
       <div class="pricing-card" data-model="retainer">
@@ -143,13 +154,44 @@
           <h2>Dedicated Monthly / Remote</h2>
           <p class="pricing-subtitle">Ongoing engineering capacity</p>
         </div>
-        <div class="pricing-rate">Starting at $3,000 USD / mo</div>
+        <p class="pricing-rate">Starting at $3,000 USD / mo</p>
         <p class="pricing-note">Dedicated backend, automation, and systems engineering integrated directly into your engineering team (Full-time / Contract).</p>
-        <a class="button outline pricing-cta" href="/en/#contact" data-track="pricing-cta-retainer">Let&#39;s talk <span aria-hidden="true">→</span></a>
+        <a class="button secondary pricing-cta" href="/en/#contact" data-track="pricing-cta-retainer">Let&#39;s talk <span aria-hidden="true">→</span></a>
       </div>
       
     </div>
     <p class="rates-note">My priority is a position on a team. Contract projects remain possible when the scope fits.</p>
+
+    <section class="rates-block">
+      <h2>Built in short, verifiable cycles.</h2>
+      <ol class="rates-steps">
+        
+        <li><span class="case-number" aria-hidden="true">01</span><h3>Specification &amp; modeling</h3><p>Turn the problem into a written scope with explicit limits and risks.</p></li>
+        
+        <li><span class="case-number" aria-hidden="true">02</span><h3>Low-level architecture</h3><p>Define data, interfaces and failure modes before writing business logic.</p></li>
+        
+        <li><span class="case-number" aria-hidden="true">03</span><h3>Incremental prototyping</h3><p>Small, working increments in an environment the team can open.</p></li>
+        
+        <li><span class="case-number" aria-hidden="true">04</span><h3>Audit &amp; handover</h3><p>Review security, performance and accessibility, then hand the system over.</p></li>
+        
+      </ol>
+    </section>
+
+    <section class="rates-block">
+      <h2>Featured projects</h2>
+      
+<ul class="proof-strip">
+  
+  
+  <li><a href="/en/projects/aethersense/"><img src="/assets/project-images/posters/joaosnet_aethersense_aethersense_showcase.0e254411f3.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"><span class="proof-text"><span class="proof-name">AetherSense</span><span class="proof-result"><strong>0.68 m</strong> Validated localization accuracy with C5+WROOM multi-node fusion</span></span></a></li>
+  
+  <li><a href="/en/projects/dmovel/"><img src="/assets/project-images/posters/LAPSHub_dmovel_web_app_banner.bc22939403.webp" alt="" loading="lazy" decoding="async" width="1040" height="580"><span class="proof-text"><span class="proof-name">DMóvel</span><span class="proof-result"><strong>10.0/10</strong> Top supervisor evaluation with Excellent grade across all criteria</span></span></a></li>
+  
+  <li><a href="/en/projects/varedura/"><img src="/assets/project-images/posters/joaosnet_Varedura_demo.2f8ab5014e.webp" alt="" loading="lazy" decoding="async" width="1040" height="558"><span class="proof-text"><span class="proof-name">Varedura</span><span class="proof-result"><strong>100% Async</strong> Asynchronous engine delivering high-throughput network sweeps</span></span></a></li>
+  
+</ul>
+
+    </section>
   </div>
 </section>
 </main>

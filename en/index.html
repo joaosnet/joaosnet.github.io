@@ -56,9 +56,9 @@
       <a class="brand" href="/en/" data-track="brand"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>João Natividade<span class="brand-dot">.</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu" title="Menu" data-track="menu" hidden><span class="menu-text">Menu</span><span class="menu-icon" aria-hidden="true">☰</span></button>
       <nav id="main-nav" aria-label="Menu">
+        <a href="/en/#projects" data-track="nav-projects">Projects</a>
         <a href="/en/#services" data-track="nav-services">How I work</a>
         <a href="/en/#process" data-track="nav-process">Process</a>
-        <a href="/en/#projects" data-track="nav-projects">Projects</a>
         <a href="/en/#published" data-track="nav-lab">Lab<span class="nav-dot" aria-hidden="true"></span></a>
         <a href="/en/#education" data-track="nav-about">About</a>
         <a href="/en/#contact" data-track="nav-contact">Contact</a>
@@ -66,8 +66,8 @@
       <div class="header-tools">
         <div class="lang-switch-group" role="group" aria-label="Switch language">
           
-          <a class="language-switch" href="/" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português" data-track="language">PT <span aria-hidden="true">↗</span></a>
-          <a class="language-switch-alt" href="/es/" hreflang="es" lang="es" aria-label="Leer en español" data-track="language-secondary">ES <span aria-hidden="true">↗</span></a>
+          <a class="language-switch" href="/" hreflang="pt-BR" lang="pt-BR" aria-label="PT: Ler em português" data-track="language">PT <span aria-hidden="true">↗</span></a>
+          <a class="language-switch-alt" href="/es/" hreflang="es" lang="es" aria-label="ES: Leer en español" data-track="language-secondary">ES <span aria-hidden="true">↗</span></a>
           
         </div>
         <button class="theme-toggle" type="button" aria-label="Switch light/dark theme" title="Switch light/dark theme" data-track="theme" hidden><span aria-hidden="true">◐</span></button>
@@ -118,13 +118,14 @@
       <p class="hero-intro">I&#39;m João Natividade, an AI solutions engineer and Computer Engineering senior at UFPA (Brazil). I work out the problem with the people who use the system, build the solution with the technology the problem calls for (Python, PHP, Rust, or Dart), and put it into production: APIs, AI integrations over MCP, and AWS.</p>
       <div class="hero-actions">
         <a class="button primary" href="#contact" data-track="hero-contact">Let&#39;s talk <span aria-hidden="true">↗</span></a>
-        
-        <a class="button secondary" href="https://cal.com/joao-neto-xqw0df/15min" target="_blank" rel="noopener noreferrer" data-track="hero-schedule">Schedule a 15-min chat <span aria-hidden="true">↗</span></a>
-        
-        <a class="button secondary" href="#projects" data-track="hero-projects">Explore projects <span aria-hidden="true">↓</span></a>
-        <a class="button outline" href="/docs/cv-joao-natividade-en.pdf" download data-track="cv-download">Download résumé <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="/docs/cv-joao-natividade-en.pdf" download data-track="cv-download">Download résumé <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="hero-client"><a href="/en/services/">Have a project? See services and rates <span aria-hidden="true">→</span></a></p>
+      
+      <div class="hero-paths">
+        <a href="#projects" data-track="hero-projects">Explore projects <span aria-hidden="true">↓</span></a>
+        <a href="https://cal.com/joao-neto-xqw0df/15min" target="_blank" rel="noopener noreferrer" data-track="hero-schedule">Schedule a 15-min chat <span aria-hidden="true">↗</span></a>
+        <p class="hero-client"><a href="/en/services/">Have a project? See services and rates <span aria-hidden="true">→</span></a></p>
+      </div>
       <div class="hero-links">
         <span>Deployment · AI integrations (MCP) · AWS cloud</span>
         <a href="https://www.linkedin.com/in/joaonativi/" target="_blank" rel="noopener noreferrer" data-track="linkedin">LinkedIn ↗</a>
@@ -150,188 +151,28 @@
       <div class="hero-art-caption"><span class="tiny-dot" aria-hidden="true"></span><span>DEVICES → DATA → EXPERIENCES</span><span class="art-coordinate" aria-hidden="true">01°27′ S / 48°30′ W</span></div>
     </div>
     
-    
     <div class="hero-proof">
       <p class="hero-proof-label">Featured projects</p>
-      <ul>
-        
-        <li><a href="/en/projects/aethersense/"><img src="/assets/project-images/posters/joaosnet_aethersense_aethersense_showcase.0e254411f3.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"><span class="hero-proof-name">AetherSense</span><span class="hero-proof-tags">Rust · ESP32</span></a></li>
-        
-        <li><a href="/en/projects/dmovel/"><img src="/assets/project-images/posters/LAPSHub_dmovel_web_app_banner.bc22939403.webp" alt="" loading="lazy" decoding="async" width="1040" height="580"><span class="hero-proof-name">DMóvel</span><span class="hero-proof-tags">Flutter · Dart</span></a></li>
-        
-        <li><a href="/en/projects/varedura/"><img src="/assets/project-images/posters/joaosnet_Varedura_demo.2f8ab5014e.webp" alt="" loading="lazy" decoding="async" width="1040" height="558"><span class="hero-proof-name">Varedura</span><span class="hero-proof-tags">Python · AsyncIO</span></a></li>
-        
-      </ul>
-    </div>
-  </div>
-  <div class="container hero-bottom"><p>Engineering close to the people who use it. Open code.</p><a href="#services" class="scroll-link" aria-label="How I work" data-track="hero-scroll">↓</a><span>UFPA / COMPUTING</span></div>
-</section>
+      
+<ul class="proof-strip">
+  
+  
+  <li><a href="/en/projects/aethersense/"><img src="/assets/project-images/posters/joaosnet_aethersense_aethersense_showcase.0e254411f3.webp" alt="" loading="lazy" decoding="async" width="1024" height="640"><span class="proof-text"><span class="proof-name">AetherSense</span><span class="proof-result"><strong>0.68 m</strong> Validated localization accuracy with C5+WROOM multi-node fusion</span></span></a></li>
+  
+  <li><a href="/en/projects/dmovel/"><img src="/assets/project-images/posters/LAPSHub_dmovel_web_app_banner.bc22939403.webp" alt="" loading="lazy" decoding="async" width="1040" height="580"><span class="proof-text"><span class="proof-name">DMóvel</span><span class="proof-result"><strong>10.0/10</strong> Top supervisor evaluation with Excellent grade across all criteria</span></span></a></li>
+  
+  <li><a href="/en/projects/varedura/"><img src="/assets/project-images/posters/joaosnet_Varedura_demo.2f8ab5014e.webp" alt="" loading="lazy" decoding="async" width="1040" height="558"><span class="proof-text"><span class="proof-name">Varedura</span><span class="proof-result"><strong>100% Async</strong> Asynchronous engine delivering high-throughput network sweeps</span></span></a></li>
+  
+</ul>
 
-<section class="section services-section" id="services" data-section="services">
-  <div class="container">
-    <div class="section-heading" data-reveal>
-      <div><p class="eyebrow"><span class="fig-label" aria-hidden="true">fig. 01 · kernel</span>01 / HOW I WORK</p><h2>From diagnosis to production, close to the people who use it.</h2></div>
-      <p class="section-intro">Three areas where I have already delivered. Open a card to see what comes out of each one.</p>
-    </div>
-    <div class="services-grid">
-      
-      <article class="service-card" data-service="apis" data-reveal>
-        <div class="service-header">
-          <span class="service-badge" aria-hidden="true">{&nbsp;}</span>
-          <h3>Integration &amp; production deployment</h3>
-        </div>
-        <p class="service-description">I take APIs and services from prototype to the real environment: asynchronous Python backend (FastAPI), AWS, and a relational database.</p>
-        <details class="disclosure service-details">
-          <summary>See what I deliver</summary>
-          <ul class="service-deliverables disclosure-body">
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Documented APIs (OpenAPI) ready to integrate with other systems</li>
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Docker containerization and a cloud deployment pipeline</li>
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Production failure diagnosis: performance and memory leaks</li>
-            
-          </ul>
-        </details>
-        <div class="service-footer">
-          <a class="service-proof-link" href="#projects" data-track="service-proof-apis">Explore related projects <span aria-hidden="true">↓</span></a>
-        </div>
-      </article>
-      
-      <article class="service-card" data-service="automation" data-reveal>
-        <div class="service-header">
-          <span class="service-badge" aria-hidden="true">&gt;_</span>
-          <h3>AI automation &amp; MCP servers</h3>
-        </div>
-        <p class="service-description">I connect AI assistants to real systems and data through the Model Context Protocol (MCP), with reproducible command-line tools.</p>
-        <details class="disclosure service-details">
-          <summary>See what I deliver</summary>
-          <ul class="service-deliverables disclosure-body">
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Custom MCP servers for Claude, Gemini, and IDEs</li>
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Asynchronous, reproducible CLI tools in Python</li>
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Automated reconnaissance and attack-surface auditing</li>
-            
-          </ul>
-        </details>
-        <div class="service-footer">
-          <a class="service-proof-link" href="#projects" data-track="service-proof-automation">Explore automations <span aria-hidden="true">↓</span></a>
-        </div>
-      </article>
-      
-      <article class="service-card" data-service="iot" data-reveal>
-        <div class="service-header">
-          <span class="service-badge" aria-hidden="true">∿</span>
-          <h3>Data, telemetry &amp; diagnosis</h3>
-        </div>
-        <p class="service-description">I turn device signals and system data into dashboards someone can read to make a decision.</p>
-        <details class="disclosure service-details">
-          <summary>See what I deliver</summary>
-          <ul class="service-deliverables disclosure-body">
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Analytical dashboards with Dash (Python)</li>
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Real-time telemetry from ESP32 devices (Wi-Fi/MQTT)</li>
-            
-            <li><span class="bullet-check" aria-hidden="true">✓</span> Signal processing and embedded neural inference (ONNX)</li>
-            
-          </ul>
-        </details>
-        <div class="service-footer">
-          <a class="service-proof-link" href="#projects" data-track="service-proof-iot">Explore systems <span aria-hidden="true">↓</span></a>
-        </div>
-      </article>
-      
     </div>
   </div>
-</section>
-
-<section class="section process-section" id="process" data-section="process">
-  <div class="container">
-    <div class="section-heading" data-reveal><div><p class="eyebrow"><span class="fig-label" aria-hidden="true">fig. 02 · bus</span>Method</p><h2>Built in short, verifiable cycles.</h2></div><p class="section-intro">Every cycle ends with something that can be opened, tested and approved before the next one starts.</p></div>
-    <ol class="cycle-grid" data-reveal>
-      
-      <li class="cycle">
-        <details class="cycle-details" data-cycle="spec">
-          <summary data-track="process-spec">
-            <span class="cycle-index">Cycle 01</span>
-            <span class="cycle-title">Specification &amp; modeling</span>
-            <span class="cycle-summary">Turn the problem into a written scope with explicit limits and risks.</span>
-            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
-          </summary>
-          <div class="cycle-body">
-            <p class="cycle-label">Deliverables</p>
-            <ul class="cycle-deliverables">
-              <li>Scope with acceptance criteria per feature</li><li>Architecture diagram and API contracts (OpenAPI)</li><li>List of risks, dependencies and what stays out</li>
-            </ul>
-            <p class="cycle-acceptance"><span class="cycle-label">Acceptance criterion</span>The written scope is signed off by whoever asked for it before any code is written.</p>
-          </div>
-        </details>
-      </li>
-      
-      <li class="cycle">
-        <details class="cycle-details" data-cycle="design">
-          <summary data-track="process-design">
-            <span class="cycle-index">Cycle 02</span>
-            <span class="cycle-title">Low-level architecture</span>
-            <span class="cycle-summary">Define data, interfaces and failure modes before writing business logic.</span>
-            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
-          </summary>
-          <div class="cycle-body">
-            <p class="cycle-label">Deliverables</p>
-            <ul class="cycle-deliverables">
-              <li>Data schema and migration plan</li><li>Interfaces between device, backend and UI</li><li>Logging, metrics and alerting plan</li>
-            </ul>
-            <p class="cycle-acceptance"><span class="cycle-label">Acceptance criterion</span>Every interface has documented and reviewed failure cases.</p>
-          </div>
-        </details>
-      </li>
-      
-      <li class="cycle">
-        <details class="cycle-details" data-cycle="build">
-          <summary data-track="process-build">
-            <span class="cycle-index">Cycle 03</span>
-            <span class="cycle-title">Incremental prototyping</span>
-            <span class="cycle-summary">Small, working increments in an environment the team can open.</span>
-            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
-          </summary>
-          <div class="cycle-body">
-            <p class="cycle-label">Deliverables</p>
-            <ul class="cycle-deliverables">
-              <li>Weekly increments on a staging environment</li><li>Reproducible environment with Docker Compose</li><li>Continuous integration with automated tests</li>
-            </ul>
-            <p class="cycle-acceptance"><span class="cycle-label">Acceptance criterion</span>Every increment passes CI and runs on staging.</p>
-          </div>
-        </details>
-      </li>
-      
-      <li class="cycle">
-        <details class="cycle-details" data-cycle="audit">
-          <summary data-track="process-audit">
-            <span class="cycle-index">Cycle 04</span>
-            <span class="cycle-title">Audit &amp; handover</span>
-            <span class="cycle-summary">Review security, performance and accessibility, then hand the system over.</span>
-            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
-          </summary>
-          <div class="cycle-body">
-            <p class="cycle-label">Deliverables</p>
-            <ul class="cycle-deliverables">
-              <li>Audit of dependencies, secrets and permissions</li><li>Performance and accessibility measurement with report</li><li>Operations documentation and handover session</li>
-            </ul>
-            <p class="cycle-acceptance"><span class="cycle-label">Acceptance criterion</span>Final acceptance checklist signed with the report attached.</p>
-          </div>
-        </details>
-      </li>
-      
-    </ol>
-  </div>
+  <div class="container hero-bottom"><p>Engineering close to the people who use it. Open code.</p><a href="#projects" class="scroll-link" aria-label="Projects" data-track="hero-scroll">↓</a><span>UFPA / COMPUTING</span></div>
 </section>
 
 <section class="section projects-section" id="projects" data-section="projects">
   <div class="container">
-    <div class="section-heading" data-reveal><div><p class="eyebrow"><span class="fig-label" aria-hidden="true">fig. 03 · silicon</span>02 / SELECTED WORK</p><h2>Ideas in working order.</h2></div><p class="section-intro">Open-source projects with auditable metrics and production focus. Explore the engineering context, architecture decisions, and measured outcomes.</p></div>
+    <div class="section-heading" data-reveal><div><p class="eyebrow"><span>01 / SELECTED WORK</span><span class="fig-label" aria-hidden="true">fig. 01 · silicon</span></p><h2>Ideas in working order.</h2></div><p class="section-intro">Open-source projects with auditable metrics and production focus. Explore the engineering context, architecture decisions, and measured outcomes.</p></div>
     
     
     <div class="stream" data-stream>
@@ -483,7 +324,7 @@
     <div class="project-grid"><article class="project-card" data-skills="backend devices data" data-project="aethersense">
       <a class="visual-link" href="/en/projects/aethersense/" tabindex="-1" aria-hidden="true" data-track="project-visual">
 <div class="project-visual visual-signal" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_aethersense_aethersense_showcase.0e254411f3.webp" data-anim="/assets/project-images/joaosnet_aethersense_aethersense_showcase.gif?v=d4f5525e" alt="" loading="lazy" decoding="async" width="1024" height="640">
+  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_aethersense_aethersense_showcase.0e254411f3.webp" alt="" loading="lazy" decoding="async" width="1024" height="640">
   
   <span class="visual-index">01 / AetherSense</span>
   <div class="signal-orbits"><span></span><span></span><span></span><div class="signal-core">a<span>~</span></div></div>
@@ -509,7 +350,7 @@
     </article><article class="project-card" data-skills="backend devices" data-project="varedura">
       <a class="visual-link" href="/en/projects/varedura/" tabindex="-1" aria-hidden="true" data-track="project-visual">
 <div class="project-visual visual-code" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_Varedura_demo.2f8ab5014e.webp" data-anim="/assets/project-images/joaosnet_Varedura_demo.gif?v=26175e13" alt="" loading="lazy" decoding="async" width="1040" height="558">
+  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_Varedura_demo.2f8ab5014e.webp" alt="" loading="lazy" decoding="async" width="1040" height="558">
   
   <span class="visual-index">03 / Varedura</span>
   <div class="device-window code-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><div class="device-lines code-lines"><i></i><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i></div></div></div>
@@ -522,7 +363,7 @@
     </article><article class="project-card" data-skills="data interfaces" data-project="evolutionary-lab">
       <a class="visual-link" href="/en/projects/evolutionary-lab/" tabindex="-1" aria-hidden="true" data-track="project-visual">
 <div class="project-visual visual-optimization" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_evolutionary-optimization-viz-ag-pso_demo.25e7860efe.webp" data-anim="/assets/project-images/joaosnet_evolutionary-optimization-viz-ag-pso_demo.webp?v=87459248" alt="" loading="lazy" decoding="async" width="800" height="449">
+  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_evolutionary-optimization-viz-ag-pso_demo.25e7860efe.webp" alt="" loading="lazy" decoding="async" width="800" height="449">
   
   <span class="visual-index">04 / Evolutionary Lab</span>
   <div class="contour-map"><div class="contour c1"></div><div class="contour c2"></div><div class="contour c3"></div><div class="contour c4"></div><div class="contour c5"></div><span class="point p1"></span><span class="point p2"></span><span class="point p3"></span><span class="point p4"></span><span class="point p5"></span><span class="point p6"></span></div>
@@ -546,7 +387,7 @@
     </article><article class="project-card" data-skills="data interfaces" data-project="cartilha-dash">
       <a class="visual-link" href="https://github.com/joaosnet/cartilha_dash" tabindex="-1" aria-hidden="true" data-track="project-visual" target="_blank" rel="noopener noreferrer">
 <div class="project-visual visual-code" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_cartilha_dash_demo.0069a3e3f0.webp" data-anim="/assets/project-images/joaosnet_cartilha_dash_demo.webp?v=9802db8b" alt="" loading="lazy" decoding="async" width="800" height="395">
+  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_cartilha_dash_demo.0069a3e3f0.webp" alt="" loading="lazy" decoding="async" width="800" height="395">
   
   <span class="visual-index">06 / Cartilha Dash</span>
   <div class="device-window code-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><div class="device-lines code-lines"><i></i><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i></div></div></div>
@@ -572,7 +413,7 @@
     </article><article class="project-card" data-skills="backend" data-project="sigaa-mcp">
       <a class="visual-link" href="https://github.com/joaosnet/sigaa-ufpa-mcp" tabindex="-1" aria-hidden="true" data-track="project-visual" target="_blank" rel="noopener noreferrer">
 <div class="project-visual visual-code" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_sigaa-ufpa-mcp_demo.cbd4e81c7d.webp" data-anim="/assets/project-images/joaosnet_sigaa-ufpa-mcp_demo.gif?v=10d8511a" alt="" loading="lazy" decoding="async" width="1040" height="532">
+  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_sigaa-ufpa-mcp_demo.cbd4e81c7d.webp" alt="" loading="lazy" decoding="async" width="1040" height="532">
   
   <span class="visual-index">08 / SIGAA UFPA MCP</span>
   <div class="device-window code-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><div class="device-lines code-lines"><i></i><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i></div></div></div>
@@ -585,7 +426,7 @@
     </article><article class="project-card" data-skills="backend" data-project="klique-api">
       <a class="visual-link" href="https://github.com/joaosnet/klique-api" tabindex="-1" aria-hidden="true" data-track="project-visual" target="_blank" rel="noopener noreferrer">
 <div class="project-visual visual-code" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_klique-api_demo.d04441cf38.webp" data-anim="/assets/project-images/joaosnet_klique-api_demo.gif?v=656d89e9" alt="" loading="lazy" decoding="async" width="380" height="730">
+  <img class="project-card-image" src="/assets/project-images/posters/joaosnet_klique-api_demo.d04441cf38.webp" alt="" loading="lazy" decoding="async" width="380" height="730">
   
   <span class="visual-index">09 / Klique API</span>
   <div class="device-window code-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><div class="device-lines code-lines"><i></i><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i></div></div></div>
@@ -598,7 +439,7 @@
     </article><article class="project-card" data-skills="data" data-project="federated-learning">
       <a class="visual-link" href="https://github.com/ealexbarros/fl_projects" tabindex="-1" aria-hidden="true" data-track="project-visual" target="_blank" rel="noopener noreferrer">
 <div class="project-visual visual-code" aria-hidden="true">
-  <img class="project-card-image" src="/assets/project-images/posters/ealexbarros_fl_projects_demo.f3b1922bf3.webp" data-anim="/assets/project-images/ealexbarros_fl_projects_demo.gif?v=313bfb38" alt="" loading="lazy" decoding="async" width="1040" height="557">
+  <img class="project-card-image" src="/assets/project-images/posters/ealexbarros_fl_projects_demo.f3b1922bf3.webp" alt="" loading="lazy" decoding="async" width="1040" height="557">
   
   <span class="visual-index">10 / Federated Learning</span>
   <div class="device-window code-window"><div class="device-top"><span></span><span></span><span></span></div><div class="device-content"><div class="device-lines code-lines"><i></i><i></i><i></i><i></i></div><div class="device-grid"><i></i><i></i></div></div></div>
@@ -614,8 +455,170 @@
   </div>
 </section>
 
+<section class="section services-section" id="services" data-section="services">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <div><p class="eyebrow"><span>02 / HOW I WORK</span><span class="fig-label" aria-hidden="true">fig. 02 · kernel</span></p><h2>From diagnosis to production, close to the people who use it.</h2></div>
+      <p class="section-intro">Three areas where I have already delivered. Open a card to see what comes out of each one.</p>
+    </div>
+    <div class="services-grid">
+      
+      <article class="service-card" data-service="apis" data-reveal>
+        <div class="service-header">
+          <span class="service-badge" aria-hidden="true">{&nbsp;}</span>
+          <h3>Integration &amp; production deployment</h3>
+        </div>
+        <p class="service-description">I take APIs and services from prototype to the real environment: asynchronous Python backend (FastAPI), AWS, and a relational database.</p>
+        <details class="disclosure service-details">
+          <summary>See what I deliver</summary>
+          <ul class="service-deliverables disclosure-body">
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Documented APIs (OpenAPI) ready to integrate with other systems</li>
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Docker containerization and a cloud deployment pipeline</li>
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Production failure diagnosis: performance and memory leaks</li>
+            
+          </ul>
+        </details>
+        <div class="service-footer">
+          <a class="service-proof-link" href="#projects" data-track="service-proof-apis">Explore related projects <span aria-hidden="true">↓</span></a>
+        </div>
+      </article>
+      
+      <article class="service-card" data-service="automation" data-reveal>
+        <div class="service-header">
+          <span class="service-badge" aria-hidden="true">&gt;_</span>
+          <h3>AI automation &amp; MCP servers</h3>
+        </div>
+        <p class="service-description">I connect AI assistants to real systems and data through the Model Context Protocol (MCP), with reproducible command-line tools.</p>
+        <details class="disclosure service-details">
+          <summary>See what I deliver</summary>
+          <ul class="service-deliverables disclosure-body">
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Custom MCP servers for Claude, Gemini, and IDEs</li>
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Asynchronous, reproducible CLI tools in Python</li>
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Automated reconnaissance and attack-surface auditing</li>
+            
+          </ul>
+        </details>
+        <div class="service-footer">
+          <a class="service-proof-link" href="#projects" data-track="service-proof-automation">Explore automations <span aria-hidden="true">↓</span></a>
+        </div>
+      </article>
+      
+      <article class="service-card" data-service="iot" data-reveal>
+        <div class="service-header">
+          <span class="service-badge" aria-hidden="true">∿</span>
+          <h3>Data, telemetry &amp; diagnosis</h3>
+        </div>
+        <p class="service-description">I turn device signals and system data into dashboards someone can read to make a decision.</p>
+        <details class="disclosure service-details">
+          <summary>See what I deliver</summary>
+          <ul class="service-deliverables disclosure-body">
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Analytical dashboards with Dash (Python)</li>
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Real-time telemetry from ESP32 devices (Wi-Fi/MQTT)</li>
+            
+            <li><span class="bullet-check" aria-hidden="true">✓</span> Signal processing and embedded neural inference (ONNX)</li>
+            
+          </ul>
+        </details>
+        <div class="service-footer">
+          <a class="service-proof-link" href="#projects" data-track="service-proof-iot">Explore systems <span aria-hidden="true">↓</span></a>
+        </div>
+      </article>
+      
+    </div>
+  </div>
+</section>
+
+<section class="section process-section" id="process" data-section="process">
+  <div class="container">
+    <div class="section-heading" data-reveal><div><p class="eyebrow"><span>Method</span><span class="fig-label" aria-hidden="true">fig. 03 · bus</span></p><h2>Built in short, verifiable cycles.</h2></div><p class="section-intro">Every cycle ends with something that can be opened, tested and approved before the next one starts.</p></div>
+    <ol class="cycle-grid" data-reveal>
+      
+      <li class="cycle">
+        <details class="cycle-details" data-cycle="spec">
+          <summary data-track="process-spec">
+            <span class="cycle-index">Cycle 01</span>
+            <span class="cycle-title">Specification &amp; modeling</span>
+            <span class="cycle-summary">Turn the problem into a written scope with explicit limits and risks.</span>
+            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
+          </summary>
+          <div class="cycle-body">
+            <p class="cycle-label">Deliverables</p>
+            <ul class="cycle-deliverables">
+              <li>Scope with acceptance criteria per feature</li><li>Architecture diagram and API contracts (OpenAPI)</li><li>List of risks, dependencies and what stays out</li>
+            </ul>
+            <p class="cycle-acceptance"><span class="cycle-label">Acceptance criterion</span>The written scope is signed off by whoever asked for it before any code is written.</p>
+          </div>
+        </details>
+      </li>
+      
+      <li class="cycle">
+        <details class="cycle-details" data-cycle="design">
+          <summary data-track="process-design">
+            <span class="cycle-index">Cycle 02</span>
+            <span class="cycle-title">Low-level architecture</span>
+            <span class="cycle-summary">Define data, interfaces and failure modes before writing business logic.</span>
+            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
+          </summary>
+          <div class="cycle-body">
+            <p class="cycle-label">Deliverables</p>
+            <ul class="cycle-deliverables">
+              <li>Data schema and migration plan</li><li>Interfaces between device, backend and UI</li><li>Logging, metrics and alerting plan</li>
+            </ul>
+            <p class="cycle-acceptance"><span class="cycle-label">Acceptance criterion</span>Every interface has documented and reviewed failure cases.</p>
+          </div>
+        </details>
+      </li>
+      
+      <li class="cycle">
+        <details class="cycle-details" data-cycle="build">
+          <summary data-track="process-build">
+            <span class="cycle-index">Cycle 03</span>
+            <span class="cycle-title">Incremental prototyping</span>
+            <span class="cycle-summary">Small, working increments in an environment the team can open.</span>
+            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
+          </summary>
+          <div class="cycle-body">
+            <p class="cycle-label">Deliverables</p>
+            <ul class="cycle-deliverables">
+              <li>Weekly increments on a staging environment</li><li>Reproducible environment with Docker Compose</li><li>Continuous integration with automated tests</li>
+            </ul>
+            <p class="cycle-acceptance"><span class="cycle-label">Acceptance criterion</span>Every increment passes CI and runs on staging.</p>
+          </div>
+        </details>
+      </li>
+      
+      <li class="cycle">
+        <details class="cycle-details" data-cycle="audit">
+          <summary data-track="process-audit">
+            <span class="cycle-index">Cycle 04</span>
+            <span class="cycle-title">Audit &amp; handover</span>
+            <span class="cycle-summary">Review security, performance and accessibility, then hand the system over.</span>
+            <span class="cycle-meter" aria-hidden="true"><span class="cycle-meter-fill"></span></span>
+          </summary>
+          <div class="cycle-body">
+            <p class="cycle-label">Deliverables</p>
+            <ul class="cycle-deliverables">
+              <li>Audit of dependencies, secrets and permissions</li><li>Performance and accessibility measurement with report</li><li>Operations documentation and handover session</li>
+            </ul>
+            <p class="cycle-acceptance"><span class="cycle-label">Acceptance criterion</span>Final acceptance checklist signed with the report attached.</p>
+          </div>
+        </details>
+      </li>
+      
+    </ol>
+  </div>
+</section>
+
 <section class="section lab-section" id="published" data-section="lab">
-  <div class="container"><div class="section-heading" data-reveal><div><p class="eyebrow"><span class="fig-label" aria-hidden="true">fig. 04 · compiler</span>03 / PLAYGROUND</p><h2>Less presentation. More experimentation.</h2></div><p class="section-intro">Move the controls. Watch the result. That&#39;s how I like to learn and build.</p></div>
+  <div class="container"><div class="section-heading" data-reveal><div><p class="eyebrow"><span>03 / PLAYGROUND</span><span class="fig-label" aria-hidden="true">fig. 04 · compiler</span></p><h2>Less presentation. More experimentation.</h2></div><p class="section-intro">Move the controls. Watch the result. That&#39;s how I like to learn and build.</p></div>
   <div class="lab-panel" data-reveal><div class="lab-info"><p class="experiment-label"><span class="tiny-dot" aria-hidden="true"></span>EXPERIMENT 001</p><h3>From noise to signal</h3><p>A small processing experiment: adjust the noise and see how a moving average smooths a synthetic signal.</p><div class="lab-controls" hidden><label for="noise">Noise<output id="noise-value" for="noise">0.45</output></label><input id="noise" type="range" min="0" max="1" step="0.05" value="0.45" data-track="lab-noise"><label for="smoothing">Filter window<output id="smoothing-value" for="smoothing">9</output></label><input id="smoothing" type="range" min="1" max="25" step="2" value="9" data-track="lab-smoothing"><button class="text-button lab-reset" type="button" data-track="lab-reset">↺ Reset</button></div><noscript><p>Enable JavaScript to adjust this experiment. Projects, résumé and contact remain available.</p></noscript><p class="lab-disclaimer">Local educational simulation. No sensors are used; these are not AetherSense measurements.</p></div>
   <div class="lab-chart"><div class="chart-header"><span>signal.playground</span><span class="chart-indicator">LOCAL / SYNTHETIC</span></div><div class="chart-legend"><span class="legend-raw">Noisy signal</span><span class="legend-filtered">Moving average</span></div><canvas id="signal-canvas" width="800" height="360" aria-hidden="true"></canvas><div class="chart-summary" aria-live="polite"><span>RMS error against the original signal</span><div><span class="legend-raw">Noisy signal: <output id="raw-rms">—</output></span><span class="legend-filtered">Moving average: <output id="filtered-rms">—</output></span></div></div></div></div>
   <!-- PAGES_START -->
