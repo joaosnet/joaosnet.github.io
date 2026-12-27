@@ -11,8 +11,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.66.0",
-    "lighthouse": "13.9.0",
+    "@playwright/test": "1.66.1",
+    "lighthouse": "13.9.1",
     "prettier": "3.10.3"
   }
 }
